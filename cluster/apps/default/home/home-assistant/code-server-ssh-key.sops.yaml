@@ -1,0 +1,29 @@
+# yamllint disable
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+    name: code-server
+    namespace: home
+stringData:
+    id_rsa: ENC[AES256_GCM,data:eERfwqdQXAO57if0qMErwiyG+gOC5jcalNin52/B+9wMkB/t4Qptw0CsU8SMR1tPFzfPdYdC6WRnJpDho17hpbAOceiaD3/5O8srNRBUd7hEPdM0tim1VDUIsVVKUUiqTuKBJs/7gUkAIMaS18WIn8VLUkPBkm47UI8xdkBEINvhdmBWdZYD14YnQ+BCKibbvz9I45CSdb6c6Yo2Eu/U7cH6krk8AzbHDbcJZ663vCtBZaJqicC4w7JW2wTy56nH2L3AjKrCXEGz7RM/lQXElFLPFeo0owaSDgkGfYrv99GerSULeAliZfLjsBjhJuFV7o9m+YL7sXLm802pMy7c9ihje6X/Y1cKroONJPxK9xSSnWoJbUW/rAgMRkwwZOBHZeIBc3jDOCgPFwIOzbbFnBaqFzE0jM4mhU+l5g/r2uXFEu7PkfA4B8doQ3VtgFeEZiQqp0YG7vwIt7LitcWnQnMSRqIrQ1jyKXLIGG6GceesNlkrjLKwNHISyAOi1oPMj78b6rJ+vbQanCh0euZzS+4Kn+/yO19KYLRe1Ei13wOqbn32XMh0vFr1QwKca++HKzz0KSy8PhV5Ag+xUnkfgxDBmzxl/GLl4LW98WipcOA3YPreFzquITNLdPsx2QQgxIMkqte3aa4k6HD2WqVZxjTjzgdg9zUXapTbjZ9XZFCWPW7dnx6hLiln0+yiHqKFVrXy/QAA9gTcUmJccWRllljmZAgBkX+F/R48DXDaeAb+Hyqq66LLrEJHvg5jWzxd62lk6Atc8KqiLEEUa94E3Y5dbmTUloIKyVZkCUMfKP6Otzx4BwRLYC9rPluJ1TRLClE+pymaM1jdD7yP+rakPulRbr2y7TnqJBaw/17GnPc5O1pupLJuoD47chirx8UmDaeo4C3w1K1zMyEMPwIl7fbZ6BgvngP9UPUtBnmgunOoWbBvZBBGMPvpt1motfhE5WbIJ7xJ5Z3lMFPqNzX37w0I,iv:HjQA4zEuM2baBJZyJDf5Q6Skuo0DDVLFp1BZoXA0G2gk,tag:fGGBMl0Sd8JwjLK5iGbu47QI,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            xLctyR5OFuogpkV70mC+V2vxk2OpuBm9szW1YRQ/Lcyf2sWt6x4gkh0jY9UqvFpo
+            qkjDFKq4EGV40miyaOVweWSkFdBWE9CdmfXPCnUxurtR4kV8azXcRUBFPTy6CLy7
+            ZIrXKo4arMVmPPSIt0lVCseJLVywhXUxydoARfVrDrc3FgCpB7CsdMHYBiKsxtgr
+            CU3r3WoZEo/FYZls6DrqjWM8IYUpDtQJI8vxEMEiPXtR5rMG5Tz0bVsmN3KPKdib
+            RnBMS+1fhsD4iFULX2UUE/5V8Te556zuFvAeyGs6TO9j9KZg3BySLeA9
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2022-01-06T09:54:38Z"
+    mac: ENC[AES256_GCM,data:vDjZ/0wCKGBSdwvVtP2NRQP7Qj6S3zEm9+CMmu7FY4tmCI0QxzGMXmmfcK530p1WFolAAzwd70509uMEsjas3IcEwp1UF93i5be4fDjM6hfikhVBs1MtIdAfePynkaB+GsdDyqB6NrPoK+hec80Gl2FSjgqRoWkY3QeWzaRm3A9A,iv:s97ukTdIF6kqrM79az+4woF7RXMZzsYhlMyCMN7n6aFF,tag:lC3Eia5EO2Cx5Oaw6pLS/IWu,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.7.1

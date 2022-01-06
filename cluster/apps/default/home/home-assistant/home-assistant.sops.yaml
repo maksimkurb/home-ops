@@ -1,0 +1,35 @@
+# yamllint disable
+apiVersion: v1
+kind: Secret
+metadata:
+    name: home-assistant
+    namespace: home
+stringData:
+    HASS_ELEVATION: ENC[AES256_GCM,data:oBa9,iv:gc5SGFa14oxSc+YuqPovYf98NEpVmA7p05iL2R3TTKxv,tag:ZxCRCBch9z1rf0RKI/dB1E81,type:str]
+    HASS_GOOGLE_CLIENT_ID: ENC[AES256_GCM,data:4eHkLqP/DTeBcZtfk+3q7AYWrbxZl06u7TNT41iwPnfII8XkSIsG6D1wI5YPg9k6dzN/9NRde0xWY1Xc0cH3ff1dh0mCiJnS,iv:WjjJn0vGGcAQpdvKOIiydYJ34rQwPUBoaFPBJVQOCIVR,tag:mIxMhtNbPclln6ujXtCiVJUd,type:str]
+    HASS_GOOGLE_CLIENT_SECRET: ENC[AES256_GCM,data:NIeK9HmROdq5SMcVqJpn/BdQ4h0lYd/3,iv:J1/70DW9J5Vo3O48yL7kOXZWTMNJiB7M5pF3vC7SurdK,tag:nY+kP8BA5NhVtkVsdo0UkQe6,type:str]
+    HASS_LATITUDE: ENC[AES256_GCM,data:f+DuIySQYIsGYfrP,iv:IwhRihozVam9KrMCC8J+c4G5FFoQ3VbzoOC80AhBUGvA,tag:SfNC3AO4D6fxETqpLDtvliGY,type:str]
+    HASS_LONGITUDE: ENC[AES256_GCM,data:6HEYhnzmh/fmDOK7,iv:+31goD9Qbi0Y0wNCYIFeQN8ml4nLQo7Qixwl4t55/C+Z,tag:O0y901NBhSMZHLt4tZguD0Ca,type:str]
+    HASS_MQTT_PASSWORD: ENC[AES256_GCM,data:JAsYyRol,iv:mMEWL5LaTdtiGKTndmnkpYb5WmR0bBMOlmB2R0ECCFfo,tag:6FYvS+49xq6Cc7twH48VA7tK,type:str]
+    HASS_MQTT_USERNAME: ENC[AES256_GCM,data:v/x76xYf,iv:EFJsUizSxS2Fa3fWHC2VtbDcYT0o0xdZ0N/yLSck9OcL,tag:/xSr0pd5b3SjIQCUF+moS2W0,type:str]
+    HASS_POSTGRESQL_CONNECTION_STRING: ENC[AES256_GCM,data:jAUOcdor0Es4h5Up5IZnD/XMS5bW9gbKfdWkbOGxznukMnY4Dqxz7IwaM8vNl5eijd/l2BgQTgYtcSIzZ3CQ59J7CAV+wc3ThxQV+xMOX2veAiy6M61fp9OlVTWGSHTh6eQW09oa0WTqIUURv8+2IPNSkpTM1elODdpD+HWbMj+v2yvmbxMIhh+OMsb4QSH2NtxXqVOW9lso,iv:A1uk7hHcwQSfRwcZ9/Tc4xpM/eNaLp5CgUuB3ruyf2/N,tag:z3C0SkrTi09n+TqaX9NE3il4,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            fqcpJdW1cVKj1ZaHRzO2jr2FgMc8V4cNO+9FL5+RxyRCmeb6nWm38+H+wyQkQF1+
+            fJweGltDTuYG1sqMg7lCGw2etDoEempXSmmkwu3e7Zhc5iMmLtbWrhpSS20oFjhf
+            /JyfD0Ip7t2nqOjhwX/PHKTjY2nlaK6aDPtyY1w1Okttpj0+vdTAyERGBAwL5A1x
+            qJP+k7yRGxx2OjcGvHwafFRIEpJkqh48ApH9YksnR4kZs9Q4g8b9gX6feO6C6lC5
+            Kxvnbv51PlwiXp3C+QcVLR4mim8oXH5UoQjrCq14FiAO0iAr6ipLh5nG
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2022-01-06T10:31:29Z"
+    mac: ENC[AES256_GCM,data:64WlW8YyXjRNy2hEA4ymM/+qENU4uNAmwefxFLlK1fblZFg24yoeelA4DcUDTcg1rMJQLpszvHldEoGL59wmEyt+dxYExOnz0WDhPPb2oMrXuz8XvZgfyuDZL2xC+ixu45yY+LrxmP1DrWLDfD2fdHgZGwx4pCNE0ZeqZ8/YXQZm,iv:8NArwIBVsdjyNPeAOaBOTi0SxW5m4h4HTDzWTjQxMNta,tag:U0sImPaPC+gUcBRrrZdnUe7z,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.7.1
