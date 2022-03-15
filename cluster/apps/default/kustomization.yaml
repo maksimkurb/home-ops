@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - vaultwarden
   - authentik
+  - keycloak
   - home
   - seafile
   - firefly
