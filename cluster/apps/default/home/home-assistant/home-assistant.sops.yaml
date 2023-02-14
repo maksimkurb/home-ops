@@ -5,15 +5,15 @@ metadata:
     name: home-assistant
     namespace: home
 stringData:
-    HASS_ELEVATION: ENC[AES256_GCM,data:2OZw,iv:K8MIPfy8NipGKr8bV8G/tWJvM3R/BGmk6s9DicyHIxuT,tag:Q11zgIapEUhnnaA8MXVl0bts,type:str]
-    HASS_GOOGLE_CLIENT_ID: ENC[AES256_GCM,data:nsi1C5J0+hD3hgmn70IKif5QqT0fonbnDjm/NCgPNhd8sukb5b6RvhFikNmBDdBcd46KqZF9Oy7dp8p9iY29ubmLLqmVLTxP,iv:HfAjIXYZosOO5Y8zU4HnNg9gKfO8qsG5RJP/VCgTTcF8,tag:cgI1XBx+c0WvHScT6ab3KwXZ,type:str]
-    HASS_GOOGLE_CLIENT_SECRET: ENC[AES256_GCM,data:IHFki+8TksWG6qGDAMfzY/1YZkdv8fVw,iv:VDr3fNDprJDSSVaz8KyHDgtbR6BAejo+R1esiSNYTi0I,tag:Kf3bMXXl8FkH0q8EbHQRkULJ,type:str]
-    HASS_LATITUDE: ENC[AES256_GCM,data:a4rXkYdsaXLrkAZa,iv:X7INwe/+b/+272nf9xsy83g6pcnUTuQQl/AbLwXXUOWx,tag:pdNqnB8JRJvFs3URcedH0p6l,type:str]
-    HASS_LONGITUDE: ENC[AES256_GCM,data:UYFEdu/hrzltNDzV,iv:ozzjMLVCpEM3W2yYCaUpetSaSbTszoh4t2Oxepskne51,tag:4aookzXj4EqtTLfORHLTcDcK,type:str]
-    HASS_MQTT_PASSWORD: ENC[AES256_GCM,data:iy6cohs7,iv:Ucms4ThfPEqWnXdWu+01wgDnQk4+u20ovXu/AgpJ5cQN,tag:sfsPMP6eEBfN3u9kCLAuKVJI,type:str]
-    HASS_MQTT_USERNAME: ENC[AES256_GCM,data:yVI3RoUv,iv:hNga/iTA6TUvMQsn3esprPnQc908/O2BreqfTsggyQG/,tag:vlf5Kf/5lCByeqORoAYd1pEQ,type:str]
-    HASS_POSTGRESQL_CONNECTION_STRING: ENC[AES256_GCM,data:Pawq0TMNzDLBCGWFzbH2rgEm43F3dS4IMLeoEY5ATrSyUPdX3lJqX0cpyYM92RMYcPLn505Dgr1OLV0KD9lKHXgmR/KVgTfNYxX4apURmvDLF6Ykyb+vU2IJp/aHDaeAnZh0FATEhkYtPqTEOahQtnRZx88sLYwDanWb9j/MtYxxw3Jxko09Jh3viOY3WcjbdBPtahyk2UKs,iv:dB4yd1Px7/yvrXrFslxbChpTgnPyLxXnYXFK2eyAHt14,tag:jMSWQ1CJr3KVVEcaN5zgeip0,type:str]
-    longLivingToken: ENC[AES256_GCM,data:ZNRdLh9H22GomRcciQdrzG1vxUfHNZLSQI71ekUIVHvWyhhmWqWHnE5E7BqSLPFu28L3GEENkOJrd04kjWhB6Q0Kn+R9gIVYs34csfGtyVx9DHB8OFd8VhyakJYryQmurgVD2Fm2W14szYO2yrevxNNVeGss84F9L0WG91cMe+up9+COg25qQdDePW+sldZTiKu1Uc3eudb1v1kZLLfzZevgTziQkYMicB3lcUm6ycokKF1wiVYl,iv:WLKU4ECL0Tlxb7uYSGf7fILe7Y5o2H+10DiQLx960EvP,tag:AVgamfTcCA45b0fd9GVU60EO,type:str]
+    HASS_ELEVATION: ENC[AES256_GCM,data:7S1C,iv:XsfoWQAvS5SIFZOIPl3U1WXPjtnjmauA9c6q61UUyg4D,tag:6d9vuw/uVvDZFjDshay2xbMa,type:str]
+    HASS_GOOGLE_CLIENT_ID: ENC[AES256_GCM,data:tI9ynSpR4ag5Y6Y+o0UnlAO6gBHbSd6hbsaTa2M57Iq/27+OJhvnoA2V7Hr62MFIIk1MnSgTVojF5DWe7IcuJSYflr7Bpikx,iv:VPfBcCmXzPcWLrvAQHJ+vBxFBqPxHE4dTbpbI4jBIQ8f,tag:PNznt+khEztfpuysrtNTl8wM,type:str]
+    HASS_GOOGLE_CLIENT_SECRET: ENC[AES256_GCM,data:lbCQ58uz0epP1fP1E33yE/EACW9WPKn9,iv:N4ZfrhTGLxWCv3sCHdPJTd/92SjFECsVdg12VwEufXfU,tag:JoSlwYjFXOPdU7UqIFLmB12f,type:str]
+    HASS_LATITUDE: ENC[AES256_GCM,data:3XVfidWOmiiD18H6,iv:1xW5F2OGXZ3XmSyhVJ/xitEpCKINC5L9U3k/Xod9akIs,tag:Yo5L0q21gghPUUNz9EX+b4jO,type:str]
+    HASS_LONGITUDE: ENC[AES256_GCM,data:DVn+Bd8oONhes7yW,iv:LOgejVCuo1hhWwBTcP/8ONcylPF10QQXo/LsIglHyfaG,tag:vUocNbLY4TGpbDx3b5QpBekC,type:str]
+    HASS_MQTT_PASSWORD: ENC[AES256_GCM,data:8NYr+ctS,iv:oBfUk5Zj5zC0q/cFbqqX0nUO/ezRLhZ3O5kcIyey0ZNk,tag:fegtNA8Y9yy8iR0COFtLvtpy,type:str]
+    HASS_MQTT_USERNAME: ENC[AES256_GCM,data:J1Ql8ERL,iv:YWi5lDJH4J6cXy5c+lp88LtWyD5Eh8uhDwg4JE194r2p,tag:OOyMAniTQZzUrClnGWckrWhx,type:str]
+    HASS_POSTGRESQL_CONNECTION_STRING: ENC[AES256_GCM,data:LhGZcdUv8OP22JvO3RwiNyzN8rgsaZRcp2bcwNmGM5HBiSKrXyfbADrlqQjexUnfmIxtTpT1Wxvku9h+p2lUGw5JIMpLEUF6vQ5P4Rtgscm1I67WNKcRli00Nf1po8vsyCqDnxm2Mtq59HuPR7gEIvHrFG/2UR2fnfP0EeN2z2fBqJiQ7KcqgnCdxNuHaAC7pi+Qhnmurm6H,iv:O8gA0CHl0/1n9/6bB88Fpn5pKAER6b/4Sqj62/JD7hzA,tag:ZoSLmI8nSmMoQvysD6UkEm3x,type:str]
+    longLivingToken: ENC[AES256_GCM,data:tAuKwnlQFqz04qzrjj/NmQGSuYAqpcbPSZxVErooyJgCEwrDXhEeZhPXc7h4nMNx0y9WVoGJ9juIX2U2gLAwrKgx+u4/1NegzIXEhlOCQD/gHAREZsPs6nxgTl6gjQ3ksS1yu9+mWuDJ59qlr+jQ2axcPH4XGY4JcQ457wrqtyqWU+66i1ohZ10NPhDiyZtkPYgQ+btBj9gx0aoYlxNJ6TwzaS+jVPC8lkf2WQ7VYfpgRCMe2DKw,iv:wEa87xYVFsjy1W63T2CqJ0ABCM54+pu9Lm/f5yAjlX5p,tag:o2ch7UN20Lmj+Ojy3xxzOHqO,type:str]
 sops:
     kms: []
     gcp_kms: []
@@ -23,14 +23,14 @@ sops:
         - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
           enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            LUlnUDWFBEBX6s+l4G1wp8MrJiShwdSAMAFCwtqKCljhD814tqzSic4iuYKdJnQh
-            mAQxJ4f+6dD5iRSMXv1WsXMQbODuzByq8sIk6t2GoH350Oqj6FdNAQEDlakFxM0t
-            cp4fwK7NqX3Qs2cq/xtQE2APRhe8euUahwkcNQDAllEv1PT+fIOhfj7KmmFJJoWJ
-            DnA9yHM2ylXSX0pdZay2mI08m23MCaR+Df1vX5KLAQIw5lQnGi5yPHhCZreVNt/G
-            qm7g/nTq/3Grx2E3f863LcW2iJv6uKvfzSJYeGyweNJ4hu4+crrHUF0t
+            jdYsm7Ay3STLYHDOHKcSxSZcezO1nT+E3gvkzXxFEh05IF+AaOZsvePF9/qC0CVW
+            hSzffksDXnUmnc6bctDxtNLlx9iSddByOaqIE8aL0QBdl0rygOhmTO1+KCWib+lt
+            rbds2pHWxS4c1CkVeXb+c7ymSxDqoH+X/89tFhwbj5A2TMHcq7WvgoAuAj8VR/m8
+            XObRpTmnCzjibK+5KpjGm+RjWGIhukKtxS/tHcX50RVuIFlTT+h1gVr+rGezZZkV
+            mW74Rra/Mi6XwmC/20tUP6w9sk/OzMvs52MJcUFIDo6/g5k1RfJoCiaU
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2022-04-01T21:49:06Z"
-    mac: ENC[AES256_GCM,data:vHNqwxscpQSqqip9BbJl1m/UNQBURShHl2pjocNHy1XmUc3qNrihPraquYQIiqHZTl/lGSPoVo8ttGBaDGgXlCY7UGUXXHWkXILZlE3XhshRim7VNk/Ex5s3T4vAdfG2yc1A1AFb9VNfvtsYqw8VZkdyOvAOqukuwoN9a51qcklZ,iv:7hh3Ew7bZy4qFcvDPlT0V+xG4np04oS5gAI2nmyje2CF,tag:q6yqgspH0E9FXam4vIj8GqlF,type:str]
+    lastmodified: "2023-02-14T13:02:57Z"
+    mac: ENC[AES256_GCM,data:r6NnbwN9hAzrdQBTIsl83ertJoHgGbhpeEzNb/ta/y9osSCF2MfE+C5gEjj7N1ffZQc+g81rtcRB9nOqjHI46cE5aIlbdM36k4EKWOa+aD5UsOIau2zIve2xiXZ3ObWas3ALqNMV8SW8vtl0+B/Ov/pnRAQI64jbI8Dh87jeGRGl,iv:ke187iV8Dl14MIm8rAMQtHM5ZbuNqSlKKJ4DQoCWgaiJ,tag:SDRiUMT7+lRORuLg5b4YohX5,type:str]
     pgp: []
     encrypted_regex: ^(data|stringData)$
-    version: 3.7.1
+    version: 3.7.3
