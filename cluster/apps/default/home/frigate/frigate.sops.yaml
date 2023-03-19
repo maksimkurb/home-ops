@@ -1,0 +1,29 @@
+# yamllint disable
+apiVersion: v1
+kind: Secret
+metadata:
+    name: frigate-secret
+    namespace: home
+stringData:
+    FRIGATE_MQTT_USERNAME: ENC[AES256_GCM,data:J8llsWdO6FY7,iv:mgWegA5GYqp9Bqbc8H5cQjeriqMXuVCS5f8CHky7fnkw,tag:E2ReubUHU9xlhUXtLBE5OvN6,type:str]
+    FRIGATE_MQTT_PASSWORD: ENC[AES256_GCM,data:jNrGaEUKx+RKaz7pq6IlHpw1JQ/kZM9T,iv:1joOmbObCiklMVM36XLFl4Tno5np4alNYovevVwhH5kf,tag:0uFSxsaGYtZkstX1R5k0HI1q,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            08w78LdyyTvEC90WSXLhye2ZHdXkEh0K+J8iPRbla+xMEhxlyRwTCmX6H9KMjbBM
+            znUNDiotWzw9cHo5IP+lmSzyXkrjAYE7QBOB0237K+na0RSOANHuV3PiPHmcs11I
+            DZrYTPWs0qP0sbl0eOKdAcoDUR2TG50R8ZdcAHqpYe4UvqfhRcOFa3iEVKEesafM
+            PcyH8f1cfDU8RQLDLTOTW+edyiowpRZNVXd1pMc3jauZ/cMW6d7mG/UGbQW8J1gh
+            ZoHOqFLMYjgEAZNEu6zCrsvKRjpS30GhA5OroSfsIFpnoIHSPnuU7+eV
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2023-03-19T22:28:03Z"
+    mac: ENC[AES256_GCM,data:olzGLjoDV+Za3we125iqh9ktC+d1w4q6COY+llU3OUpD3L4Z86xwKaC5WJcXQIwHYBLuQ+AMANhipeELkTq3b1f/kNUwqRZE4x5c1j7zZD2kBAKfyw7+OEpehzQ47o7GBpnyn3YDChWG3kfQ8Gr9/PwOz53VUeBazJNSvNk0vZUO,iv:JDXDX1imo817Bw2zw43wUll+5LHr3T8xOOOAfEbvSdiH,tag:RzwfxLNNwdHA+y96a0zAjLkF,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.7.3
