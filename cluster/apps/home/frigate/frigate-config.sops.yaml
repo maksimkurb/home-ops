@@ -1,0 +1,28 @@
+# yamllint disable
+apiVersion: v1
+kind: Secret
+metadata:
+    name: frigate-config
+    namespace: home
+stringData:
+    config_yaml: ENC[AES256_GCM,data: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,iv:+7mdj5xsIS80CdHczggGOz1bhlgkr59O2g4Jky+/53lY,tag:rcptKsVMPadOHgzYoIegEK3+,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            9K49Qq0yVtR9g+1in8oUj0riDuJWuBx0nT3WNKHtEIk/suwj90lbDYOOp2+8XzCO
+            gXFXCfKiVt1zU6dgz7FqveUsabnCFLQHEJ+wJKuwALqNWUHV37pDQ8FBMhhW91lx
+            Hj/EKU/VrC/dbPJKo/43LBsG8uEqsNc+yZ42sQqmeKAEftICLW83mGtardnERAtq
+            F4m76uag5iQDCh+d3BQDzNW/kWoYCRlSnU1EXj8C7A3PYy4EBsDeexy5BwZhn1Br
+            /2iaQytQnsbQxe8hgL3qdbFgVMTW4joXfsVwYtpfvcudtt9eoE8BsH+b
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2023-04-14T14:44:58Z"
+    mac: ENC[AES256_GCM,data:E78YOmItUA+BT2IZ8cmYkiwHKM1wBx+Uo14vrgZzYdBHSavwwyfpiHqN8aU/4HRk531bUj8ZVsmwPWyKMg6tWO8Xpy0i74J0QXCHU4MV4ONg3C0FGKw31fhe3Y7qtOccDedDg7wGRM0lW0QZ9Vqj/3iw2xlmaa7gL+P9W97dytBk,iv:YsI2373YQeL37Imi1MzG8145TQffDLDp3BcucwvKIrmV,tag:hPnfWAGmaPzZqPso3S5BXMlc,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.7.3
