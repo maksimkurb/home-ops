@@ -1,0 +1,29 @@
+kind: Secret
+ansible_host: ENC[AES256_GCM,data:pb+Efd8/L8Btawkupx9G,iv:lH+W5eywbkAnWwpXe9iS0ToKJ7ojDf2Pe7Q9P48S8HwJ,tag:0+yN1/WvDPyTanciKMEpx+pg,type:str]
+ansible_user: ENC[AES256_GCM,data:mZrI,iv:wHeoHcpDBqwNgiyXoB0OKLrYJoImLdhRoY6BA6Y4ONSr,tag:8IZDjJzYQGYQzB9OhJJ1l7ym,type:str]
+mail_hostname: ENC[AES256_GCM,data:PnIcW+iTSMRGinoS,iv:D/Dicmj9Cyu4uZBmlHi13mSkPP2lTwIKvHMYjX5LrYCv,tag:nZ7RWHauXNRu5RBunNLTVJQV,type:str]
+postmaster_email: ENC[AES256_GCM,data:gSZ2KbknlxAgqlAx7Avu0ylZ,iv:vHJTNJYoWUXIV0GnVg0Q0uotU3PuB+5tottogdpT1L6n,tag:9dyrjqbgx1ZE9IA5c7yZTA5k,type:str]
+cf_token: ENC[AES256_GCM,data:g+/4EIZo6iMMBZkySiC8PrGeCjYpLDkhycJaq6A5lhu7I4sGO+nk/vti,iv:P7zjoO2GBSqQ8UWAlLajUEyw9P+knViB42XHJnk7sv+E,tag:U+x/nDA+DF5sHyZ7VNYqX6im,type:str]
+mailcow__hostname: ENC[AES256_GCM,data:BY4t5egG2gfsXITh,iv:l7hNfEhrxJm+dj9VpmiAScUlUgPy799bRTxYeKQmbnuC,tag:xepBmLWm0px10uS2D3LXJa2h,type:str]
+mailcow__config_watchdog_notify_email: ENC[AES256_GCM,data:QYi/fRGPP2C1kiMZPOKzj2Z3MMnM,iv:PFTfsHK4daEkSzitrRIpgfgxLGOwfiVCByJn6wC3sKO4,tag:xa6e6zqew9WjNM6l7HmNEzjJ,type:str]
+mailcow__config_acme_contact: ENC[AES256_GCM,data:gWvKXdRsDG7s5OsR14wD0WlbfbgB2Jphjmaw0bZsMHf4,iv:d1UqMen18ROwvfInUTeDQd6Er2z+sRFAkKnT3BIEIztN,tag:GfhHnGbJfk0DLUcFPuFt01fZ,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            uiuxjFPBwb9jUZ51d3i3eUHCIk5iUahS/PPCCfUnDRps+oYFYPJjZoI4y0Wocmls
+            20DTe8GPM4v3+lPPBvH4sw5ewRw6EkOvWvcZwg87mwo5bQSG/CU911NN+5pbvpkA
+            myX8tveWnVv/B2aRPyiZDhJaBIjAtThfvLM8LP8lJXdFXOOztBGxYrhic36JMJQm
+            T/7rcY9iH9R5JutB01JsV9sQYqWk1G4tkH56aSg4yQ8/IApUKGZR86eumeECdRnB
+            5j848wWlbpEMtZUKiPkWhKmbZemzlzdeUerwEnjXVihOruXFLc+Pqppy
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2023-07-24T15:32:25Z"
+    mac: ENC[AES256_GCM,data:kLClLaWK9LjoHtMBKUMRH28jkG/A5r7t2Jmt1H02b6/9TUCtPCenIfz/r5LWeo216s6Oq+DS9SBtLH8FjZD+kn8xHJOkBM3nV5DecMpzbJceBLwSI8ZQqZMcchkSpMj0oNCcPUXa4tw7DDBaBlpvZ4LOCCfRu6Iktob4STbYmgPa,iv:h/ZBWpn2Idi3yW9gyT+3E7hmj5Gcj/knXt5jYe1VF+Sw,tag:VW9nX/hYxulIi//f1osWCxeA,type:str]
+    pgp: []
+    unencrypted_regex: ^(kind)$
+    version: 3.7.3
