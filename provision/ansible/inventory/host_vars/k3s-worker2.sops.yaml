@@ -1,14 +1,16 @@
 kind: Secret
-ansible_become_pass: ENC[AES256_GCM,data:q46p6vmRfeAs6phB3GLwz+7q,iv:JLJzhi3T35rGsquKFSTj95gn6TUQ4+GeKiVq6VtsSqlh,tag:12YsLMZIPbo0YtpbTDau3Tx3,type:str]
-node_ip: ENC[AES256_GCM,data:KTNj1Qrsv+BkY34M,iv:5UWQPc0KhKRoOd7h1yrAF42QUGcjT6HChC9SQsb0d59y,tag:oiji0h+s2eGIH7tmL1MpQQy0,type:str]
+ansible_become_pass: ENC[AES256_GCM,data:mUrmNDmU917uMeM2boZA6AAK,iv:blOH7P4hRUGjQaAb0FX1x0xp43bwV14nHwdD3x44ujTe,tag:YIMMhBQrI0T5g+xCMrN0hA7B,type:str]
+node_ip: ENC[AES256_GCM,data:LORC/wYKRIyV3ahk,iv:jz5JFd1s0nRz37J0eF3LQF0eA5gGUMNEpe8EJ+gIgXkk,tag:iokkK8wurtgiGwtWU1WSMkLU,type:str]
 apt_packages:
-    - ENC[AES256_GCM,data:4Ks5EGDrNNYCcQz7YQdVl/tKCW/JTtuje9/w,iv:hUTAK38eJMMoWNTCM4Hmu33TcqYz2E+ZP5MMff9Rv/kw,tag:jNJpLPfdDBMKKjMMaSLALa0D,type:str]
-    - ENC[AES256_GCM,data:Vq6wDnv5HsLORV/1muaeDPlCV+WQfG1f,iv:eWqAdz4QriB5UUmi6hxWCWU1L6PshxsNS0YM214imAWB,tag:yKdPcr/lIwjRJb33dPBdqEOK,type:str]
-    - ENC[AES256_GCM,data:ErGyH4h6Ag2FdCZeJ1FUeuVvccKXhyQo/4eG,iv:g0UpdBVv8E82wZV4m05QNWCDoZdw2fiDmFylSIV4xUmJ,tag:E+G06+RIOB0KncxkY2HgcH5Z,type:str]
-    - ENC[AES256_GCM,data:6TcZQK/w,iv:e0ND36QlMOY4RLCMGahncBjmyFKpXXrWeDtSQdhriMAO,tag:8ewCTwqhCeL+Ifv3usBXW6xD,type:str]
+    - ENC[AES256_GCM,data:mN1lCL5L/2QdX3G6Hrrb22hKQq+JfBT6+ZHp,iv:ijGJGE7D8TWnH7G9PgZy9d5sFesgZ6SmWkiN4foblobU,tag:KAcc9Z9WxfTn6oF3em/b235+,type:str]
+    - ENC[AES256_GCM,data:jgjAqFuDiaRHQXZ6KZEGUgiH56pJjkJF,iv:8ZjVkVYafrX/1dxTWqq552SLCKQGZfRS791gloXVKhbb,tag:nOeBYXDwwifXuhI/cg12aVxT,type:str]
+    - ENC[AES256_GCM,data:iKzEIAUNgh3bD4gIQk+TDk8j4crOStm+COmG,iv:ABdukThNgPQtK+tzHYI0sX0owzolPabEn64pBReDePVW,tag:4kaYvkXxcCve8JzDEgJMbs/k,type:str]
+    - ENC[AES256_GCM,data:M0flscsV,iv:HxIZIfpH17E3luP28wKmGHwkOXByH/4AXl39vqYk0doh,tag:9IDGyo62ltkHsukrB3+krKp/,type:str]
 k3s_agent:
     node-label:
-        - ENC[AES256_GCM,data:yzq4ZbpeimdhqXUBhsq0WyRV,iv:19XMFlhZ/4ETCRN7YvvNmhkAhSJfzgSMnCSzkprm7yya,tag:lB7oILK1iTFEgkiKOeSArUN4,type:str]
+        - ENC[AES256_GCM,data:Qkoh/m3mm8Ta1p5Y8YZ/RgpA,iv:sUIbNUbsAACexEip/jcvcJ41QRez0IruZVxhvgJW2CHe,tag:ew2DpWiiMMKWxMwOgkSsnxKL,type:str]
+ntp_primary_server: ENC[AES256_GCM,data:rreaDI8tRJITjvoL,iv:80ufqdpAvqVemWe218IyHusSvQwTgSsKiqGREtdozmYc,tag:NPubWxlxnnhfwALg5SUqi/CR,type:str]
+ntp_secondary_server: ENC[AES256_GCM,data:6cOrk8Fc7DqAPp2C,iv:RhpX2ex/9uXlpNcV0vtBcNJOlFCVqbYipwZls06RAefD,tag:5JXEoeVZLVDbiaszz9EPsc44,type:str]
 sops:
     kms: []
     gcp_kms: []
@@ -18,14 +20,14 @@ sops:
         - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
           enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            UTbeeVGmsBhN578vNbHPDufM/EmyqUp/KrcEf107VejH6feciODpKH0cnGmU5ybC
-            aTcSsnacC714SxA1P9JL5oK5gNNkdlbf079ft4mEJPJJj3LCP6c9SvuFGy9UzveX
-            Xu0egL5C21vO4TuczZPqkw5wPRU50Z1382LTEVUUlRrdyHR6gF2W8KamCk3kHaCQ
-            0194ya7NF0y8OjHoR3d0ORVxkYkiCD8W90O6ps3wTVlPHn1Ww7QuaRTB3qjYlzal
-            JZvf5qIMe9vRZJHOLIj7O8e0e52+lo+oYQFouE+dC7BB/0cGrkKTKgFa
+            CmrefZJiQQBrMr1DZPj7qA5KeeQqJ9EJBglI7+xASZW7yT1HjVZRorvVHyw3Y49H
+            jGiJ5pxPllV/KGQBCzeqXzH4b7uSORCbRnTGyANnFivnolKjaeOp0lmR5BRSrreL
+            BicrLq3kbZdvSfDECu3dO/GtbC3KkL9DyltqtUG9TVUVetWO1OfbJROMPbhXz3un
+            Mpml19soEnV4b1zJLZBhd5iPerCzt2piHf6qXQedcjvmhnFS8zqBsDFLRkmwPDlx
+            gnM31RPPbwSINSf4s17BfUcfatHW84LfSRcEl2aOkSQsInAZMhK1q91n
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2023-05-07T08:56:05Z"
-    mac: ENC[AES256_GCM,data:n1wksgCIDN5pltncw5x69eqMb6gDtqVixBA7l9oPyEn+kxbephXeTaAhEvm3BNbDHhOkiY/apZa9rRlSU1WgscNxSTGcVI+47n2eIBturyNtBEV2ExhlhelrZyrW9H+3BsYl/xEov/TBcFzQmx273t9IkVZk1+CMUjO5XPAMLElS,iv:JCwkoU9LSVHOYzuWNl77nTjdv2uKwT6Tfkl+5dePe2u7,tag:sApL4jAopQxW7u0xk0Yq+O/q,type:str]
+    lastmodified: "2023-10-27T19:33:19Z"
+    mac: ENC[AES256_GCM,data:tesuZ+QOcmzfSBqJYcRu9Gv/g62sDVzldGd0krziq4XiOx27+pATFDZXBxllxIZBY7fGpTWgogLVIsRzXPoQEinD5WUAury4Ab5Wv7jSlhMygghRSaebpakmVIz5lxqssaiBJykbStAq1cWzQOnRrCx4Uzj8Jx0MbtKhTngp5910,iv:dwZu5UegW1JiekxfI+V/hBmq0y8yC0Vf47cyplY0zWbb,tag:2K0c1f3puNapaXdPhThNT6lw,type:str]
     pgp: []
     unencrypted_regex: ^(kind)$
     version: 3.7.3
