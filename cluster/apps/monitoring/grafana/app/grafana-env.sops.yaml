@@ -1,0 +1,27 @@
+# yamllint disable
+apiVersion: v1
+kind: Secret
+metadata:
+    name: grafana-env-secret
+stringData:
+    GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: ENC[AES256_GCM,data:jy0y2jg0xHf9w2llkDU8+pSDo8YpmuUZ/MNB7GnzlRS7jQSg,iv:xyasHa8EBUf6GBGBlaCyz5Mcnau3gq1GFVCz6KFS8iUg,tag:AVTqkYhzzNEcMpSjIMKXZFUm,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            0qy7IHm0/yYb4lHfliTXfk6Z0uHCEea4IgzXYH1jKqm+6Vj2vQ+5k/hKJkzcYzXH
+            +fCQCoa4h87yYDKezW8CUVqyCzCOyMTpFbqTsRHNir2bPJkJSv193dZYkf6zFqV9
+            eguxaPEZEZZUiJldzXTCNiNGWcnRcKh4/usE8/BuklsfU6gNePyjKvQEix1/IwJ3
+            0Q2icGh7BbF18OE6VPUV3XPHFpyx/dB9N4qNnJLVsLcaxoimcEZJiZ/LXmHYBxa5
+            VJHKoaFtOZQA2ataGRcWfciw9q+n2G5nXN3EljVqBRXHEAaNqSD/fWYR
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2025-04-14T19:25:01Z"
+    mac: ENC[AES256_GCM,data:3oVb5wzcilQ7lXSVxoo3xMTLyRtI8MW9RZ9EQx26CpczMgeL2DhPAKMXFH/RkgeyHIGV6jRqtA15nm2mvLEdDKAZJKVrmGl9xfbWrb1F+nr1ySe5A7LpcXAUcgYb+5U5HBFDh9seZ8la7ikeMPVxX4YWJYiaCkJCVGdvuC/la5wJ,iv:1qUzeSF7LttEZbaojCZ+ezfQHDUGiHIaScFjz85jioOK,tag:lJU/1EssrsmEnydj62GjATHm,type:str]
+    pgp: []
+    encrypted_regex: ((?i)(pass|secret($|[^N])|key|token|^data$|^stringData))
+    version: 3.7.1
