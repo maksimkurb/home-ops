@@ -1,0 +1,26 @@
+kind: Secret
+ansible_host: ENC[AES256_GCM,data:lSOaZHb8E+3iud9WOsm/,iv:1n4FfrD8127HRlaxFGuVW3l53q+DBIRu0jiu/iwukjvz,tag:KPrIQhyaWafq+I7go1RWspx/,type:str]
+ansible_user: ENC[AES256_GCM,data:MNATax0D,iv:BY1u6JCYHW2ZcJbRADsIzwMnAGJQiNfb69xeCZEjlec7,tag:mcvU+Pw79C6Qk/HZIxyTM1H1,type:str]
+ansible_become_pass: ENC[AES256_GCM,data:mKmx0J34EUGrLfc1dOK4RnmI,iv:RabhCiv2ULhwCqhiD3p0IzXgH+GZH/ZlWrSUcwCahp3E,tag:1TSAtjOQcgw4as3IkIAljrg0,type:str]
+node_ip: ENC[AES256_GCM,data:BXmQWpB5pm8Yi/B5,iv:xUNYZso2d8gT9ylr5G/ohAxbcioJoB/W3LzXUSQJn743,tag:mdZ70t0sRBKh1wbAo+py51qo,type:str]
+node_domain: ENC[AES256_GCM,data:gyVh1sqpI6q1Fuw/HOhGx3+6TRhu,iv:GqQUEkzArPEU7ncVOfeqqsdvgmIEcjsQ6RILxyeSBVMC,tag:LcKIx1GnJ6zzJJNJqCTApjI8,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            5utVDB7cTlVyvCNQYEqFvk+WTZ8+wSyMl1hR4kFz9mMZfYVJFIZ99qvuRMrs5WbQ
+            8Hjn93/MXGds6MuBHWhZFAgzmMlj1yAtDi4LFVPJxA10NlR+IX9Zs8zvCN7mUkvo
+            C9PU+T14JWwmmZmDGzhX/CAv0dxh4uEZBKF/xX0BKNRy/B78fL08U4hA4ilSFnvb
+            HVVGikXLbZQyzMNc8ns0b1VMjUd6xh4S12wnDwnm19Mtq4RycxE51H71IL/ux5/0
+            m4hUfsAb+c5sTH28myQ9eCxzfxESpKJx3jdvQ23PoeIF5kpjUV8NrVfN
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2025-05-31T16:26:22Z"
+    mac: ENC[AES256_GCM,data:K3vFrYEAZrvPAdGkE6d6IY2aCj9jARjzEii6yrJo7zJ9U+MybDF2+tmxhpaCdQcgUmcrlEgzapIvYRWvSP9Gse+cpaS1K6yZM1g1kV0Cth4UNjGGogYEpHQML/GJi0PcOYLKms+uTdrylUfqe0G4hhXRVfiIEvBv1A4ZCKwD6PNq,iv:q9ddK59KWjXT8SH1GbgKVBpWDE4NSIsw/nstgBjPgvOL,tag:JNJBWgCBF0jgHqxaJcssSjbx,type:str]
+    pgp: []
+    unencrypted_regex: ^(kind)$
+    version: 3.7.3
