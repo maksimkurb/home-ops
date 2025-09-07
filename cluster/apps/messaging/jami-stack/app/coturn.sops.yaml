@@ -5,7 +5,7 @@ type: Opaque
 metadata:
     name: ${APP}-coturn
 stringData:
-    config: ENC[AES256_GCM,data:E1AMUqujeZz+WGKBJf/mVzjmZy3SooXJmZg5+Dyq9/xYrhSzmlNLwGRA7DnM+AQhfvWCbc23b3QbwLM6997qHVoIPyJwG8hsctudp9OGhUyCYZ1hyQ+sJ9hJ4B6cfAu0vlpmVNaFdSXPkQ0ib8WhhgIY9rHRNqCwVMrHmYSjZiH6nxBv7WACsNryZ2izAR92gbCxJ6m/N4zL/XT5NMh9XaXCIz+uoNYtTt7k+aYPHQ1eBcQ03qx9IZa1oxMmhGy9mcq6qcxH7XLQ9wUND3mifMeAAJQUh1eds/sjlIhuFliYpCANQXjYu8FhOtGa,iv:dK3yVgu0GqDczigeFZT/jMRonl2SGnzZu5AdlDuDT1BN,tag:sdvxbM9KCqZtVtNjg4M3xgvL,type:str]
+    config: ENC[AES256_GCM,data:fwAZlFJu/77cGA4L14jBBAq2HWpY88jPzbYWAufld1L7lJ/NgvgP4hhwhb7zpsu1H/ld6tx3xnNBBMw1Zkbe0zG74CdfnzCNmfGXmxyrP+ZBA211MOthKOaJlSEC0W3w6QeZ2ZpbsBxrZsGFExSlmlzf2Jf9uPP5+/qab9EZ9RB+3zUABSU23NjfBrAFDVP/toimajosK31WeQ+CwFpWyLB+BGjcQNvZ85K8bJRjm/POSTl3uANQ3GQGPn5z5BjF/qdPecPvIu/PzML4BR8tyorSwDzzDej0Sz9FMfnhoje08M076FMGE7NQ3NtXPQFAIH0PEXvHS7Vmkhulgf6E/9utwXsY1kA5OaI0uR52AqQd,iv:Ny/58KA9VlqduMeABZb6qHXHE8mkI4gsdocaiMopfPVx,tag:OL3dxxXSZZRO8JtHO+T/t9gZ,type:str]
 sops:
     kms: []
     gcp_kms: []
@@ -15,14 +15,14 @@ sops:
         - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
           enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            kX9IUlxY+eN9wENy4bz9ifPlTxBquyf0/iastMknANXcVdIn8cPjeRy+Psu2/gk9
-            K5FcH4H3pB8kXGAsUPSw+8KQf2gkfzlvVd57aHrBS+7TS4doCqxlkj1HjcuG7JTR
-            RPzCh+DqxVOSF7x+FztmnVV4CzdeN9SoR6Wh4uQVNASKKU0D9cYESO9Ps8S8RLmS
-            CxNdzf0Wv4m9l30sYdbQiB4l0w4b2rkDsaT9NKgHPNQwTDAwKTl3wwvH/F8mKVkz
-            4hEYskypZhPjfpWbPGrt4yWpWdjTGJGRfoBkdDXVaWAIkbb+ULyBJDPZ
+            XAgJ1T7QpgHSi6z5tyMeLWS262V5lwxHoVMVJwWHx1yPuLnGvcj9K0qHA8hF29bO
+            sWm5v98npu1SEvucD3xjcs8IQIkA8jMDKZCqK/CWGdjRcAHFNG8JKQM3DeytPPlH
+            X2lL/sqOMgqyZa3pWOMsrf+aE+t9BpOmJJFAmHr1TkW3QdKsQO232+VLewlr9erN
+            Ot07nsh+GYJGjs79hSx/873gyumkGbt0tQKLK6AFp8bAVoYemv89ZwH3bKz4tqxG
+            vLWRpQ1DXJK1aWluB16HREM0HCj3mioiJIp4LrSSS1WHEh1mgj+LIuxW
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2025-09-07T16:55:30Z"
-    mac: ENC[AES256_GCM,data:9T+8Z+FOAxE32iFFzjkd6huIYyLmxJ7AH0/1DhRC8lobndw6dgwnxvZgk44H3YO9OMvG+qrR9321CtIqITtC4cgdoe7kULGyi1pA2ClwuHcNqRh6kgG8N/yWnOJS9Isrgbi8RbFpN0Yd9pD6Iiz26HnbQF3fwVKilnFDucM7YlBL,iv:tHx7Jy9RuX4EfCsNz6bDRz+5LBkeeeO3H1WIhRN7okCg,tag:Q/7MhwOau90ksYJ+YQG3Jr6j,type:str]
+    lastmodified: "2025-09-07T17:05:18Z"
+    mac: ENC[AES256_GCM,data:zlp/qSL0EeD6c2PLhgI4YszA6cNi233ETv8cEgaA1NVRUdUFFBvkr7uizJCnmx8T+L08GBBtA11MRb6Ijw1mvJp3jJvYh9vaoYFofcs9m/oO+BWogkzt5KRV2aX+197j/WG/3l8kCEjo3TU8X0g04N4rzfoK/Pf3+MDdRV8J5S5Z,iv:/Tzx76pAMbGRRzlRZsEyozQMd9mJFqhQdmnc3A+Sf9jT,tag:L8BTLPiI6uOZg8jOsX0YK/d8,type:str]
     pgp: []
     encrypted_regex: ^(data|stringData)$
     version: 3.7.3
