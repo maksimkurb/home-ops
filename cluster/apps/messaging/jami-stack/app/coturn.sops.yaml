@@ -1,0 +1,28 @@
+# yamllint disable
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+    name: ${APP}-coturn
+stringData:
+    config: ENC[AES256_GCM,data:E1AMUqujeZz+WGKBJf/mVzjmZy3SooXJmZg5+Dyq9/xYrhSzmlNLwGRA7DnM+AQhfvWCbc23b3QbwLM6997qHVoIPyJwG8hsctudp9OGhUyCYZ1hyQ+sJ9hJ4B6cfAu0vlpmVNaFdSXPkQ0ib8WhhgIY9rHRNqCwVMrHmYSjZiH6nxBv7WACsNryZ2izAR92gbCxJ6m/N4zL/XT5NMh9XaXCIz+uoNYtTt7k+aYPHQ1eBcQ03qx9IZa1oxMmhGy9mcq6qcxH7XLQ9wUND3mifMeAAJQUh1eds/sjlIhuFliYpCANQXjYu8FhOtGa,iv:dK3yVgu0GqDczigeFZT/jMRonl2SGnzZu5AdlDuDT1BN,tag:sdvxbM9KCqZtVtNjg4M3xgvL,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            kX9IUlxY+eN9wENy4bz9ifPlTxBquyf0/iastMknANXcVdIn8cPjeRy+Psu2/gk9
+            K5FcH4H3pB8kXGAsUPSw+8KQf2gkfzlvVd57aHrBS+7TS4doCqxlkj1HjcuG7JTR
+            RPzCh+DqxVOSF7x+FztmnVV4CzdeN9SoR6Wh4uQVNASKKU0D9cYESO9Ps8S8RLmS
+            CxNdzf0Wv4m9l30sYdbQiB4l0w4b2rkDsaT9NKgHPNQwTDAwKTl3wwvH/F8mKVkz
+            4hEYskypZhPjfpWbPGrt4yWpWdjTGJGRfoBkdDXVaWAIkbb+ULyBJDPZ
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2025-09-07T16:55:30Z"
+    mac: ENC[AES256_GCM,data:9T+8Z+FOAxE32iFFzjkd6huIYyLmxJ7AH0/1DhRC8lobndw6dgwnxvZgk44H3YO9OMvG+qrR9321CtIqITtC4cgdoe7kULGyi1pA2ClwuHcNqRh6kgG8N/yWnOJS9Isrgbi8RbFpN0Yd9pD6Iiz26HnbQF3fwVKilnFDucM7YlBL,iv:tHx7Jy9RuX4EfCsNz6bDRz+5LBkeeeO3H1WIhRN7okCg,tag:Q/7MhwOau90ksYJ+YQG3Jr6j,type:str]
+    pgp: []
+    encrypted_regex: ^(data|stringData)$
+    version: 3.7.3
