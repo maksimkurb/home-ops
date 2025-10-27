@@ -1,0 +1,49 @@
+# apiVersion: 1
+# datasources:
+#   - name: PostgreSQL Lab
+#     type: postgres
+#     uid: postgres
+#     access: proxy
+#     url: homelab-pgsql.database.svc.cluster.local:5432
+#     database: YOUR_DATABASE_HERE
+#     user: YOUR_USERNAME_HERE
+#     jsonData:
+#       sslmode: disable
+#       maxOpenConns: 100
+#       maxIdleConns: 100
+#       maxIdleConnsAuto: true
+#       connMaxLifetime: 14400
+#       postgresVersion: 1500
+#       timescaledb: false
+#     secureJsonData:
+#       password: YOUR_PASSWORD_HERE
+#     editable: false
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: grafana-datasource-postgres
+    namespace: database
+    labels:
+        grafana_datasource: "1"
+data:
+    postgres-datasource.yaml: ENC[AES256_GCM,data:HiXBV4fmCkH0iQCQ/VXFvFAwJ1Teg2zs6bZgV1wJryHaEXTeqfvX1sdbZmNAkCZpu9XT60S3CaVq6qB677L4gIzRtw/qR/TzUiql1IXI9SRBHUY1tgn5GTqVSGJwXcGxdBPE9QyVG6yVbXhAK8IibkTRDC6ZRVZPVVXjvhtOqvLLesdvlsT//xrVSh50Wnis1Njun2qn8CqyIHGwCYNkGKj8CXkAdE31wJFFyhFwbYPoBiGE165ZovLBzPo3oXjajVcKLq1nCEbkMKUvIFKJEv5c2Ul73Zs9WRcyz3FBgoy8ZVBZqpuMw+j3Zm21wFqNT9kcJ+6ADCPekm4Cihm9hAtQnvkoBswbOo0G+fcxVeNgw6QOfpa1OV9xQTzzJ1xYmfEWxO5cxnNVBUwAI0EI0FSSa//W/CI5zprVBbzDkx7S9KUfdw4bLkDOFh5ERp+n7yYrnggmv6+jyjc67QTKPckq5R0giN+Sl9W+wjZfY11b0ODu4NNeA648zgDa4j6P5l1fLwv+2vIgG+UmFNHQd74rLBwjpQ0y2jrbFz2+XPXWTOuVdDEGbkTG81fkNmdPDLGc9PsvA3hwJvQnJhvufLDLLvTxynEAGx69LTZw7F+8AhBcMdtyyPv3hBu1ShPotDfzoCFRjMnZ9jo26i+U9wrYAhdk1Q8pDoBx8kU7,iv:2Rdyh5PFI+jCDCh8/H+U8R43ihNYNIVIiE5o4t/NmtSn,tag:X7o7dT0n+3kFLKILLxKGmB9S,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            CTdHAQVAgUbRcJmitkxodYzSokE5KijjZe8lzbfyJ1lJybaCUWdCYlCZUGxTSQKw
+            hTmTX8Q30WhqSpGVZFRC10dCWBU6t4UYUJdCJcdbcm28oIKm+x/naZTHqXlqdvBS
+            qZP+9NlB+dc++QKE2RAD8LDmqweD7mVEnLdM7Qvycb9zwwiFdkxc8mwB7dEAZVMq
+            5iJ1OUCPLf+yvsDIZWR4WXx/dSKfEbt/2c5hiUDbpdc9z09OlTjhWkLria3LyTxt
+            OKTDySNX7xY6SXDZ/jCHk1EbgzUOcMlCtoEWrlMq5OJWMdFoD3X6ycVM
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2025-10-27T14:23:53Z"
+    mac: ENC[AES256_GCM,data:0xgQo6DJhdgVYLRsBQEH34r+aKZz90zEp8I1NZeuTP51VmUX3rnPESKO5UWNz9t9PFSb9Gzct8TS74iIPbxHvJ7G+LL1hiVdO2kXFVAt2sGRVQnMO77OaBkJSsMhxr1bnWmSNZki0tRY2r9B6ziHglvd27vW8helajimfqnk6RAM,iv:4AhRyct7I1cvAw7pxXoTRVkzbc8njYsAQyopDOQ367QK,tag:RT/A6acNq4Ck51SwivDXKE/M,type:str]
+    pgp: []
+    encrypted_regex: ((?i)(pass|secret($|[^N])|key|token|^data$|^stringData))
+    version: 3.7.1
