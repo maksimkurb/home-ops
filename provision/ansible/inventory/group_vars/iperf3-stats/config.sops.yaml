@@ -1,0 +1,24 @@
+kind: Secret
+#ENC[AES256_GCM,data:T/Z2Y68owvHm6jSlgXF4ETerLUQO8OXXv4Yukw2JF5/bCe0WFHM05vL+Yy/YWKXz/CMNMKuE0qSELCi6CEiyq8WZ,iv:8oiPyR4yajTo3mJXhSLWZtwdcxuxcIlnsyiwPDGMbyv/,tag:63dcAl6ZeF6hYyn2avj9bqiC,type:comment]
+iperf3_client_webhook_url: ENC[AES256_GCM,data:n8JvB7ekBuCCq1YHMThTOAKfv5VHGh5B+WTNvsFmPFcWOB5Fy5otOzyA9BpQe6pHX3TG8MLh3jZu3Qo9Q1S5TfJdoQQHyl1KKpp6,iv:e6Pfw6RFBsjaKWmCsSlfFfcNM5Y7O714CZqAoShOcb27,tag:bB2uE5gIfuBf18RF90a1huzD,type:str]
+iperf3_server_port: ENC[AES256_GCM,data:METv2oEj,iv:c0wc+mx0eNDGP0oWuVOJJMgDJ5Vjm1VzXFLmSRJ+hOlb,tag:QNEC/QHwfrexUiT8k6xcXSmv,type:int]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            +MdgIpxgrmJzVeTEWFaKqmFFkVwFn4ZgJUM6SSB4CeBeWIsrJwE8Luyfc41us0MC
+            WD1qFQlLqDqw65Ysfrz4RxYa4URtzvWipONyksXCjn3zhMNYodRVzyEP7F7m/DbG
+            sm/+Qwlb0AvIg6f13dzG1H4FDTAen2hF7YXqunjBGCTUfo13IVVR1XHXi1q+md6A
+            nbuLQ+to3E75d8xDRb+J8CiNKVjnLrrifM7PRsjTAZl8Fysuw7j7fIUCl/7cgDhG
+            pjrPM5KnHRs5+1hpDni1vVz1CD4pIrsVKtE158H+Ii1af8RuWo5lXYXF
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2025-10-29T08:23:18Z"
+    mac: ENC[AES256_GCM,data:Dt7NYR5Io9O7MN+ZiEVF61w4qh+hW3CkFb6dWgObjltdgjXWyu3JqEsXC2ZAf/Spe0AOv6uINndr0H/y/ilsZlC2lB9cRYblnbbgR5cO/pXm8AX5UsLE7l8b0W8b2ZdBhZ+w1fgMLq2XYBDdAlbjWQB2QOrzcuUwp0CNxklwFWlB,iv:q9ZWQ8mW2X1yINZZz4OG4512YFZcsJYHRPeNf02d6Y8i,tag:82CQC+XpYTifjAEOH1PzEHo0,type:str]
+    pgp: []
+    unencrypted_regex: ^(kind)$
+    version: 3.7.3
