@@ -1,0 +1,19 @@
+kind: Secret
+vpn_tgproxy_user: ENC[AES256_GCM,data:UupJ2cj4,iv:iWWbQGsqKo6M8LjP1b63eD59RH5DnPcXD+Hsd6zR6Md/,tag:iWrHPmjnIeMsW0/ztpWCF5Tp,type:str]
+vpn_tgproxy_password: ENC[AES256_GCM,data:c4MNQDio2b3MpoVPdPFebiauKcaQM9QB9J/UEhX4l7NyFXEOOOxERPKx,iv:ZWObElhuiNStkHSolJY3S8S6WfUqOzLUFjRrWtyaupXo,tag:2f33lfYTmRR/riSpasSj8OaA,type:str]
+vpn_tgproxy_port_external: ENC[AES256_GCM,data:enqYmtp/,iv:K8arklrYhQhseKXk9OrsL8PzDnZxx8EweZbctMJUDKj7,tag:i1kPX6h0vLaM14xAiLr/RG9p,type:int]
+sops:
+    age:
+        - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            Xs3LqYjc4zKMEwxkGOKocrPAm95cC8Bf3F51yAtA9a6ZrTilASs9/6sD5RIwj4n9
+            hFXfkx6p9UPr5Nyv3fewe0OSomsbfZw+RrjhnnzTyqNSTXCjVeJDmcc1nJM5g6z3
+            DQAiEjS6y1JaRE4P5p0Ia6YFMCNtq45uFdTlDu9huuWxTKBNCRPPj12b6XlFEYlh
+            GVl/uG+SjV/Xj9lU/vrEohyO95TCZw2x5jNZdGuyyLV73WUlOJmLFSTSpqjGZuPe
+            DxONicov4V0hbmiiQdHk/yGAg7GtbJtBNPgBXrpzthgRMFSAf0yRdkcS
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-01-04T11:47:09Z"
+    mac: ENC[AES256_GCM,data:jLBKC7xuQxVAf6HgK1ky7uu/s+2Mj6qmn7W4vhZq5UEbncrUkAURCSVpHkJDzdymRJaSE6RQHMr1CDCXsEnHCA/VlnvQ9iUdK81Nx+xvffoMapa8txNEiXCkT4o/w3+LJ2etjMFHmMFHfFCyt9cy0Ky4jtJgU+jNbsctnot9k277,iv:VO9c14j2I8RNppV//omtxlnwaEMcItq4F399RM5Xj7jP,tag:M/Kj+Q1grP1qJyBgTrBckmF+,type:str]
+    unencrypted_regex: ^(kind)$
+    version: 3.11.0
