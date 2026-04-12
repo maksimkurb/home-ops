@@ -11,6 +11,8 @@ spec:
     labels:
       app.kubernetes.io/name: *appname
   dependsOn:
+    - name: coturn
+      namespace: flux-system
     - name: minio
       namespace: flux-system
   interval: 30m
