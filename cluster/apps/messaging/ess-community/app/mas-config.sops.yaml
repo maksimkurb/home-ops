@@ -1,22 +1,22 @@
-nb apiVersion: v1
+apiVersion: v1
 kind: Secret
 type: Opaque
 metadata:
     name: ${APP}-mas-config
 stringData:
-    email.yaml: ENC[AES256_GCM,data:H/8LW0KSHx6Y6IX4dtfh72WriP9SrqsD1l8dmsl8yMQGh68JUdKPvWFFYqWVkc6e+2M41mvkgBjF0AIsZaUbImsSa4S5J70NOhoHC0K2TKsh+Bo5NpoJ2/CNTeDE21pYrA2ByhWrpPV32JDOqghnLuu+Ms+/9w0BZlbnvyL7g4y3sHhpvCxpztm2ABgkQ0GYF2uMNbPQBTQwT1IWhVweJ6rxE9I5Vx0i9E3bOHgGbrUpiYpCJHXoHXDgDG3A9A2T8N5jrkbpjYRDTOu8Y+4LUxBpYvN/aUneg0avQGLUb/0VtHqHRwrkV9HKfOCln8BkPTPKUFn9pJhJk+FwSQ6sBQ/TGBtSBPt+,iv:FUTohuXBCKf01piRjKOBM//6CE+lRVa05pNHq6tnKqcz,tag:arrsT2IUvoFaSOE4hK4SNMn4,type:str]
+    email.yaml: ENC[AES256_GCM,data:CgQLNEf9GIT60Qv70FDanJ4CmU0voT84t23d2rebhrKZJvrBpdqd5JtuOTnHN4Opbq0nem+YdDIdZrKIrrqQzueyFqKPhstiB3CgDPt+1eXK0InNZWoNPKjfHLQODQ12My3+oivdovY2U8+UwVIJfQ2XncaucRuvc8/rEZB8y6mbxHmsRotjX2eIi921uNsNZrntHJb6h8FFWUiQ9xEUYMB40hCzspt9FMPVc3cXQJAbrzJWopjFXGJabwE/2pq6dF4pHj5q9qhNba3gEvtADrJkhLTkTBzMCs4UH85XxdGqbBxGd2u3/JfzVuFTXVuJcNwS+OGU2jHJY/7ev6i7J5wPwWUfSCKL,iv:8ztzMcdaMIQ99Ubx0qAAZ094xGFSghKnAjJZ+3HirOVi,tag:m+fQ94xc5YTv2TRe2fp75V4L,type:str]
 sops:
     age:
         - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
           enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            9omU/0jVhxbUNVx7blYb4HORATvlSu8nV1FXG4VBJGnaeFZWSdzxkr1yFqrYsIgG
-            hahxjYcmvsmZFTEPsAY3wBi/oneT4H34hHwhqB1NqT/ma3teKL+relsLA+OPrIHi
-            KyZ88KwjV7TNyUIzvuKiL5GtSp0bSbxndSnlfCyCb4Dn/Bft4Sv6DrML/pn4fY5a
-            Q1iMqbWbsymJzIRf3HDO1osDIkprKf/kaVj+bNVSsRLahkmtp71Tft9k0sMdpmL1
-            Dik77UGPjcihnoWmFaoZRRONJzsas4tkZ7j5df6W3jRD8U6ar9NASuUf
+            FG8QL24zWgy+PnvdJRnVo9qyi1Lamnwu729uDk3TEc/lm3usSExZpgHuLBrZOKBb
+            QVcjL8L2rbr/EgqxOmuXfLfLTX3bsdCnVpVm42MhNr9WoFkseIkMK3VEbXu9l5DX
+            mPxayZ8i7i2ONqQOWHdywhBHkVcRHDoJ7AdbDCT6bLdY4099IklXnV/sQdrAJmU4
+            KPAUnQgYqS0R8FWfjMwnsVuy7FAGjEjtqinidE2XYhl76lbkQtosU8F0PfvLDQWW
+            iflkG20UN4CLL6S4tKJ0ic8KesugA2rqyAh7Wf01xdEbdTvIU/e94vZk
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-12T11:48:14Z"
-    mac: ENC[AES256_GCM,data:Ypwyut2iRer4QMAWYkURYPfS2hqZxtRzzAqJRPjxAkJc0x8LESN+RVnEQEYq1zNo3rx/U6yi88S0nzt0Ato55fv0dLbTHdZOWVgoJgJ7jbCQOVEsACzjg7gi0FDN1eAmkn5QeMCYphNkpMqvAty2GwBS3sGzdDa5e3EBfxqJIgAH,iv:hDW23A8CTN8fbh2Dd4rBXLgX+X9QE+80E6BohinrnZ9s,tag:1lNoJr7j+XElPdmBrxaQojW5,type:str]
+    lastmodified: "2026-04-12T16:13:37Z"
+    mac: ENC[AES256_GCM,data:5ca5X7ng+CkDlBqjgBxdnZSFASasCog/kN4PCXmLRkxGc0F8YW+Rtu3RimUdrQHlgiW4zHMVDJX+k6T1kSzkJirA7Wy8CuiuzT85vsdY/+dIEVHal0k6Kh89uC5kTqUTUZYZrK1KsvdZpeCAD6XUNcAYqi/kilSs6frN2OJk5DtW,iv:+lcbD7IBvZoR2aol7naVBY0wfsudYULSnGM2R4PfvytP,tag:kz+c6HJKd4mqF1MOBHZqVPYf,type:str]
     encrypted_regex: ((?i)(pass|secret($|[^N])|key|token|^data$|^stringData))
     version: 3.11.0
