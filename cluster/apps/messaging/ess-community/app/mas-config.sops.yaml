@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+  name: ${APP}-mas-config
+stringData:
+  email.yaml: ENC[AES256_GCM,data:1mbUHKSIjfFkogeZ5A1lpl3w+j3ReK8db0te6eZZsRRmsYK+j4p3YrcFj0eAyE7U+D8jyDHvYcoUAxumZSnwzSONl47I7BMofx+s749TPJKb1N6w6cNwbpj5bQXxd2dfoC9ALIS/Bz7xwVZtBIIxJ30hW5m5QQ3ZWDO3vMEOO96Ldu6Fu9v8afvSPXk66auIcWrWA2zCa1qo7Q/ggdxe222FgIwV7vYLQIfteuKzyHcXxErWta44dYIxNPoG6NvSoJfAv1SsvqV2wgIHvdtuhkYEDrCx/BNsWZdUOzm7pc3zfQuTnzxJkeTdRtbz5DulQNIGsQDug13bvrzpdRIUElFqLUoCcxW8,iv:v81+AtXV8t4qYZtQ9KoJFVBsdlmSuxfso2Ov2dP8DBHW,tag:n4W7dJG0PCQ7KWytzDXDFny4,type:str]
+sops:
+  age:
+    - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+      enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        6c9/nTOWG5hPIycc+a1SEYLGdip8XBv+xD9ACLlI1lAu7+REXMlkF6EH4qv5nHR9
+        PRBJJ/pYUaPay7Bqdty0T3G5T0ZPmGr65nHjnrauf5Uq3ax6ruSQvmz0p8QO9taH
+        Cm7Gx6KPMPxCpeo1BV2Bzms7Zfo45K4yWdvmsAzc81P1J7EeSkXOySM1/UbcZtnC
+        lZCorauKVuh8KGUcRgcuDqoFJUncUFerHa9xOowBfPLxLaUpHWvZ6kcDX1pCVgtx
+        U+YYba6nVmZJRdA8+IVjhoi+FgajpH9Yt9lqWp4pkyzY0HkJfbdDA1H2
+        -----END AGE ENCRYPTED FILE-----
+  lastmodified: "2026-04-12T11:40:53Z"
+  mac: ENC[AES256_GCM,data:eWV2YQI6eA7bX68eoKsWuEv4oep/gkyPYJ6pNeNXFFj2hJ6nW1be3O0Pb3kZciF4kIcDj/indIdDL0vLo9y/XCSeQMVPEqcgtfP8m9np0IwvrRWWAjB7hz7fOr2PqEGClqL5ggSq1How4NBd2g2AlBuLrLshk3zKYwoIAGUI927O,iv:9WToWZBxLA4u2BcmCi67UqvhE605HdC/nYOkP0xLOI3t,tag:fQJbWva2nrEcrR65UEMrdH9S,type:str]
+  encrypted_regex: ((?i)(pass|secret($|[^N])|key|token|^data$|^stringData))
+  version: 3.11.0
