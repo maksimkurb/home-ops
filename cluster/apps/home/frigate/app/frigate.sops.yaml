@@ -5,23 +5,24 @@ metadata:
     name: frigate-secret
     namespace: home
 stringData:
-    FRIGATE_MQTT_USERNAME: ENC[AES256_GCM,data:unGix71cBnoc,iv:qWQJnLb+UFIkvSeM66YSQ5cOdwEbFOvRXzoKjXepdca/,tag:paCXfGvEFCXiPY8OXnCbexVK,type:str]
-    FRIGATE_MQTT_PASSWORD: ENC[AES256_GCM,data:71vx0Qi2Ly2VGpcxdQ+ZKbvCNFLaK0kO,iv:HXJvVZQkS7+ovL8pcKctTYLghb3FvVpDY/BbgZoRAG3X,tag:USOHbx+DlAy/GBVMxC6AGvES,type:str]
-    FRIGATE_CAMERA_HALLWAY_HQ_RTSP_URL: ENC[AES256_GCM,data:D6NPXm2Cxr9c/d3m6rHda0v2vxQuOoSqAEs6DdQgrBWhgFqo1Xa1WTtYrR609fAGdvYTr3iFM6Jc3DmJaC/3O/lfBrFUKU3q2t4rufhpJYh100qjUC30wYhJKGlP,iv:z7b6UdkytqFe98Q360VIFFzXFCFfA7uInwquMbOJtXKx,tag:idbeARv9Js41RFT3X0tSaFzY,type:str]
-    FRIGATE_CAMERA_ENTRANCE_HQ_RTSP_URL: ENC[AES256_GCM,data:oLniWs3jnPM1ffbncO8kIQ+YLtM60CAutCoiQY5oumQ2sb3Mzs6KSMI4KMaQwy/wn7tkP1SzJS5Ryj8j/t5H0r1TajX2tG4vKmXe+XDorHcAaExmsmElL+zqFgxS,iv:mUfSTuM3ZBs2YIxUyY4Uaz4/TKgGIYgYSMcD2IzNHZOp,tag:t06xde9Qx6KQn9xrz/aSzTg0,type:str]
-    FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL: ENC[AES256_GCM,data:mHDYepibGjbdtTeoFECN0dk9qEazFVJ2GczBXUZohHd6m937Og/zMd8qnIlS,iv:mx4YhOvRR4bE3W+TwrYcDCLV0Ow0c4B5Yif5HspbJQRX,tag:f8n2nvBEyd9W66cQumbUbrq/,type:str]
+    FRIGATE_MQTT_USERNAME: ENC[AES256_GCM,data:PraHsTwnQf4K,iv:MTo88DRNLkYQVqUazKZwbnWo+WBvyEqdnCTV0JzRV/s/,tag:qUXOrmO59u84JeOiDFNhVfKC,type:str]
+    FRIGATE_MQTT_PASSWORD: ENC[AES256_GCM,data:t7Q3Xy62coKCNvU5f0n9O53kvxyOkfJx,iv:l+2meSQp3+k6qxgwaJ20Q+WvHPfU1nsE243ywN4lwDkv,tag:FxkMjto1QnhNdI0g2g4h8k5u,type:str]
+    FRIGATE_CAMERA_HALLWAY_HQ_RTSP_URL: ENC[AES256_GCM,data:06GoaDVir9CCEYXgppYEHI0srdhJo4Pv11LRRPxzSaruPZ2mDiF52xJ7qMUcDxWUcvOecGu6mieK+trZMzS2OxyzFQfRw3g59HE+ty3fgJPrqbDatCFedDq85Qyh,iv:L5OJSDLMzUM+S7+loe0iX7GO5aTrkLfuT29SekEXwy32,tag:7MNRvO+gwogWGsXAlrNBI4/T,type:str]
+    FRIGATE_CAMERA_ENTRANCE_HQ_RTSP_URL: ENC[AES256_GCM,data:QuL8sNUoOHFZA9qrQahNffvzuqPkbvpf7cj4yKUi1eZ3pUBT+TGdmjuHlRVCmpk1mHMBt4WCk3fhKeyaZHcx4/MJGzzM9oD5PTCJ5i8GXjQfhQLCbt3fDd0lCIIX,iv:v7bSgESOFOpbqWhMGJVjwHuVFxobRYaqrsOk0KJlHKl5,tag:KOe8UbHDD+iw4tk7csggPTDF,type:str]
+    FRIGATE_CAMERA_HALLWAY_ONVIF_PASSWORD: ENC[AES256_GCM,data:L1nTGih6SqUV2abM2bmCQyM2rL7M4CkA,iv:Fz5pYvlGj1zSyneWrWBxatvHn4X5reWoNBbfQ0ArUsCI,tag:ZXSiJcaJyDdmZsFJKHffm6uR,type:str]
+    FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL: ENC[AES256_GCM,data:4t8a+wN4QDUbHsTQ8atpnYDDtsI82nPKwpLl82suHpXTCgQuxwV4J3AaB33H,iv:YU+mtEkTLbj3C/5RwHi+aXcesGKNX/+bAFRGT1nxcPA5,tag:ui+3a3G7FzDME/4VboIzHDkk,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            Rj/QFC4uD7zwJ0AJxeuQs9IXPWG2J7Uj7Bh+7lRCNDoqddzNoBhPX42X0oBYwjyy
-            wZhoQbkCKLNoSWGQyuASbIXwbPhX+cJQxdq7duLsdnDRQ0tHgkQaMgXJf13jowDs
-            MmjVm73XOL9rzl2KfFZ/v8xmqf457P3l4wROLOwnEKSxfE+fpaTS9sHV/HAG3RoF
-            qxDTgpDCW3XAmWmEv+7S+PrdGoKKCJd3JTXxEQKcUblOGyIhmSrQXKaJWZDtXmz2
-            lIGF5FoZilchnlKkirHZy84Bwfd1piSeaJs9Quom9jbhD92qB0z5/jUG
+            0SvxTjfiO2sj82IFYl3/xswt+xyEAbTjLXu9aisLFtTZFspw8Jp966MIl/b+HnMI
+            8rYJJtgni+YvMnE4aL8srhtReu7CevgUlYQeNBb5ru+XJmrBxS/8TjWSFh7YFbAF
+            bd4e2z1xKQ49DYZJZ2Vk00RYWNPB7kn/FVK3QRIKQ6GfwWpj9qgceArlf8Aq4E1f
+            h+9MT7MOEV8z37ohedt5H7GGOODoqXn6atuARRkTDkX9dAllLmBlALW5/aWRAArH
+            RtxikSuGCRpB+CaG7k6JUxIrchSwPRwY8wF1E5zHV96/Y4YPQDGsVWnA
             -----END AGE ENCRYPTED FILE-----
           recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-07-01T08:20:27Z"
-    mac: ENC[AES256_GCM,data:hS8v0d5BuM7k466+erPo//yRh2NnbzyvjJsbcZxKEER2/g2G/YfY32isVIrIctBOtl60+Ar5IXzjcoo35hGWRntu5pbsoGZe3J5fv7+ZPiAWGDX3bP+SsOvwsoB5tUjxchiamzImR17ucKJo82y/LvcyaoeTEaQzShtUUnETxi8u,iv:kXGFgJ99TfmelX0zrAxxYmQ0EViPOEFb9H8B/1yyPN6D,tag:EShqhqXUYCbQMkYdokVVLEZl,type:str]
-    version: 3.13.1
+    lastmodified: "2026-07-02T19:45:42Z"
+    mac: ENC[AES256_GCM,data:mkzz4SwGcDCVQmrTkiJgVZzu43ZYCHudEED9cyUno6DWr+KIpwMrk0ydMLohpKKJm2Iy0GpBAX+iTtimVqQhG09mMnucpDXlWV2+NRY33cA+xVr1+AzC6EMog57mniH+MRAcXCKQeafxkdaO6G3l3eknh97Y15vOT9j5CljeYOmp,iv:2BTyBamuWv+q34lyYhOMyKK6iwnd7psNQfQ6fKPzJn+0,tag:HdALH1tSawRIZDy5ldijXaK7,type:str]
+    version: 3.13.2
