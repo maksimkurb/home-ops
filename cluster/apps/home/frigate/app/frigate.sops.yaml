@@ -5,24 +5,27 @@ metadata:
     name: frigate-secret
     namespace: home
 stringData:
-    FRIGATE_MQTT_USERNAME: ENC[AES256_GCM,data:PraHsTwnQf4K,iv:MTo88DRNLkYQVqUazKZwbnWo+WBvyEqdnCTV0JzRV/s/,tag:qUXOrmO59u84JeOiDFNhVfKC,type:str]
-    FRIGATE_MQTT_PASSWORD: ENC[AES256_GCM,data:t7Q3Xy62coKCNvU5f0n9O53kvxyOkfJx,iv:l+2meSQp3+k6qxgwaJ20Q+WvHPfU1nsE243ywN4lwDkv,tag:FxkMjto1QnhNdI0g2g4h8k5u,type:str]
-    FRIGATE_CAMERA_HALLWAY_HQ_RTSP_URL: ENC[AES256_GCM,data:06GoaDVir9CCEYXgppYEHI0srdhJo4Pv11LRRPxzSaruPZ2mDiF52xJ7qMUcDxWUcvOecGu6mieK+trZMzS2OxyzFQfRw3g59HE+ty3fgJPrqbDatCFedDq85Qyh,iv:L5OJSDLMzUM+S7+loe0iX7GO5aTrkLfuT29SekEXwy32,tag:7MNRvO+gwogWGsXAlrNBI4/T,type:str]
-    FRIGATE_CAMERA_ENTRANCE_HQ_RTSP_URL: ENC[AES256_GCM,data:QuL8sNUoOHFZA9qrQahNffvzuqPkbvpf7cj4yKUi1eZ3pUBT+TGdmjuHlRVCmpk1mHMBt4WCk3fhKeyaZHcx4/MJGzzM9oD5PTCJ5i8GXjQfhQLCbt3fDd0lCIIX,iv:v7bSgESOFOpbqWhMGJVjwHuVFxobRYaqrsOk0KJlHKl5,tag:KOe8UbHDD+iw4tk7csggPTDF,type:str]
-    FRIGATE_CAMERA_HALLWAY_ONVIF_PASSWORD: ENC[AES256_GCM,data:L1nTGih6SqUV2abM2bmCQyM2rL7M4CkA,iv:Fz5pYvlGj1zSyneWrWBxatvHn4X5reWoNBbfQ0ArUsCI,tag:ZXSiJcaJyDdmZsFJKHffm6uR,type:str]
-    FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL: ENC[AES256_GCM,data:4t8a+wN4QDUbHsTQ8atpnYDDtsI82nPKwpLl82suHpXTCgQuxwV4J3AaB33H,iv:YU+mtEkTLbj3C/5RwHi+aXcesGKNX/+bAFRGT1nxcPA5,tag:ui+3a3G7FzDME/4VboIzHDkk,type:str]
+    FRIGATE_MQTT_USERNAME: ENC[AES256_GCM,data:udQYTeIYzuL7,iv:EIukpdWq8CgA79DvdlfoizwKltnMCCb39lR7NZth7oeN,tag:5JmjJWca5/A+qJenqJZnfVzC,type:str]
+    FRIGATE_MQTT_PASSWORD: ENC[AES256_GCM,data:iAmrHggMh4Oija8au3YhAaVRzZr6ODeY,iv:96ISupcnvPRO7pDnStxAz9ZiOhNhWHMRrVOwKHai9syL,tag:gLgFlMky87RmfmT5gytlI8bU,type:str]
+    FRIGATE_CAMERA_HALLWAY_HQ_RTSP_URL: ENC[AES256_GCM,data:M2vJmxSOnryNi2gtJHkyHe1MK3t3VMjRkFAys9MiUMsWE/j2AtNuKMsAZg8Ue3xg49RRO2atpPg0qozFcImClqZkXuTZ2IXrdsA0iEC4GgG9MFtbP2G/81fYVGve,iv:aimEd7NU36S+W7tltutPrgTkaO//A1295SaR383ec1JU,tag:Q8P6Rd2vtLg+jOxrheWgxuVv,type:str]
+    FRIGATE_CAMERA_ENTRANCE_HQ_RTSP_URL: ENC[AES256_GCM,data:TperjrDCpReW4K3V+PJp7BDwm2v51Ew0IU1HlRio7BmLvBoDhcJwvekCkDBwe3zynHEer5zsHZskCS7RCFgJceQBUfSsCv7EVC5cT0Jep+UrWK1Z+HEZmFuMomZn,iv:RcayD01h1wDZBPlmLXj7gIwpLE8TQQQaPjliYPm1ht8m,tag:ahG3obMrlWIh6Kzq74vHrc+6,type:str]
+    FRIGATE_CAMERA_HALLWAY_ONVIF_IP: ENC[AES256_GCM,data:WSkGV76T5TrVmz+qJZWz,iv:P1J6tSPUUko0zpMKVqaPNPtt8aChOJ5uQWHFIFl7+m2w,tag:8ywx/b6D8Pm9i7Kak4+SkfSM,type:str]
+    FRIGATE_CAMERA_HALLWAY_ONVIF_PORT: ENC[AES256_GCM,data:g5Ex3k0V,iv:3SeXfiH8ZxAUyx5THSmZ+gr/19U8HBl39OGN8kSoUlEB,tag:51anYn9FljwdgFUeRIHvQYhl,type:int]
+    FRIGATE_CAMERA_HALLWAY_ONVIF_PASSWORD: ENC[AES256_GCM,data:aS0DMCBsaSbEeC0xnUEM9kwXsRKUdecO,iv:yQxhlZbD8qY1ptJeLjhyAMK7yX8typ/R6NIA3XTynZY6,tag:lWEjmnzopuOpYDoVHGMWbb3c,type:str]
+    FRIGATE_CAMERA_HALLWAY_ONVIF_USERNAME: ENC[AES256_GCM,data:zPQ3TRp689oD,iv:m9pP7+rlnOcf2MenYO5iMvdA/hE0Ps01u2AoZ31qb8o1,tag:CiWQ9IiaUbeCpABltNYco/GR,type:str]
+    FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL: ENC[AES256_GCM,data:YBFzlwUpBYeuC13yUapPjF+CYlyhZlwAJZd0l4+kJgoSeObZr6LTgTrl3DgC,iv:HTrSU2RZL+93A/5JzVrxAn6lQ54HYfHDIq170KDRZC3O,tag:ToLmadc6ScnM+ZlFhPfY852w,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            0SvxTjfiO2sj82IFYl3/xswt+xyEAbTjLXu9aisLFtTZFspw8Jp966MIl/b+HnMI
-            8rYJJtgni+YvMnE4aL8srhtReu7CevgUlYQeNBb5ru+XJmrBxS/8TjWSFh7YFbAF
-            bd4e2z1xKQ49DYZJZ2Vk00RYWNPB7kn/FVK3QRIKQ6GfwWpj9qgceArlf8Aq4E1f
-            h+9MT7MOEV8z37ohedt5H7GGOODoqXn6atuARRkTDkX9dAllLmBlALW5/aWRAArH
-            RtxikSuGCRpB+CaG7k6JUxIrchSwPRwY8wF1E5zHV96/Y4YPQDGsVWnA
+            YjSD2RspJe9mfEUVm7dtS53yuqURWxLldZA/udM72OuZXk0QkavUmCKQj/q6w55n
+            n5sxVLTQoMvKJTFBtXvEp4Ln3Xm3BRVMqWnTR2BoRnLGjVMJ8heSKVSqwDDVH2g/
+            ve2UtvTKLHyT4e60yV2VJiAiPBsExeMQZFujAOyl/OXZcg6EuHAW8QP+4JUcXmyT
+            vwA9RwDh5jinFLkykbMvikJzJ+X40OjC5+JMyZZppg9crIXxZUTCdXlB0wzinnae
+            WTwj+l0LzhBpYsiomansAj7U8LYOZ8S3NXTQLvADEwrk73CqpRiP8i2A
             -----END AGE ENCRYPTED FILE-----
           recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-07-02T19:45:42Z"
-    mac: ENC[AES256_GCM,data:mkzz4SwGcDCVQmrTkiJgVZzu43ZYCHudEED9cyUno6DWr+KIpwMrk0ydMLohpKKJm2Iy0GpBAX+iTtimVqQhG09mMnucpDXlWV2+NRY33cA+xVr1+AzC6EMog57mniH+MRAcXCKQeafxkdaO6G3l3eknh97Y15vOT9j5CljeYOmp,iv:2BTyBamuWv+q34lyYhOMyKK6iwnd7psNQfQ6fKPzJn+0,tag:HdALH1tSawRIZDy5ldijXaK7,type:str]
+    lastmodified: "2026-07-02T19:46:52Z"
+    mac: ENC[AES256_GCM,data:6QOW9GWREMi2L+VCQ/tdPPj34Dfuc117IWJneoUOjW3lDbSs4KxvpAvp4y+adWVJdfqebgBX4i/ID37NA7O7BLOlc5Pcx/0hkJ6WsKgl1TXA9tJyV9Pg0UuWdLiOFQvcRNOqZnVAcTeVO1VBRV8rOz4o6Rr4xBxqvvkkfAUbPxpd,iv:vPpAhO3j0rt1C97QesC07H9FYMxJPiWq2TMVoxN40g7D,tag:BthEY5lteI5mwjegkFgtF8B9,type:str]
     version: 3.13.2
