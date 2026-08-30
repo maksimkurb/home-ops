@@ -14,6 +14,7 @@ spec:
   timeout: 5m
   path: "./cluster/apps/security/crowdsec-web-ui/app"
   prune: true
+  deletionPolicy: Orphan
   sourceRef:
     kind: GitRepository
     name: flux-cluster
