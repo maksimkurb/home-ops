@@ -1,0 +1,29 @@
+kind: Secret
+ansible_host: ENC[AES256_GCM,data:6EVtZuj1duEy,iv:u+AY0MVdmjrKK5DWAiQsSfVdFybBoT9/Owqo90x7Fx3i,tag:X21nxia9cUK/CUN0QxE0+Z+C,type:str]
+ansible_port: ENC[AES256_GCM,data:6ds5UsHL,iv:TXyZSmWS9WScqxuoz2fkjDJL9ALEdr6CHZJ33rswlZUl,tag:dVLgGUUCnQIQ9Y55FcNOObvG,type:int]
+ansible_user: ENC[AES256_GCM,data:3fflPjbe,iv:crtTQRYHZ83HbTs9h9MYbbCWqYeS65HUTktJQDD4bt9Y,tag:FlN+52U9egGKL6qBi9iWECdj,type:str]
+frpc_instances:
+    - name: ENC[AES256_GCM,data:nQ8egluX,iv:izbV3PhrBXrUM09NRsYIMu4GqlDXdg1/OXIhJYkQFQi5,tag:e2hToOrRcM9PO4bfH5RoFwEq,type:str]
+      server_addr: ENC[AES256_GCM,data:QZIkA3vRicpXBoOZyngaoIHS,iv:Wmh3ktdOghPlOxBKWozuUjR8mCaV1UC30jZhztDlLtCB,tag:GBVhx+4yDlvSBnpUn6GbEkRM,type:str]
+frpc_proxies:
+    - name: ENC[AES256_GCM,data:pkpOJd6Jhwy9HMMKE2+d,iv:pO2zFH5nr7YJ9NcikXv3/TRxmsGgQ5cPJVLUEtT+E1Jn,tag:+QRAbatAUWNmfexGU8ys+Qwe,type:str]
+      type: ENC[AES256_GCM,data:mEJn,iv:+5i/cnBoPNFNL3JtsEuyHE/4dn74tf0hDWaJTO0lxaWd,tag:JAeBcE3uVhr1rGdhTThAx1vB,type:str]
+      #ENC[AES256_GCM,data:/spdTgH+HDmsG6WnfnmW9FM0Daz/L1oQUiwb3g1SRKCs3302JQnYPrmFu92/JJIT0CsX,iv:u9laMfvaOwEoHyIM7KpBvfX1XnmhAmKt05o1YqhKMZ4W,tag:5gP8bMV8qE8NtV4sTgf5yvzi,type:comment]
+      local_ip: ENC[AES256_GCM,data:0yM5Mrd3rAO9yho6,iv:PWQRbO7dI0oeBacOQsSEixvFDzLNhLnFaSqjIo+89jWl,tag:z8rfAW2RJANo306SGIrFxYlp,type:str]
+      local_port: ENC[AES256_GCM,data:88S7,iv:5EtOY2vg1tQdDN8I02NODAU5CgULRrjb1+9QrPWZAgkf,tag:c1uw9ZEk20ft+L4NpImBwACv,type:int]
+      remote_port: ENC[AES256_GCM,data:VcoZw3gV,iv:PbrBH/aVwiMTZF5XGJ7UEtmRpDtAQPJxfMhGkcOOyqf1,tag:ZlE3sCA/1XHRqgtul/YLmzFu,type:int]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            iUuRB2D9dC4HBgzp6nOYcNV3paVuCm/4uXy5mxGVo7Pqf4200Wn1bNTsoA9ASteX
+            sdXpkdW+q6d0Wva49jXFT8nS+M8T0suUiebEhsRGrFxZdybhWChplafWvdU+wOrm
+            G8T+jmM1/3akxAwiqdu7DFv3cOgUlUXYoXDXDGbm7NDl6ke2RWc38lcta8IZzWbQ
+            mIhLx96rYEkXi6cH2bLr1tKgt1IZl/ryG5udg0c4V8UBtoa9ExQaOhBZF/HqiAiZ
+            UCA3IbQVUpwAmcgVrDReJBESiSv0409WLKa6bJeTw7RFNEabWch6zwt/
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+    lastmodified: "2026-10-17T17:35:11Z"
+    mac: ENC[AES256_GCM,data:HOmJDdobX2N1HP4ba5DBySN+V2NKEdyi5izGk+Op3BL1wCzyzIY1AD7UqVLHp6ZTCz8yHY4/NUAo3m23+JQB1ArpgnN5GHSJlTjb9BnMbOR3+xXzUOi4o9HOJzlUqcFp98wG6syXfqMmq6bEqOL+MTjz48zchUeNgB1/5JMQegtT,iv:sFcifgr+RN2P32ckZ2hztSLZMw2MgS65zf9gPvhwEzXX,tag:DII5ylKTJnVyE9voLlbfWmDb,type:str]
+    unencrypted_regex: ^(kind)$
+    version: 3.13.3
