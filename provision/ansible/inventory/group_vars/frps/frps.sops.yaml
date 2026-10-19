@@ -1,0 +1,27 @@
+kind: Secret
+frps_allow_ports:
+  - start: ENC[AES256_GCM,data:6csIh8EH,iv:gQANf4cMVjwSwkUP85dfmjVoE7eURpyMDBtkOPagucts,tag:GfDHImVNVkVhWgUBvzliwplk,type:int]
+    end: ENC[AES256_GCM,data:OIn/2boH,iv:i/bzISN4XrdS5JwSGj8j+f1r1tjVAtURavfcNyTMpYfe,tag:FKR5aUneA4Ug4eVSse/PLXu2,type:int]
+frps_manage_ufw: ENC[AES256_GCM,data:pImDoj/k,iv:VwRdPr6D+s4/rbfVjF+7tAoc0ZzNSdvy4KAsSZLp1usr,tag:p+bPXyZtq8D8/PTdeTNsluvh,type:bool]
+frps_ufw_extra_rules:
+  - ENC[AES256_GCM,data:fuuXREi6CMf2rKWHOujTKdF91jj8DkP8jVdn,iv:ZwNuGCzbDqfTj3dWQmIitHm411qNNn2kai7GAMd/S5kb,tag:Ah6OXXFk33MiroQ2LL3Varkb,type:comment]
+  - ENC[AES256_GCM,data:2u7Vbd8yTa9+,iv:X4iRS3AC66qhpo1FAR+B4mZpbj6UQ2CLmQn4RPbhIT7e,tag:hTdcYYExXN9wSR9iuEE89miA,type:str]
+  - ENC[AES256_GCM,data:h1BjwXEJ07kM0HfQC2eJyx9JEt5dn8Ob,iv:yNo5x14hDXyE7JzAXKuOe7GoapzGm+vWW/HrL5N+Ob+2,tag:LecGj3935yIl3FEgOBZVfEsM,type:comment]
+  - ENC[AES256_GCM,data:Nx2p09Tu/v+T,iv:D5oYeaCtRpQ1xH8jScwfamPVvrYuVJQiHzcQt/Q81x9k,tag:It6MY/oE4anokivGDUPf7fSe,type:str]
+  - ENC[AES256_GCM,data:KDfbkZfUuejA/B8B10uI0pzZGuKye+xqrpw/unN3+9aw,iv:RlCBFV5V/+cRiL9uhzhSsdACBssUBqBTcKmupUuCwgUc,tag:J2rjrTbFdodt6vDAHNotAeP8,type:comment]
+  - ENC[AES256_GCM,data:4TZnVUH59wuy,iv:BpdcNRtXh/745aItc9sDMoFHN160uhILmv+sgvZg/wnR,tag:YSxauE499Uu3UcdnPbTOLfjx,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        IzqnKhQc7Jyhc/gI2IzKOqcT7WWKnAzlY1ez09esjoZBXLT1JTGs7rd65wEKx4Wd
+        DpGPMq4GLD9LQdl1h6nG2gVcCgY35/zMwz4KPU7QwROqQ99vqInHg3GlnCJH+KgQ
+        78lqUM3S4kImVmq3D2DJOUr/p/dlBsXFZzseEAVILD/ExKGelhRe4RHvwZooMCR2
+        VGLWwZQ1KAZj+Iv0oRZ2xsjjxQiVc7yvqlOeVUzA6hlSjw8yHkyWQw0s2P7C1Rf4
+        Z6URILvdY+p3LqiCo1yQBO2KSsvfzhsZ1dLMQUKnyC+svtx5Pd+HlShW
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+  lastmodified: "2026-10-18T09:43:49Z"
+  mac: ENC[AES256_GCM,data:njTWSda7RPTojRmA3AAWDbo2/y2lN3Bn3cW7IGbCS9/KcAsHb+oQHmsnFjknv2RSk7pQ6e0E2dcQn+KdX8siV6LNyp+PXlHmoEPIOsRSIF1BDwAJW9+ICKrnwtgptDpz4xO0P4t7oNtIYkn5nylVG2MRqm4uNoTgNfB2pP0zqfcs,iv:bMo3PBRcN1ZSLVm8/M8KC581RexNc/sS9DROaKfhZJFC,tag:i8OboT7TPBfxpNrcnOlropSp,type:str]
+  unencrypted_regex: ^(kind)$
+  version: 3.13.3
