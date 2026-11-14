@@ -1,0 +1,20 @@
+easytier_network_name: ENC[AES256_GCM,data:/fT1zpv/V8WZF6iy,iv:C3X9pNiZIzY2qCsw7s5usV81Dgn+z2VpF4Q8DBQYh/E+,tag:Xulf9fK7azal8RaF15eI8+FW,type:str]
+easytier_network_secret: ENC[AES256_GCM,data:7Fv96SDCwCX0mFnHT5FRxnk7sqxx1i6ZrXcfKhwintnncGaIkKGQ9Sbo/kyQTZgnh8pYLB2anecNASsdTPoDvZ5+,iv:BJhBcrdzXXocGzDNxZe34jjhZJK70HeF3U3fnlYY89Ki,tag:VnLInkOXWIFrSEJdbI9wWLIl,type:str]
+easytier_peers:
+    - ENC[AES256_GCM,data:O4rHNtmV7ypbwme7W0cnCvmR6ge3kZob5ND5WKYi,iv:FuWB8HS027/wBSjIHDbW52d+YM2nIRl/WVLJfvj0hir0,tag:TpajqJ3mt42g3pyBNRWJ39Ao,type:str]
+    - ENC[AES256_GCM,data:AJn7M2K+HSAphzIuKz5CHhB7fp33k+sr5hgjx+DTuWU7,iv:vG9ZOrkSL7ZOUR6o4wkYBWR/HD3KMcgyfmbIDMnpA6To,tag:4DCCAXwGiWqSZexrsCSrhx02,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            LTMnpxy/8wVGJ8q2HeA7soOazDopLyDXmTP8DRvDiKZXNp0E5GM+1xilp/uNowLN
+            ZqXCAbceX6rZUQUgcgDFOY5MthXlWYbQg//JOYF4CZDNWV/X3jywly2mQIx5vIs1
+            3Qdrsg9SWuYjpsfKiA82/9xx/iCVxtPBT8q3wgQGCnuzQg8i0I8+p26YvpaIWUvr
+            qQmwqesHuKp97uxOJY1wgkkX90/K5KUMqaCUCdX6a0VT8vFZRqqv1dj9e0z2XeBM
+            2AM77EtigVGRj3XE1FT5ilyU+UF2+RNSdbpB04xYz3yHwSxEhZ82lQ2i
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4
+    lastmodified: "2026-11-14T11:52:41Z"
+    mac: ENC[AES256_GCM,data:YMk1c/nmFE3H7icHlqRIoPlzIHf2AghzSDLlKTagyHX8+fQGI0SepM5+Jt+Op+ySuGr+yursZd1dWXGaLDrSUx32toEsu4nEjkVq1UWX0BTp6gcfj60QpseYYxGPUtQ6RCOl07rkLZ4JJtvFjX5J2BD567tYdAENua59r5v5wycL,iv:0xchCNKKHksL4PL/SivoLzs5tLWYGIbPU01f5IviQm5y,tag:qCd67BNp6dZ4QeRz351rpMo2,type:str]
+    unencrypted_regex: ^(kind)$
+    version: 3.13.3
