@@ -54,9 +54,22 @@ spec:
               API_SERVER_ENABLED: 'true'
               API_SERVER_HOST: 0.0.0.0
               OPENAI_BASE_URL: http://bifrost.ml.svc.cluster.local/v1
+              SEERR_URL: http://seerr.downloads.svc.cluster.local
+              RADARR_URL: http://radarr.downloads.svc.cluster.local
+              SONARR_URL: http://sonarr.downloads.svc.cluster.local
+              PROWLARR_URL: http://prowlarr.downloads.svc.cluster.local
+              QBITTORRENT_URL: http://qbittorrent.downloads.svc.cluster.local:50400
+              JELLYFIN_URL: http://jellyfin.media.svc.cluster.local:8096
+              # ponytail: unauthenticated internal port; 8971 is the auth one
+              FRIGATE_URL: http://frigate.home.svc.cluster.local:5000
+              PLIK_URL: http://plik.default.svc.cluster.local:8080
+              PLIK_PUBLIC_URL: https://plik.${SECRET_PUBLIC_DOMAIN}
+              SCRUTINY_URL: http://scrutiny-web.monitoring.svc.cluster.local:8080
             envFrom:
               - secretRef:
                   name: ${APP}
+              - secretRef:
+                  name: hermes-services
             probes:
               liveness:
                 enabled: true

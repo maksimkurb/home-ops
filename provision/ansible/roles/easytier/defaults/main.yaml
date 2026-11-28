@@ -27,7 +27,7 @@ easytier_log_level: warn
 
 easytier_enable_ip_forward: false # Debian
 easytier_firewall_zone: easytier # OpenWrt
-easytier_tun_device: tun0 # OpenWrt firewall zone device
+easytier_tun_device: tun0 # OpenWrt: device of the easytier_interface netifd interface
 # OpenWrt netifd interface (proto none) over easytier_tun_device. UCI section
 # names cannot contain "-", so it is cubly_et and not cubly-et.
 easytier_interface: cubly_et
