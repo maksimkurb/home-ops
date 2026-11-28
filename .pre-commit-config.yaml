@@ -27,17 +27,13 @@ repos:
     rev: 1.0.0
     hooks:
       - id: fix-smartquotes
-  - repo: https://github.com/k8s-at-home/sops-pre-commit
-    rev: v2.1.1
-    hooks:
-      - id: forbid-secrets
-        # cluster-secrets.yaml holds only ${...} placeholders rendered by Flux;
-        # check-secret-substitution enforces that.
-        exclude: (^|/)cluster-secrets\.yaml$
   - repo: local
     hooks:
       - id: check-secret-substitution
+        # Also forbids literal values in unencrypted Secrets (only ${...}
+        # placeholders rendered by Flux are allowed there).
         name: forbid credentials inlined via Flux substitution
         entry: python3 scripts/check-secret-substitution.py
-        language: system
-        files: ^cluster/
+        language: python
+        additional_dependencies: [pyyaml]
+        files: ^(cluster|provision)/

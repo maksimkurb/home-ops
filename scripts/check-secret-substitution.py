@@ -6,17 +6,20 @@ into whatever resource references them. When that resource is a HelmRelease,
 ConfigMap or Middleware, anyone who can read it sees the credential.
 
 Rules:
-  1. A credential `${SECRET_*}` may only appear in a `cluster-secrets.yaml`
-     file (a plain Secret whose values are rendered by Flux). Apps then read
-     it via secretKeyRef/envFrom/configSecret.
-  2. `cluster-secrets.yaml` may contain only `${...}` placeholders as values,
-     never literal secrets (it is not SOPS-encrypted).
+  1. A credential `${SECRET_*}` may only appear inside a `kind: Secret`
+     document (rendered by Flux; readable only with Secret RBAC). Apps then
+     read it via secretKeyRef/envFrom/configSecret.
+  2. A Secret in a non-SOPS file may contain only `${...}` placeholders as
+     values, never literal secrets (this replaces sops-pre-commit's
+     forbid-secrets, which cannot tell placeholders from credentials).
   3. Non-credential values (domains, public IPs, e-mails) in ALLOWED may still
      be substituted anywhere.
 """
 import os
 import re
 import sys
+
+import yaml
 
 ALLOWED = {
     "SECRET_DOMAIN",
@@ -63,22 +66,32 @@ SOPS_RE = re.compile(r"\.sops\.[a-z]+$")
 CHECKED_EXT = (".yaml", ".yml", ".json", ".toml", ".conf", ".config")
 
 
-def check_rendered_secret(path, lines):
-    errors = []
-    in_data = False
-    for no, line in enumerate(lines, 1):
-        if re.match(r"^(stringData|data):\s*$", line):
-            in_data = True
+def secret_docs(path, text):
+    """Lines of `kind: Secret` documents, and errors for literal values in them."""
+    lines, errors = set(), []
+    try:
+        docs = list(yaml.compose_all(text, Loader=yaml.SafeLoader))
+    except yaml.YAMLError:
+        return lines, errors  # not plain YAML (templates, other formats): treat as non-Secret
+    for doc in docs:
+        if not isinstance(doc, yaml.MappingNode):
             continue
-        if in_data and re.match(r"^\S", line):
-            in_data = False
-        if not in_data or not line.strip() or line.strip().startswith("#"):
+        fields = {k.value: v for k, v in doc.value if isinstance(k, yaml.ScalarNode)}
+        kind = fields.get("kind")
+        if not (isinstance(kind, yaml.ScalarNode) and kind.value == "Secret"):
             continue
-        if line.rstrip().endswith(("|", "|-", ">", ">-")):
-            continue  # block scalar header; its body lines are checked
-        if "${" not in line:
-            errors.append(f"{path}:{no}: literal value in rendered Secret; use a ${{...}} placeholder")
-    return errors
+        lines.update(range(doc.start_mark.line + 1, doc.end_mark.line + 2))
+        for section in ("data", "stringData"):
+            node = fields.get(section)
+            if not isinstance(node, yaml.MappingNode):
+                continue
+            for _, value in node.value:
+                if not (isinstance(value, yaml.ScalarNode) and "${" in value.value):
+                    errors.append(
+                        f"{path}:{value.start_mark.line + 1}: literal value in rendered Secret; "
+                        "use a ${...} placeholder"
+                    )
+    return lines, errors
 
 
 def main(paths):
@@ -88,21 +101,20 @@ def main(paths):
         if SOPS_RE.search(norm) or not norm.endswith(CHECKED_EXT):
             continue
         try:
-            lines = open(norm, encoding="utf-8").read().splitlines()
+            text = open(norm, encoding="utf-8").read()
         except (OSError, UnicodeDecodeError):
             continue
-        if os.path.basename(norm) == "cluster-secrets.yaml":
-            errors += check_rendered_secret(norm, lines)
-            continue
         allowed_here = ALLOWED | BASELINE.get(norm, set())
-        for no, line in enumerate(lines, 1):
-            if line.lstrip().startswith("#"):
+        in_secret, secret_errors = secret_docs(norm, text)
+        errors += secret_errors
+        for no, line in enumerate(text.splitlines(), 1):
+            if no in in_secret or line.lstrip().startswith("#"):
                 continue
             for var in VAR_RE.findall(line):
                 if var not in allowed_here:
                     errors.append(
                         f"{norm}:{no}: ${{{var}}} inlines a credential; move it to a "
-                        "cluster-secrets.yaml Secret and reference it (secretKeyRef/envFrom)"
+                        "Secret and reference it (secretKeyRef/envFrom)"
                     )
     for e in errors:
         print(e)
