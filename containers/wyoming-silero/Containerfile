@@ -17,7 +17,7 @@ RUN pip install torch numpy scipy cmudict pymorphy3 pymorphy3-dicts-ru "wyoming=
 ADD https://models.silero.ai/models/tts/ru/${SILERO_MODEL}.pt /opt/models/silero.pt
 COPY SILERO_LICENSE /usr/share/licenses/Silero/LICENSE
 COPY THIRD_PARTY_NOTICES.md /usr/share/doc/wyoming-silero/THIRD_PARTY_NOTICES.md
-COPY numbers_ru.py text_prep.py wyoming_server.py /app/
+COPY numbers_ru.py text_prep.py stream_text.py wyoming_server.py /app/
 
 LABEL org.opencontainers.image.description="Wyoming TTS server with bundled Silero model (CC BY-NC-SA 4.0, non-commercial use only)"
 
