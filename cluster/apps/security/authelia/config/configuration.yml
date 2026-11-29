@@ -306,6 +306,7 @@ identity_providers:
           - https://gatus.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://hass-config.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://hubble.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
+          - https://immich-convert.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://kopia.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://orthanc.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://printguard.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
