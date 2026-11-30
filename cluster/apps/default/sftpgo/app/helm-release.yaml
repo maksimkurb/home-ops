@@ -130,7 +130,7 @@ spec:
           migrate-db:
             image:
               repository: ghcr.io/drakkan/sftpgo
-              tag: v2.7-distroless-slim
+              tag: v2.7.6-distroless-slim
             command:
               - sftpgo
               - initprovider
@@ -143,7 +143,7 @@ spec:
           main:
             image:
               repository: ghcr.io/drakkan/sftpgo
-              tag: v2.7-distroless-slim
+              tag: v2.7.6-distroless-slim
             env:
               TZ: ${TIMEZONE}
               # OIDC client secret overrides the empty value in config.json

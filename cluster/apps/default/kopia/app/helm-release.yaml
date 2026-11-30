@@ -29,7 +29,7 @@ spec:
       nameOverride: ${APP}
     initContainers:
       wait-for-repo:
-        image: kopia/kopia:0.23
+        image: kopia/kopia:0.23.1
         command:
           - /bin/bash
           - -c

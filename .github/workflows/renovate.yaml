@@ -25,6 +25,10 @@ on: # yamllint disable-line rule:truthy
       - ".github/renovate-automerge-all.json5"
       - ".github/renovate/**.json5"
       - ".github/workflows/renovate.yaml"
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
 env:
   LOG_LEVEL: debug
   DRY_RUN: false

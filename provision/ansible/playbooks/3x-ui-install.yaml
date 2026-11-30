@@ -13,6 +13,9 @@
   become: true
   gather_facts: true
   any_errors_fatal: true
+  vars:
+    # renovate: datasource=docker depName=ghcr.io/mhsanaei/3x-ui
+    x_ui_version: "v3.12.0"
   tasks:
     - name: 3x-ui / Enable and persist ip forwarding
       ansible.posix.sysctl:
@@ -26,14 +29,14 @@
         - net.ipv6.conf.all.forwarding
     - name: 3x-ui / Pull Image
       community.docker.docker_image:
-        name: "ghcr.io/mhsanaei/3x-ui:latest"
+        name: "ghcr.io/mhsanaei/3x-ui:{{ x_ui_version }}"
         source: pull
         force_source: true
     - name: 3x-ui / Create Container
       community.docker.docker_container:
         name: "3x-ui"
         hostname: "prx.{{ traefik_base_domain }}"
-        image: "ghcr.io/mhsanaei/3x-ui:latest"
+        image: "ghcr.io/mhsanaei/3x-ui:{{ x_ui_version }}"
         restart_policy: unless-stopped
         capabilities:
           - NET_ADMIN

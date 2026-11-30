@@ -123,7 +123,7 @@ spec:
           main:
             image:
               repository: ghcr.io/librespeed/speedtest
-              tag: latest@sha256:8f834aba81665a587a709e6a9d078f64f92f145b03b4db72f08c720a62a6a196
+              tag: 6.3.1@sha256:bc34bf69b6c102b23ab81b6e77beb7cce321fb0d3be33ec6e80edef3e9dd8bab
             env:
               MODE: standalone
             resources:
