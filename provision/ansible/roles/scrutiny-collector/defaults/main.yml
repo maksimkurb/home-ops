@@ -1,6 +1,6 @@
 ---
 # Scrutiny collector version (GitHub release tag)
-scrutiny_collector_version: "v0.8.1"
+scrutiny_collector_version: "v0.10.0"
 # Scrutiny API endpoint (the web interface URL)
 scrutiny_collector_api_endpoint: "http://localhost:8080"
 # Cron schedule for collector runs (default: every 15 minutes)

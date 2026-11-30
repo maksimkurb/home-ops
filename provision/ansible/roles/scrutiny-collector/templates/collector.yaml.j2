@@ -13,6 +13,6 @@ api:
 {% if scrutiny_collector_devices | length > 0 %}
 devices:
 {% for device in scrutiny_collector_devices %}
-  - {{ device }}
+  - device: {{ device }}
 {% endfor %}
 {% endif %}
