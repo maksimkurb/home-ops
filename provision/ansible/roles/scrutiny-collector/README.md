@@ -14,7 +14,7 @@ Available variables are listed below, along with default values (see `defaults/m
 
 ```yaml
 # Scrutiny collector version (GitHub release tag)
-scrutiny_collector_version: "v0.8.1"
+scrutiny_collector_version: "v0.10.0"
 
 # Scrutiny API endpoint (the web interface URL)
 scrutiny_collector_api_endpoint: "http://localhost:8080"
