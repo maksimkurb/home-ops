@@ -14,7 +14,7 @@
   ],
   "dependencyDashboardTitle": "Renovate Dashboard 🤖",
   "suppressNotifications": ["prIgnoreNotification"],
-  "rebaseWhen": "conflicted",
+  "rebaseWhen": "behind-base-branch",
   "timezone": "UTC",
   "platformAutomerge": false,
   "commitBodyTable": true,
@@ -30,7 +30,7 @@
     "_old/**"
   ],
   "docker-compose": {
-    "fileMatch": ["ansible/.+/docker-compose.*\\.ya?ml(\\.j2)?$"]
+    "fileMatch": ["ansible/.+docker-compose.*\\.ya?ml(\\.j2)?$"]
   },
   "flux": {
     "fileMatch": ["cluster/.+\\.ya?ml$"]
@@ -76,6 +76,21 @@
     }
   ],
   "packageRules": [
+    {
+      // Supply-chain protection: a version tag must keep pointing at the same build.
+      // Only `latest` may move to a new digest. Version bumps still update tag and digest together.
+      "description": "Never change the digest behind a tag other than latest",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "matchCurrentValue": "!/^latest$/",
+      "enabled": false
+    },
+    {
+      "description": "llama.cpp server-cuda build numbers",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/ggml-org/llama.cpp"],
+      "versioning": "regex:^server-cuda-b(?<patch>\\d+)$"
+    },
     {
       "description": "Use loose versioning for certain dependencies",
       "matchDatasources": ["docker", "github-releases"],

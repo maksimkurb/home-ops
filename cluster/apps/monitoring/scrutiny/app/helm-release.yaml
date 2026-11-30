@@ -36,7 +36,7 @@ spec:
               - influxdb
             image:
               repository: ghcr.io/analogj/scrutiny
-              tag: master-web@sha256:192656ce791dc3e5bda7f7bf81cd3cb9f77ab2cde42a9bd0d8cac442b7e8bee1
+              tag: v0.10.0-web@sha256:1a3eb7802907e48c960c06b412592969efe5514b9c01b70fa634076f7e675adf
             env:
               TZ: ${TZ}
               SCRUTINY_WEB_INFLUXDB_HOST: localhost
@@ -59,7 +59,7 @@ spec:
           influxdb:
             image:
               repository: influxdb
-              tag: 2.10-alpine
+              tag: 2.10.1-alpine
             env:
               DOCKER_INFLUXDB_INIT_MODE: setup
               DOCKER_INFLUXDB_INIT_ORG: scrutiny

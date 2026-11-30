@@ -71,7 +71,7 @@ spec:
           redis:
             image:
               repository: docker.io/redis
-              tag: 8.12-alpine
+              tag: 8.12.0-alpine
             command:
               - redis-server
               - --save
@@ -87,7 +87,7 @@ spec:
           podman:
             image:
               repository: quay.io/podman/stable
-              tag: latest
+              tag: v6.2.1
             securityContext:
               privileged: true
             command:
