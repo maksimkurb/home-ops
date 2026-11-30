@@ -32,6 +32,9 @@ spec:
     recreate: true
     force: true
     cleanupOnFail: true
+  # Credentials are checked in both places. LAPI may delete a machine (agents_autodelete) after the
+  # init container has passed, e.g. after a node reboot, and only the main container restarts then,
+  # so its command re-checks them and registers a new machine if LAPI rejects the old one.
   postRenderers:
     - kustomize:
         patches:
@@ -64,6 +67,33 @@ spec:
                               until cscli lapi register --machine "$HOSTNAME" -u "$LAPI_URL" --token "$REGISTRATION_TOKEN"; do sleep 5; done
                               cp /etc/crowdsec/local_api_credentials.yaml /tmp_config/local_api_credentials.yaml
                             fi
+                    containers:
+                      - name: crowdsec-agent
+                        env:
+                          - name: REGISTRATION_TOKEN
+                            valueFrom:
+                              secretKeyRef:
+                                name: crowdsec-lapi-keys
+                                key: registrationToken
+                          - name: USERNAME
+                            valueFrom:
+                              fieldRef:
+                                fieldPath: metadata.name
+                        command:
+                          - sh
+                          - -c
+                          - |
+                            cp /tmp_config/local_api_credentials.yaml /staging/etc/crowdsec/local_api_credentials.yaml || exit 1
+                            # /etc/crowdsec is not populated yet, so point a temporary config at /staging
+                            sed 's#/etc/crowdsec/#/staging/etc/crowdsec/#g' /staging/etc/crowdsec/config.yaml > /tmp/lapi-check.yaml
+                            if ! cscli -c /tmp/lapi-check.yaml lapi status; then
+                              echo "LAPI check failed, registering a new machine"
+                              cscli -c /tmp/lapi-check.yaml lapi register --machine "$USERNAME-$(date +%s)" -u "$LOCAL_API_URL" --token "$REGISTRATION_TOKEN" || exit 1
+                              cp /staging/etc/crowdsec/local_api_credentials.yaml /tmp_config/local_api_credentials.yaml
+                            fi
+                            # mv -n keeps what is already on the volume, leftovers in /staging are harmless
+                            mv -n /staging/etc/crowdsec/* /etc/crowdsec_data/
+                            ln -s /etc/crowdsec_data /etc/crowdsec && ./docker_start.sh
           - target:
               kind: Deployment
               name: crowdsec-agent
@@ -106,6 +136,31 @@ spec:
                               until cscli lapi register --machine "$USERNAME-$(date +%s)" -u "$LAPI_URL" --token "$REGISTRATION_TOKEN"; do sleep 5; done
                               cp /etc/crowdsec/local_api_credentials.yaml /tmp_config/local_api_credentials.yaml
                             fi
+                    containers:
+                      - name: crowdsec-appsec
+                        env:
+                          - name: REGISTRATION_TOKEN
+                            valueFrom:
+                              secretKeyRef:
+                                name: crowdsec-lapi-keys
+                                key: registrationToken
+                          - name: USERNAME
+                            valueFrom:
+                              fieldRef:
+                                fieldPath: metadata.name
+                        command:
+                          - sh
+                          - -c
+                          - |
+                            cp /tmp_config/local_api_credentials.yaml /staging/etc/crowdsec/local_api_credentials.yaml || exit 1
+                            # /etc/crowdsec is not populated yet, so point a temporary config at /staging
+                            sed 's#/etc/crowdsec/#/staging/etc/crowdsec/#g' /staging/etc/crowdsec/config.yaml > /tmp/lapi-check.yaml
+                            if ! cscli -c /tmp/lapi-check.yaml lapi status; then
+                              echo "LAPI check failed, registering a new machine"
+                              cscli -c /tmp/lapi-check.yaml lapi register --machine "$USERNAME-$(date +%s)" -u "$LOCAL_API_URL" --token "$REGISTRATION_TOKEN" || exit 1
+                              cp /staging/etc/crowdsec/local_api_credentials.yaml /tmp_config/local_api_credentials.yaml
+                            fi
+                            ./docker_start.sh
   uninstall:
     keepHistory: false
   driftDetection:
