@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: fireflyiii/core
-              tag: version-6.7.9@sha256:10bbe21fbdc68b8fa955d85827aeed197ab46d62c8c745e949d322b9f4b73ff5
+              tag: version-6.7.14@sha256:5a79af224db59312f5b67e7e2016598164181341d42aec57acd35fafbca0aaf2
             env:
               LANG: C.UTF-8
               LC_ALL: C.UTF-8

@@ -33,7 +33,7 @@ spec:
           main:
             image:
               repository: ghcr.io/ellite/wallos
-              tag: 5.11.2@sha256:de82c41215a761d33a38a3672526b3ce47d0fe7acb84f5c2a4cb2342c710cf4c
+              tag: 5.13.0@sha256:b2d5a5490433c0c6874288c062d684381fafd204d3289b315d8c2a689cfbbcc7
             env:
               TZ: ${TIMEZONE}
               OIDC_ENABLED: "true"
