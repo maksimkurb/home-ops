@@ -67,7 +67,7 @@ spec:
           main:
             image:
               repository: gristlabs/grist
-              tag: 1.7.22
+              tag: 1.7.23
             env:
               TZ: ${TIMEZONE}
               GRIST_SANDBOX_FLAVOR: gvisor
@@ -126,7 +126,7 @@ spec:
           redis:
             image:
               repository: docker.io/valkey/valkey
-              tag: 9.1.4
+              tag: 9.2.1
             resources:
               requests:
                 cpu: 5m
