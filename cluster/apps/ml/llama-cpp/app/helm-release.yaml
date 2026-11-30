@@ -105,7 +105,7 @@ spec:
               tag: server-cuda-b12855
               pullPolicy: IfNotPresent
             env:
-              HOME: /models/dartai-home
+              HOME: /models/home
               LLAMA_API_KEY:
                 valueFrom:
                   secretKeyRef:
@@ -116,8 +116,7 @@ spec:
               - -ec
             args:
               - |
-                export LD_LIBRARY_PATH=/models/dartai-0.2.0
-                exec /models/dartai-0.2.0/llama-server \
+                exec /app/llama-server \
                   --host 0.0.0.0 \
                   --port 9931 \
                   --models-preset /config/models.ini \
