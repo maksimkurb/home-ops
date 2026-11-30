@@ -18,7 +18,7 @@
         {
           "name": "llama-cluster",
           "value": "env.LLAMA_CLUSTER_API_KEY",
-          "models": ["ternary-bonsai-1.7b", "qwen3-embedding-0.6b", "home-gemma3-4b-ru"],
+          "models": ["ternary-bonsai-1.7b", "qwen3-embedding-0.6b"],
           "weight": 1.0
         }
       ],
