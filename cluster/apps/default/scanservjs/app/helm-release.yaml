@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maksimkurb/scanservjs
-              tag: 3.3.1
+              tag: 3.3.1@sha256:f5533ca879478344bab67fcc80e41d7f41125f04881b47bfb305342f8b40b2a9
             env:
               TZ: ${TIMEZONE}
               LANG: C

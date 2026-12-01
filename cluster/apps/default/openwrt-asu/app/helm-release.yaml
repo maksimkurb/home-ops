@@ -34,7 +34,7 @@ spec:
           server:
             image:
               repository: ghcr.io/maksimkurb/openwrt-asu
-              tag: latest
+              tag: latest@sha256:6860d7bedbe23eba691bbedb53c56c944a102a3523c6cd5568489771dcee5441
               pullPolicy: Always
             command:
               - uv
@@ -54,7 +54,7 @@ spec:
           worker:
             image:
               repository: ghcr.io/maksimkurb/openwrt-asu
-              tag: latest
+              tag: latest@sha256:6860d7bedbe23eba691bbedb53c56c944a102a3523c6cd5568489771dcee5441
               pullPolicy: Always
             command:
               - uv
@@ -71,7 +71,7 @@ spec:
           redis:
             image:
               repository: docker.io/redis
-              tag: 8.12.0-alpine
+              tag: 8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
             command:
               - redis-server
               - --save
@@ -87,7 +87,7 @@ spec:
           podman:
             image:
               repository: quay.io/podman/stable
-              tag: v6.2.1
+              tag: v6.2.1@sha256:1e0371fee6f525d3cc961036a1b5bfe664a2932218aebc461f8264004f7a6896
             securityContext:
               privileged: true
             command:

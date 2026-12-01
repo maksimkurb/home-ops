@@ -38,7 +38,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maksimkurb/wyoming-silero
-              tag: "20261129113431"
+              tag: "20261129113431@sha256:2cd70ce909d5ef5063db23e5d5d6094030b6b64d2cdc46d8fd6e433c82c69a8b"
               pullPolicy: Always
             env:
               TZ: "${TIMEZONE}"

@@ -61,7 +61,7 @@ spec:
           main:
             image:
               repository: teamspeaksystems/teamspeak6-server
-              tag: 6.0.0-beta14
+              tag: 6.0.0-beta14@sha256:324c5a1e6d22e12b78f4342f7dbe215edcf4ca2fda6205c25ffb504e81463bc4
               pullPolicy: IfNotPresent
             env:
               TZ: "${TIMEZONE}"

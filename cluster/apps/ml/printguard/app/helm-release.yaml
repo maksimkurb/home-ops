@@ -37,7 +37,7 @@ spec:
           main:
             image:
               repository: ghcr.io/oliverbravery/printguard
-              tag: 3.0.1
+              tag: 3.0.1@sha256:a2ee98c90ce88711d2577afc70e5713ba41d672214b4a841f6c67e5af8416c4e
               pullPolicy: IfNotPresent
             env:
               TZ: ${TIMEZONE}

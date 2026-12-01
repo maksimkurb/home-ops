@@ -99,7 +99,7 @@ spec:
           main:
             image:
               repository: docker.io/nodered/node-red
-              tag: 5.0.10-debian
+              tag: 5.0.10-debian@sha256:a08af86af68227fdbd8f426c56b7fb197ee32f4b65ed0f7b80b296cc1c0405c9
             env:
               TZ: ${TIMEZONE}
               NODE_RED_ENABLE_PROJECTS: 'true'

@@ -90,7 +90,7 @@ spec:
           main:
             image:
               repository: ghcr.io/fabianwimberger/immich-convert-originals
-              tag: 2.11.0
+              tag: 2.11.0@sha256:a88bc5ea90d13580437700097b66f56b956e29b51b90cffa0970c74786cdeae0
             env:
               TZ: ${TIMEZONE}
               CORS_ORIGINS: https://immich-convert.${SECRET_PRIVATE_DOMAIN}

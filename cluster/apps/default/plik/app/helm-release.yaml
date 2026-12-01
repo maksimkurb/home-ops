@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: docker.io/rootgg/plik
-              tag: 1.4.3
+              tag: 1.4.3@sha256:7b450ff320b3a3f6444ca6fa94c8fde2f5e6eb82d6b9d50bf813ad93e7858f01
             envFrom:
               - secretRef:
                   name: *app

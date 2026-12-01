@@ -78,7 +78,7 @@ spec:
           main:
             image:
               repository: docker.io/glauth/glauth
-              tag: v2.5.5
+              tag: v2.5.5@sha256:075172abb6bbb675994c426c9f0eddd010cabb3a93dd44c45956e1bb206c5590
             command:
               - "/app/glauth"
               - "-c"

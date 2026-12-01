@@ -71,7 +71,7 @@ spec:
           main:
             image:
               repository: docker.io/eclipse-mosquitto
-              tag: 2.1.4-alpine
+              tag: 2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
             resources:
               requests:
                 cpu: 1m

@@ -18,7 +18,7 @@ spec:
     replicaCount: 1
     image:
       repository: rancher/local-path-provisioner
-      tag: v0.0.37
+      tag: v0.0.37@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f
       pullPolicy: IfNotPresent
     nodePathMap:
       - node: DEFAULT_PATH_FOR_NON_LISTED_NODES
