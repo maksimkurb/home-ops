@@ -68,7 +68,7 @@ spec:
           register-lapi:
             image:
               repository: crowdsecurity/crowdsec
-              tag: v1.8.2
+              tag: v1.8.2@sha256:65b74942f7e7ed5c60fde4ac15fc4ba715904c398c8b16dd451f4907d90347d4
             command:
               - sh
               - -c
@@ -98,7 +98,7 @@ spec:
           main:
             image:
               repository: ghcr.io/theduffman85/crowdsec-web-ui
-              tag: 2026.11.13
+              tag: 2026.11.13@sha256:cc12b832fa42f34b686dec29b73ba5d4796eb9a5ef5ee199c6ebd47e5f7691c8
             env:
               CONFIG_INSTANCE_LAPI_URL: http://crowdsec-service.security.svc.cluster.local:8080
               CONFIG_INSTANCE_LAPI_AUTH_USERNAME:

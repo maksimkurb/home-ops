@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: orthancteam/orthanc
-              tag: 26.11.1
+              tag: 26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30
             env:
               TZ: ${TIMEZONE}
               ORTHANC__NAME: Orthanc

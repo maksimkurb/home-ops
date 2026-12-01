@@ -29,7 +29,7 @@ spec:
       nameOverride: ${APP}
     initContainers:
       wait-for-repo:
-        image: kopia/kopia:0.23.1
+        image: kopia/kopia:0.23.1@sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e
         command:
           - /bin/bash
           - -c
@@ -149,7 +149,7 @@ spec:
           main:
             image:
               repository: kopia/kopia
-              tag: 0.23.1
+              tag: 0.23.1@sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e
             env:
               TZ: ${TIMEZONE}
               KOPIA_CONFIG_PATH: /config/repository.config
@@ -194,7 +194,7 @@ spec:
           main:
             image:
               repository: kopia/kopia
-              tag: 0.23.1
+              tag: 0.23.1@sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e
             env:
               TZ: ${TIMEZONE}
               KOPIA_CONFIG_PATH: /config/repository.config

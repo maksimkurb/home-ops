@@ -100,7 +100,7 @@ spec:
           main:
             image:
               repository: ghcr.io/home-assistant/home-assistant
-              tag: 2026.11.3
+              tag: 2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847
             env:
               TZ: ${TIMEZONE}
               # https://github.com/blakeblackshear/frigate-hass-integration/issues/762
@@ -121,7 +121,7 @@ spec:
           check-db-ready:
             image:
               repository: postgres
-              tag: 18.7
+              tag: 18.7@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc
             command:
               - sh
               - -c

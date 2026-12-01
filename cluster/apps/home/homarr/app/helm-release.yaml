@@ -33,7 +33,7 @@ spec:
           main:
             image:
               repository: ghcr.io/homarr-labs/homarr
-              tag: v2.15.0
+              tag: v2.15.0@sha256:d2be161def9e13933e5a0aa85c7bf61e414ac4595645a97d6e29e9efda6b3356
             env:
               TZ: ${TIMEZONE}
               PUID: "777"

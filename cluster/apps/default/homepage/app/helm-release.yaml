@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gethomepage/homepage
-              tag: v2.8.0
+              tag: v2.8.0@sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18
             env:
               - name: HOMEPAGE_ALLOWED_HOSTS
                 value: start.${SECRET_PUBLIC_DOMAIN},homepage-app.default:3000
@@ -44,7 +44,7 @@ spec:
           icons:
             image:
               repository: ghcr.io/selfhst/icons
-              tag: 4.1.0
+              tag: 4.1.0@sha256:91e44e0e789a72367648fca36f996d7baaba196a3a21a2ba4164df7f39738195
             env:
               - name: PORT
                 value: 4050
@@ -71,7 +71,7 @@ spec:
           fix-icons-permissions:
             image:
               repository: alpine
-              tag: 3.24.4
+              tag: 3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
             securityContext:
               runAsUser: 0
               runAsGroup: 0

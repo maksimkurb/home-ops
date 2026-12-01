@@ -54,7 +54,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maksimkurb/wyoming-gigaam
-              tag: "20260928171910"
+              tag: "20260928171910@sha256:399ea99f07ff03c523d4793132c71309b578c3ca01d8b3b10580879eb71cbf43"
               pullPolicy: Always
             env:
               TZ: "${TIMEZONE}"
