@@ -402,6 +402,15 @@ spec:
         - namespace: networking
           podName: traefik-*
           program: traefik
+      # The installed hub items persist on the config volume, so on later starts "install" is a no-op
+      # and never fetches their data files again. The entrypoint runs "cscli hub upgrade" (which
+      # downloads them) only when the data directory is a volume.
+      extraVolumes:
+        - name: crowdsec-agent-data
+          emptyDir: {}
+      extraVolumeMounts:
+        - name: crowdsec-agent-data
+          mountPath: /var/lib/crowdsec/data
       env:
         - name: COLLECTIONS
           value: crowdsecurity/nginx crowdsecurity/traefik crowdsecurity/base-http-scenarios
