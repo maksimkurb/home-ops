@@ -1,0 +1,34 @@
+---
+# All metrics are readable and writable without authentication.
+# A client asks for access with the pod label access.home/vmsingle: 'true'.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: vmsingle-access
+  labels:
+    policy.home/set: network-policies
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: vmsingle
+  ingress:
+    # Platform: reverse proxies and health checks
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '8428', protocol: TCP}
+    # Any pod in any namespace that carries the access label
+    - fromEndpoints:
+        - matchLabels:
+            access.home/vmsingle: 'true'
+          matchExpressions:
+            - {key: 'k8s:io.kubernetes.pod.namespace', operator: Exists}
+      toPorts:
+        - ports:
+            - {port: '8428', protocol: TCP}

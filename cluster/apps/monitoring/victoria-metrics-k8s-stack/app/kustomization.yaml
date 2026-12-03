@@ -5,6 +5,7 @@ resources:
   - routes.yaml
   # - alertmanagerconfig.yaml
   - helm-release.yaml
+  - network-policy.yaml
   - alertmanager-secret.sops.yaml
   - grafana-secret.sops.yaml
   - pve-node-exporter.yaml
