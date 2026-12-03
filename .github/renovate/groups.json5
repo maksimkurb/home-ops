@@ -1,6 +1,14 @@
 {
   "packageRules": [
     {
+      "description": "Traefik chart and its CRDs (same repository and version)",
+      "groupName": "Traefik",
+      "matchPackageNames": ["traefik", "traefik/traefik-helm-chart"],
+      "matchDatasources": ["helm", "github-releases", "github-tags"],
+      "group": { "commitMessageTopic": "{{{groupName}}} group" },
+      "separateMinorPatch": true
+    },
+    {
       "description": "Cert-Manager image (for CRDs) and chart",
       "groupName": "Cert-Manager",
       "matchPackagePatterns": ["cert-manager"],
