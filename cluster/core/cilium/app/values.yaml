@@ -35,13 +35,20 @@ hubble:
   metrics:
     enabled:
       - dns
-      - drop
+      - drop:labelsContext=source_namespace,source_workload,destination_namespace,destination_workload,traffic_direction
       - flow
       - httpV2
       - icmp
       - tcp
     serviceMonitor:
       enabled: true
+  # Blocked connections go to the agent log, which victoria-logs-collector ships
+  export:
+    static:
+      enabled: true
+      filePath: stdout
+      allowList:
+        - '{"verdict":["DROPPED","ERROR","AUDIT"]}'
 prometheus:
   enabled: true
   serviceMonitor:
