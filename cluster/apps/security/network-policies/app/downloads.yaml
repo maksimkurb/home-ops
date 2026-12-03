@@ -12,11 +12,11 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': downloads
+            "k8s:io.kubernetes.pod.namespace": downloads
             app.kubernetes.io/name: prowlarr
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '8191', protocol: TCP}
+            - {port: "8191", protocol: TCP}

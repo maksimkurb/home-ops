@@ -102,8 +102,8 @@ spec:
           - path: /app/.next/cache
     defaultPodOptions:
       labels:
-        access.home/sonarr: 'true'
-        access.home/radarr: 'true'
+        access.home/sonarr: "true"
+        access.home/radarr: "true"
       securityContext:
         # Seerr upstream defaults to 1000:1000, but this cluster keeps app PVCs owned by 777:777.
         runAsUser: &uid 777

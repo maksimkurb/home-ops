@@ -12,14 +12,14 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '8000', protocol: TCP}
+            - {port: "8000", protocol: TCP}
     # ICMP errors from the network on the way to a printer
     - fromEntities: [world]
       icmps:
@@ -41,14 +41,14 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': home
+            "k8s:io.kubernetes.pod.namespace": home
             app.kubernetes.io/name: home-assistant
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '10300', protocol: TCP}
+            - {port: "10300", protocol: TCP}
 ---
 # Wyoming has no authentication; LAN access is kept.
 apiVersion: cilium.io/v2
@@ -63,18 +63,18 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': home
+            "k8s:io.kubernetes.pod.namespace": home
             app.kubernetes.io/name: home-assistant
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '10200', protocol: TCP}
+            - {port: "10200", protocol: TCP}
     - fromEntities: [world]
       toPorts:
         - ports:
-            - {port: '10200', protocol: TCP}
+            - {port: "10200", protocol: TCP}
 ---
 # Printers and cameras live outside the cluster: DNS is the only in-cluster target.
 apiVersion: cilium.io/v2
@@ -89,11 +89,11 @@ spec:
   egress:
     - toEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': kube-system
+            "k8s:io.kubernetes.pod.namespace": kube-system
             k8s-app: kube-dns
       toPorts:
         - ports:
-            - {port: '53', protocol: UDP}
-            - {port: '53', protocol: TCP}
+            - {port: "53", protocol: UDP}
+            - {port: "53", protocol: TCP}
     # Anything outside the cluster, on any port
     - toEntities: [world]

@@ -97,7 +97,7 @@ spec:
           - path: /media
     defaultPodOptions:
       labels:
-        access.home/prowlarr: 'true'
+        access.home/prowlarr: "true"
       securityContext:
         runAsUser: 777
         runAsGroup: 777

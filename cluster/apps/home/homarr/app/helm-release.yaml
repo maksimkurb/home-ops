@@ -124,7 +124,7 @@ spec:
           - path: /appdata
     defaultPodOptions:
       labels:
-        access.home/sonarr: 'true'
-        access.home/radarr: 'true'
-        access.home/prowlarr: 'true'
+        access.home/sonarr: "true"
+        access.home/radarr: "true"
+        access.home/prowlarr: "true"
       automountServiceAccountToken: false

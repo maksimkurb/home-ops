@@ -24,7 +24,8 @@ also reaches MinIO). All other pods have no egress restriction.
 ## Finding blocked traffic
 
 ```sh
-kubectl -n kube-system exec ds/cilium -c cilium-agent -- hubble observe --verdict DROPPED --follow
+kubectl -n kube-system exec ds/cilium -c cilium-agent -- \
+  hubble observe --verdict DROPPED --follow
 ```
 
 ## Not covered
