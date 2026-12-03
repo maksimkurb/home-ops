@@ -1,0 +1,139 @@
+---
+# /initialize.json returns the API key without a login.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: sonarr-ingress
+  namespace: downloads
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: sonarr
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': default
+            app.kubernetes.io/name: homepage
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: homarr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': ml
+            app.kubernetes.io/name: hermes
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: seerr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: recyclarr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: prowlarr
+      toPorts:
+        - ports:
+            - {port: '80', protocol: TCP}
+---
+# /initialize.json returns the API key without a login.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: radarr-ingress
+  namespace: downloads
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: radarr
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': default
+            app.kubernetes.io/name: homepage
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: homarr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': ml
+            app.kubernetes.io/name: hermes
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: seerr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: recyclarr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: prowlarr
+      toPorts:
+        - ports:
+            - {port: '80', protocol: TCP}
+---
+# /initialize.json returns the API key without a login.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: prowlarr-ingress
+  namespace: downloads
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: prowlarr
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': default
+            app.kubernetes.io/name: homepage
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: homarr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': ml
+            app.kubernetes.io/name: hermes
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: sonarr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: radarr
+      toPorts:
+        - ports:
+            - {port: '80', protocol: TCP}
+---
+# Fetches any URL for its caller.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: flaresolverr-ingress
+  namespace: downloads
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: flaresolverr
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': downloads
+            app.kubernetes.io/name: prowlarr
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '8191', protocol: TCP}

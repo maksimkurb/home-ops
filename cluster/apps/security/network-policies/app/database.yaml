@@ -1,0 +1,45 @@
+---
+# 5432 asks for a password. Patroni (8008) has no REST authentication; the monitor on 8080 is closed.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: homelab-pgsql-ingress
+  namespace: database
+spec:
+  endpointSelector:
+    matchLabels:
+      application: spilo
+      cluster-name: homelab-pgsql
+  ingress:
+    - fromEntities: [cluster]
+      toPorts:
+        - ports:
+            - {port: '5432', protocol: TCP}
+    - fromEntities: [world]
+      toPorts:
+        - ports:
+            - {port: '5432', protocol: TCP}
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': database
+            app.kubernetes.io/name: postgres-operator
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': database
+            application: spilo
+            cluster-name: homelab-pgsql
+      toPorts:
+        - ports:
+            - {port: '8008', protocol: TCP}
+---
+# Operator REST API: kubelet probes only.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: postgres-operator-ingress
+  namespace: database
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: postgres-operator
+  ingress:
+    - fromEntities: [host]

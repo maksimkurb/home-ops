@@ -1,0 +1,106 @@
+---
+# Editor without a password.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: home-assistant-code-server-ingress
+  namespace: home
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: home-assistant-code-server
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '8080', protocol: TCP}
+---
+# Frontend websocket controls devices without a token.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: zigbee2mqtt-ingress
+  namespace: home
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: zigbee2mqtt
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '8080', protocol: TCP}
+---
+# Auth is disabled. go2rtc, RTSP and WebRTC stay reachable from the LAN.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: frigate-ingress
+  namespace: home
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: frigate
+      app.kubernetes.io/instance: frigate
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: home-assistant
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': ml
+            app.kubernetes.io/name: hermes
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: frigate-notifier
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': ml
+            app.kubernetes.io/name: printguard
+      toPorts:
+        - ports:
+            - {port: '5000', protocol: TCP}
+            - {port: '8971', protocol: TCP}
+            - {port: '1984', protocol: TCP}
+            - {port: '8554', protocol: TCP}
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: home-assistant
+      toPorts:
+        - ports:
+            - {port: '8555', protocol: TCP}
+            - {port: '8555', protocol: UDP}
+    - fromEntities: [world]
+      toPorts:
+        - ports:
+            - {port: '1984', protocol: TCP}
+            - {port: '8554', protocol: TCP}
+    - fromEntities: [world]
+      toPorts:
+        - ports:
+            - {port: '8555', protocol: TCP}
+            - {port: '8555', protocol: UDP}
