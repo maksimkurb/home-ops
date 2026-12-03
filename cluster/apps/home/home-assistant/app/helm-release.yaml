@@ -120,8 +120,8 @@ spec:
         initContainers:
           check-db-ready:
             image:
-              repository: postgres
-              tag: 18.7@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc
+              repository: docker.io/library/postgres
+              tag: 19.0-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
             command:
               - sh
               - -c

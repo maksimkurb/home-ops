@@ -1,6 +1,13 @@
 {
   "packageRules": [
     {
+      "description": "PostgreSQL client tools share one image",
+      "groupName": "PostgreSQL client",
+      "matchPackageNames": ["docker.io/library/postgres"],
+      "matchDatasources": ["docker"],
+      "group": { "commitMessageTopic": "{{{groupName}}} group" }
+    },
+    {
       "description": "Traefik chart and its CRDs (same repository and version)",
       "groupName": "Traefik",
       "matchPackageNames": ["traefik", "traefik/traefik-helm-chart"],
