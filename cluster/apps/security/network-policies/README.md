@@ -9,9 +9,9 @@ references in configuration. Rare jobs may be missing.
 
 ## Egress
 
-PrintGuard and the Keenetic router backup may only reach DNS and hosts outside
-the cluster on their own ports (the backup also reaches MinIO). A new printer,
-router or notification port has to be added to their egress policy.
+Every pod may reach any address outside the cluster. PrintGuard and the Keenetic
+router backup are additionally limited inside the cluster to DNS (the backup
+also reaches MinIO). All other pods have no egress restriction.
 
 ## Finding blocked traffic
 
