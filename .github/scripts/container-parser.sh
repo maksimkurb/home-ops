@@ -70,7 +70,7 @@ entry() {
 
     # look in hydrated flux helm releases
     chart_registry_url=$(chart_registry_url "${file}")
-    chart_name=$(yq eval-all .spec.chart.spec.chart "${file}" 2>/dev/null)
+    chart_name=$(yq eval-all 'select(tag == "!!map") | .spec.chart.spec.chart' "${file}" 2>/dev/null)
     if [[ -n ${chart_registry_url} && -n "${chart_name}" && ! "${chart_name}" =~ "null" ]]; then
         chart_version=$(yq eval .spec.chart.spec.version "${file}" 2>/dev/null)
         # explode: anchors defined outside .spec.values (e.g. metadata.name: &app) would dangle
@@ -88,16 +88,16 @@ entry() {
     images+=("$(yq eval-all '[.. | select(has("repository")) | select(has("tag"))] | .[] | .repository + ":" + .tag' "${file}" 2>/dev/null)")
 
     # look in kubernetes deployments, statefulsets and daemonsets
-    images+=("$(yq eval-all '.spec.template.spec.containers.[].image' "${file}" 2>/dev/null)")
+    images+=("$(yq eval-all 'select(tag == "!!map") | .spec.template.spec.containers.[].image' "${file}" 2>/dev/null)")
 
     # look in kubernetes pods
-    images+=("$(yq eval-all '.spec.containers.[].image' "${file}" 2>/dev/null)")
+    images+=("$(yq eval-all 'select(tag == "!!map") | .spec.containers.[].image' "${file}" 2>/dev/null)")
 
     # look in kubernetes cronjobs
-    images+=("$(yq eval-all '.spec.jobTemplate.spec.template.spec.containers.[].image' "${file}" 2>/dev/null)")
+    images+=("$(yq eval-all 'select(tag == "!!map") | .spec.jobTemplate.spec.template.spec.containers.[].image' "${file}" 2>/dev/null)")
 
     # look in docker compose
-    images+=("$(yq eval-all '.services.*.image' "${file}" 2>/dev/null)")
+    images+=("$(yq eval-all 'select(tag == "!!map") | .services.*.image' "${file}" 2>/dev/null)")
 
     # remove duplicate values xD
     IFS=" " read -r -a images <<< "$(tr ' ' '\n' <<< "${images[@]}" | sort -u | tr '\n' ' ')"

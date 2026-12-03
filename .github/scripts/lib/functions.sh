@@ -16,7 +16,7 @@ chart_registry_url() {
     local helm_release=
     local chart_id=
     helm_release="${1}"
-    chart_id=$(yq eval .spec.chart.spec.sourceRef.name "${helm_release}" 2>/dev/null)
+    chart_id=$(yq eval 'select(tag == "!!map") | .spec.chart.spec.sourceRef.name' "${helm_release}" 2>/dev/null)
     # Discover all HelmRepository
     find . -iname '*-charts.yaml' -type f -print0 | while IFS= read -r -d '' file; do
         # Skip non HelmRepository
