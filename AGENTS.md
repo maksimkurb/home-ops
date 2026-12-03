@@ -82,6 +82,9 @@ Flux substitution pastes `${SECRET_*}` values into the resource that references 
 AI agents may create a new plaintext `*.sops.*` file when the path does not exist, so the user can encrypt it. Existing encrypted SOPS files are off limits.
 
 - Never run `sops -d`, `sops edit`, or equivalent decrypt/edit commands.
+- Do not read secret values from anywhere else either: `.decrypted~*` files, `kubectl get secret -o yaml|json`, or recursive searches that reach them (use `git grep`).
+- The one exception: when the user explicitly allows it for the task, use `scripts/secret-env` so a command gets the values in its environment and they are never printed.
+  `--keys` lists key names without decrypting. Do not echo, transform or write the values anywhere.
 - Never read or modify an existing encrypted file matching `*.sops.yaml`, `*.sops.yml`, `*.sops.json`, `*.sops.toml`, or `*.sops.conf`.
 - Before creating a plaintext SOPS-named file, confirm the path does not exist. Write it only once; leave encryption to the user.
 - If a change to an existing encrypted secret is needed, leave it untouched and print the exact cleartext YAML, TOML, JSON, or key-value snippet for the user to apply manually.
