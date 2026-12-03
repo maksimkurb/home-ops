@@ -53,8 +53,8 @@ spec:
         pod:
           restartPolicy: Never
           labels:
-            access.home/sonarr: 'true'
-            access.home/radarr: 'true'
+            access.home/sonarr: "true"
+            access.home/radarr: "true"
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true

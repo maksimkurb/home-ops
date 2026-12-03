@@ -19,7 +19,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
@@ -29,7 +29,7 @@ spec:
               LANG: C.UTF-8
               LC_ALL: C.UTF-8
               APP_URL: https://firefly.${SECRET_PUBLIC_DOMAIN}
-              TRUSTED_PROXIES: '**'
+              TRUSTED_PROXIES: "**"
               MAIL_MAILER: smtp
               MAIL_HOST: ${SMTP_HOST}
               MAIL_PORT: ${SMTP_PORT}
@@ -42,7 +42,7 @@ spec:
                     name: firefly-iii-cluster-secrets
                     key: SECRET_SMTP_PASSWORD
               DB_HOST: homelab-pgsql.database.svc.cluster.local
-              DB_PORT: '5432'
+              DB_PORT: "5432"
               DB_CONNECTION: pgsql
               DB_DATABASE: firefly
               DB_USERNAME: firefly
@@ -64,7 +64,7 @@ spec:
               runAsGroup: 777
               fsGroup: 777
               fsGroupChangePolicy: OnRootMismatch
-              supplementalGroups: ['777']
+              supplementalGroups: ["777"]
           cronjob:
             image:
               repository: alpine
@@ -107,10 +107,10 @@ spec:
               - identifier: main
                 port: 8080
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Personal Services
           gethomepage.dev/icon: /icons/firefly-iii/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Firefly III

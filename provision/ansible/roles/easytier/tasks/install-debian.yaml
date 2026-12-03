@@ -4,7 +4,8 @@
     easytier_bin_dir: /usr/local/bin
 - name: Config dir
   ansible.builtin.file: {path: /etc/easytier, state: directory, mode: "0700"}
-- name: Set aside the cached panel configs if easytier-core is not easytier_version
+# Older dash has no pipefail, and failures inside $(...) are tolerated here.
+- name: Set aside the cached panel configs if easytier-core is not easytier_version # noqa: risky-shell-pipe
   # A core of another version may have written fields this version refuses to parse
   # (e.g. source = "webhook") and would crash-loop; the panel resends the config on connect.
   ansible.builtin.shell: |

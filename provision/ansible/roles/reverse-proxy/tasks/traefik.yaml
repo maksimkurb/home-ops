@@ -3,7 +3,7 @@
   ansible.builtin.file:
     path: "/opt/traefik"
     state: directory
-    mode: '0755'
+    mode: "0755"
 - name: Traefik / Determine port openings with IPv6
   ansible.builtin.set_fact:
     traefik_ipv6_ports: |
@@ -20,14 +20,14 @@
     dest: "/opt/traefik/docker-compose.yml"
     owner: root
     group: root
-    mode: '0644'
+    mode: "0644"
 - name: Traefik / Create config file
   ansible.builtin.template:
     src: traefik-config.yml.j2
     dest: "/opt/traefik/traefik-config.yml"
     owner: root
     group: root
-    mode: '0644'
+    mode: "0644"
 - name: Traefik / Deploy with docker-compose
   community.docker.docker_compose_v2:
     project_src: "/opt/traefik"

@@ -52,7 +52,7 @@ spec:
               - identifier: main
                 port: 3000
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: crowdsec
           gethomepage.dev/name: CrowdSec
@@ -106,7 +106,7 @@ spec:
                   fieldRef:
                     fieldPath: metadata.name
               CONFIG_INSTANCE_LAPI_AUTH_PASSWORD_FILE: /app/data/lapi-password
-              CONFIG_AUTH_ENABLED: 'true'
+              CONFIG_AUTH_ENABLED: "true"
               CONFIG_AUTH_OIDC_ISSUER_URL: https://auth.${SECRET_PUBLIC_DOMAIN}
               CONFIG_AUTH_OIDC_CLIENT_ID: crowdsec-web-ui
               CONFIG_AUTH_OIDC_CLIENT_SECRET:

@@ -34,11 +34,10 @@ spec:
   resources:
     requests:
       storage: 1Mi
-
+---
 ###########################
 # Backup source 2 (MinIO) #
 ###########################
----
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -71,11 +70,10 @@ spec:
   resources:
     requests:
       storage: 1Mi
-
+---
 ##########################
 # Restore target (WebUI) #
 ##########################
----
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -108,11 +106,10 @@ spec:
   resources:
     requests:
       storage: 1Mi
-
+---
 #################
 # RClone Config #
 #################
----
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

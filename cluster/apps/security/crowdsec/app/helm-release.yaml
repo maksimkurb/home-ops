@@ -353,7 +353,7 @@ spec:
         ingressClassName: traefik-private
         annotations:
           traefik.ingress.kubernetes.io/router.entrypoints: websecure-private
-          traefik.ingress.kubernetes.io/router.tls: 'true'
+          traefik.ingress.kubernetes.io/router.tls: "true"
         host: crowdsec-lapi.${SECRET_PRIVATE_DOMAIN}
       affinity:
         nodeAffinity:

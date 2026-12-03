@@ -19,7 +19,7 @@ spec:
     controllers:
       paperless:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
@@ -40,23 +40,23 @@ spec:
               PAPERLESS_URL: https://paperless.${SECRET_PUBLIC_DOMAIN}
               # In-cluster callers (Gatus, Homepage widget) use the Service name as Host
               PAPERLESS_ALLOWED_HOSTS: paperless.${SECRET_PUBLIC_DOMAIN},paperless-app.default,paperless-app.default.svc.cluster.local
-              PAPERLESS_PORT: '8000'
+              PAPERLESS_PORT: "8000"
               PAPERLESS_TIME_ZONE: ${TIMEZONE}
-              PAPERLESS_WEBSERVER_WORKERS: '2'
-              PAPERLESS_TASK_WORKERS: '2'
+              PAPERLESS_WEBSERVER_WORKERS: "2"
+              PAPERLESS_TASK_WORKERS: "2"
               # Configure folders
               PAPERLESS_DATA_DIR: /data/local/data
               PAPERLESS_MEDIA_ROOT: /data/docs/media
               PAPERLESS_CONSUMPTION_DIR: /data/docs/incoming
               PAPERLESS_EXPORT_DIR: /data/docs/export
               # Configure folder importer
-              PAPERLESS_CONSUMER_POLLING_INTERVAL: '60'
-              PAPERLESS_CONSUMER_STABILITY_DELAY: '60'
-              PAPERLESS_CONSUMER_RECURSIVE: 'true'
-              PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS: 'true'
+              PAPERLESS_CONSUMER_POLLING_INTERVAL: "60"
+              PAPERLESS_CONSUMER_STABILITY_DELAY: "60"
+              PAPERLESS_CONSUMER_RECURSIVE: "true"
+              PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS: "true"
               # Configure Barcode Recognition
-              PAPERLESS_CONSUMER_ENABLE_BARCODES: 'true'
-              PAPERLESS_CONSUMER_ENABLE_ASN_BARCODE: 'true'
+              PAPERLESS_CONSUMER_ENABLE_BARCODES: "true"
+              PAPERLESS_CONSUMER_ENABLE_ASN_BARCODE: "true"
               PAPERLESS_CONSUMER_BARCODE_SCANNER: ZXING
               # Configure Tika
               PAPERLESS_TIKA_ENABLED: 1
@@ -72,8 +72,8 @@ spec:
                     name: paperless
                     key: PAPERLESS_DBPASS
               # Configure user ID
-              USERMAP_UID: '777'
-              USERMAP_GID: '777'
+              USERMAP_UID: "777"
+              USERMAP_GID: "777"
               # Enable SSO
               PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
               SECRET_PAPERLESS_OAUTH_CLIENT_SECRET:
@@ -85,8 +85,8 @@ spec:
               PAPERLESS_SOCIALACCOUNT_PROVIDERS:
                 dependsOn: SECRET_PAPERLESS_OAUTH_CLIENT_SECRET
                 value: '{"openid_connect":{"SCOPE":["openid","profile","email"],"APPS":[{"provider_id":"authelia","name":"Authelia","client_id":"paperless","secret":"$(SECRET_PAPERLESS_OAUTH_CLIENT_SECRET)","settings":{"server_url":"https://auth.${SECRET_PUBLIC_DOMAIN}/.well-known/openid-configuration"}}]}}'
-              PAPERLESS_DISABLE_REGULAR_LOGIN: 'false'
-              PAPERLESS_REDIRECT_LOGIN_TO_SSO: 'false'
+              PAPERLESS_DISABLE_REGULAR_LOGIN: "false"
+              PAPERLESS_REDIRECT_LOGIN_TO_SSO: "false"
               # Configure OCR
               PAPERLESS_OCR_LANGUAGES: rus eng
               PAPERLESS_OCR_LANGUAGE: rus
@@ -131,7 +131,7 @@ spec:
               runAsGroup: 777
               fsGroup: 777
               fsGroupChangePolicy: OnRootMismatch
-              supplementalGroups: ['777']
+              supplementalGroups: ["777"]
       gotenberg:
         containers:
           app:
@@ -147,8 +147,8 @@ spec:
             env:
               LANG: C.UTF-8
               LC_ALL: C.UTF-8
-              DISABLE_GOOGLE_CHROME: '0'
-              CHROMIUM_DISABLE_JAVASCRIPT: 'true'
+              DISABLE_GOOGLE_CHROME: "0"
+              CHROMIUM_DISABLE_JAVASCRIPT: "true"
             resources:
               requests:
                 memory: 64Mi
@@ -158,7 +158,7 @@ spec:
               runAsUser: 65534
               runAsGroup: 65534
               fsGroupChangePolicy: OnRootMismatch
-              supplementalGroups: ['65534']
+              supplementalGroups: ["65534"]
       tika:
         containers:
           app:
@@ -228,10 +228,10 @@ spec:
               - identifier: app
                 port: 8000
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Personal Services
           gethomepage.dev/icon: /icons/paperless-ngx/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Paperless

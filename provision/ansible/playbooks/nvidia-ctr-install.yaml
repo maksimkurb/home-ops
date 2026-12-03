@@ -27,7 +27,7 @@
           URIs: https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH)
           Suites: /
           Signed-By: /usr/share/keyrings/nvidia-container-toolkit-keyring.asc
-        mode: '0644'
+        mode: "0644"
     - name: Upgrade all system packages
       ansible.builtin.apt:
         upgrade: full
@@ -58,7 +58,7 @@
       ansible.builtin.lineinfile:
         path: /etc/nvidia-container-runtime/config.toml
         regexp: '^#\s*no-cgroups = false'
-        line: 'no-cgroups = false'
+        line: "no-cgroups = false"
         backup: true
     - name: Restart k3s-agent service
       ansible.builtin.service:

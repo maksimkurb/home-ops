@@ -27,7 +27,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:
@@ -40,7 +40,7 @@ spec:
               - :9001
             env:
               TZ: ${TIMEZONE}
-              MINIO_UPDATE: off
+              MINIO_UPDATE: "off"
               MINIO_PROMETHEUS_URL: http://prometheus-operated.monitoring:9090
               MINIO_PROMETHEUS_JOB_ID: minio
               MINIO_BROWSER_REDIRECT_URL: https://s3-console.${SECRET_PUBLIC_DOMAIN}
@@ -91,10 +91,10 @@ spec:
               - identifier: main
                 port: 9001
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Middleware
           gethomepage.dev/icon: /icons/minio/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: MinIO
@@ -117,7 +117,7 @@ spec:
               - identifier: main
                 port: 9000
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
     persistence:

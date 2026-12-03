@@ -12,34 +12,34 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: grafana
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-logs-collector
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmalert
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': ml
+            "k8s:io.kubernetes.pod.namespace": ml
             app.kubernetes.io/name: mcp-victorialogs
       toPorts:
         - ports:
-            - {port: '9428', protocol: TCP}
+            - {port: "9428", protocol: TCP}
     - fromEntities: [world]
       toPorts:
         - ports:
-            - {port: '1514', protocol: TCP}
-            - {port: '1514', protocol: UDP}
+            - {port: "1514", protocol: TCP}
+            - {port: "1514", protocol: UDP}
 ---
 # All metrics, no authentication.
 apiVersion: cilium.io/v2
@@ -54,29 +54,29 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: grafana
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmalert
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-metrics-operator
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': ml
+            "k8s:io.kubernetes.pod.namespace": ml
             app.kubernetes.io/name: mcp-victoriametrics
       toPorts:
         - ports:
-            - {port: '8428', protocol: TCP}
+            - {port: "8428", protocol: TCP}
 ---
 # Exposes scrape configuration.
 apiVersion: cilium.io/v2
@@ -91,33 +91,33 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmsingle
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-metrics-operator
       toPorts:
         - ports:
-            - {port: '8429', protocol: TCP}
+            - {port: "8429", protocol: TCP}
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-metrics-operator
       toPorts:
         - ports:
-            - {port: '8435', protocol: TCP}
+            - {port: "8435", protocol: TCP}
 ---
 # Exposes rules, no authentication.
 apiVersion: cilium.io/v2
@@ -132,36 +132,36 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: grafana
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmsingle
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-metrics-operator
       toPorts:
         - ports:
-            - {port: '8080', protocol: TCP}
+            - {port: "8080", protocol: TCP}
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-metrics-operator
       toPorts:
         - ports:
-            - {port: '8435', protocol: TCP}
+            - {port: "8435", protocol: TCP}
 ---
 # Anyone could silence alerts.
 apiVersion: cilium.io/v2
@@ -176,47 +176,47 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: grafana
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmalert
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-metrics-operator
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmalertmanager
       toPorts:
         - ports:
-            - {port: '9093', protocol: TCP}
+            - {port: "9093", protocol: TCP}
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmalertmanager
       toPorts:
         - ports:
-            - {port: '9094', protocol: TCP}
-            - {port: '9094', protocol: UDP}
+            - {port: "9094", protocol: TCP}
+            - {port: "9094", protocol: UDP}
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: victoria-metrics-operator
       toPorts:
         - ports:
-            - {port: '8435', protocol: TCP}
+            - {port: "8435", protocol: TCP}
 ---
 # Web API without authentication; InfluxDB asks for a token.
 apiVersion: cilium.io/v2
@@ -231,24 +231,24 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/name: homepage
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': ml
+            "k8s:io.kubernetes.pod.namespace": ml
             app.kubernetes.io/name: hermes
       toPorts:
         - ports:
-            - {port: '8080', protocol: TCP}
+            - {port: "8080", protocol: TCP}
     - fromEntities: [cluster]
       toPorts:
         - ports:
-            - {port: '8086', protocol: TCP}
+            - {port: "8086", protocol: TCP}
 ---
 # Status API without authentication.
 apiVersion: cilium.io/v2
@@ -263,17 +263,17 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/name: homepage
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: vmagent
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '8080', protocol: TCP}
+            - {port: "8080", protocol: TCP}

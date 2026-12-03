@@ -34,7 +34,7 @@ spec:
         replicas: 1
         strategy: Recreate
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:
@@ -57,11 +57,11 @@ spec:
                   name: cublyverse-secret
             env:
               TZ: ${TIMEZONE}
-              HTTP_ADDR: ':8080'
+              HTTP_ADDR: ":8080"
               LOG_FORMAT: json
               # Weekly refresh of the global craft catalogue (DMC, PRECIOSA); also
               # runs once on every start.
-              CRAFT_CATALOG_SYNC: '1'
+              CRAFT_CATALOG_SYNC: "1"
               PUBLIC_BASE_URL: https://verse.${SECRET_PUBLIC_DOMAIN}
               OIDC_ISSUER: https://auth.${SECRET_PUBLIC_DOMAIN}
               OIDC_CLIENT_ID: cublyverse
@@ -148,10 +148,10 @@ spec:
               - identifier: main
                 port: 8080
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Personal Services
           gethomepage.dev/icon: mdi-bell-ring
           gethomepage.dev/name: Cublyverse

@@ -40,7 +40,7 @@ spec:
             sectionName: websecure-public
             namespace: networking
         hostnames:
-          - '{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}'
+          - "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}"
         rules:
           - matches:
               - path:
@@ -56,10 +56,10 @@ spec:
                   kind: Middleware
                   name: oidc-media
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Media
           gethomepage.dev/icon: /icons/sonarr/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Sonarr
@@ -75,7 +75,7 @@ spec:
             sectionName: websecure-public
             namespace: networking
         hostnames:
-          - '{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}'
+          - "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}"
         rules:
           - matches:
               - path:
@@ -85,7 +85,7 @@ spec:
               - identifier: main
                 port: 80
         annotations:
-          gethomepage.dev/enabled: 'false'
+          gethomepage.dev/enabled: "false"
     persistence:
       config:
         enabled: true
@@ -97,7 +97,7 @@ spec:
           - path: /media
     defaultPodOptions:
       labels:
-        access.home/prowlarr: 'true'
+        access.home/prowlarr: "true"
       securityContext:
         runAsUser: 777
         runAsGroup: 777
@@ -106,7 +106,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:

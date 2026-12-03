@@ -1,10 +1,12 @@
 # iPerf3 Stats Ansible Role
 
-This Ansible role provides comprehensive iPerf3 network testing capabilities for both Ubuntu and OpenWRT systems. It supports both **server mode** (to act as an iPerf3 target) and **client mode** (to run automated bandwidth tests and send results to n8n webhook).
+This Ansible role provides comprehensive iPerf3 network testing capabilities for both Ubuntu and OpenWRT systems. It supports both **server mode** (to act as an
+iPerf3 target) and **client mode** (to run automated bandwidth tests and send results to n8n webhook).
 
 ## Features
 
 ### Server Mode
+
 - Automatic OS detection (Ubuntu/Debian and OpenWRT)
 - Installs and configures iPerf3 server as a system service
 - Systemd service for Ubuntu/Debian
@@ -12,6 +14,7 @@ This Ansible role provides comprehensive iPerf3 network testing capabilities for
 - Optional - only enabled when `iperf3_server_enabled: true`
 
 ### Client Mode
+
 - Python-based automated testing client using libiperf3
 - Scheduled tests via cron jobs
 - Tests both upload and download bandwidth (TCP slow-start dropped with `--omit`)
@@ -65,10 +68,12 @@ iperf3_client_runs:
     port: 5201                      # Target port
     threads: 4                      # Number of parallel streams
     duration_sec: 7                 # Measured seconds per direction
-    omit_sec: 1                     # (Optional) Slow-start seconds dropped first (default iperf3_client_omit_sec)
+    # (Optional) Slow-start seconds dropped first (default iperf3_client_omit_sec)
+    omit_sec: 1
     bind_interface: "eth1"          # (Optional) Network interface to bind to
     client_hostname: "h-3-wan1"     # (Optional) Per-run override of iperf3_client_hostname
-    trace: true                     # (Optional) Run the ttl traceroute (default iperf3_client_trace_enabled)
+    # (Optional) Run the ttl traceroute (default iperf3_client_trace_enabled)
+    trace: true
   - cron: "*/15 * * * *"
     host: "game.example.com"
     icmp_only: true                 # Ping (+ traceroute) only, no iperf3
@@ -172,13 +177,13 @@ None
 
 ## Usage
 
-### Server Mode
+### Server Mode Usage
 
 1. Enable the server in your playbook with `iperf3_server_enabled: true`
 2. Optionally customize server variables
 3. Run your playbook
 
-### Client Mode
+### Client Mode Usage
 
 1. Enable the client in your playbook with `iperf3_client_enabled: true`
 2. Configure your n8n webhook URL
@@ -192,6 +197,7 @@ On Ubuntu/Debian, the role installs Python dependencies into `/opt/iperf3-client
 ## Service Management
 
 ### Server - Ubuntu/Debian (systemd)
+
 ```bash
 sudo systemctl status iperf3
 sudo systemctl restart iperf3
@@ -199,6 +205,7 @@ sudo systemctl stop iperf3
 ```
 
 ### Server - OpenWRT (init.d)
+
 ```bash
 /etc/init.d/iperf3 status
 /etc/init.d/iperf3 restart
@@ -206,15 +213,19 @@ sudo systemctl stop iperf3
 ```
 
 ### Client - Manual Test
+
 ```bash
 # Run a manual test
-/usr/local/bin/iperf3_client.py --host 192.168.1.100 --port 5201 --threads 4 --duration 7
+/usr/local/bin/iperf3_client.py --host 192.168.1.100 --port 5201 --threads 4 \
+  --duration 7
 
 # Without the traceroute
-/usr/local/bin/iperf3_client.py --host 192.168.1.100 --port 5201 --threads 4 --duration 7 --no-trace
+/usr/local/bin/iperf3_client.py --host 192.168.1.100 --port 5201 --threads 4 \
+  --duration 7 --no-trace
 
 # Run with interface binding
-/usr/local/bin/iperf3_client.py --host 192.168.1.100 --port 5201 --threads 4 --duration 30 --bind-interface eth1
+/usr/local/bin/iperf3_client.py --host 192.168.1.100 --port 5201 --threads 4 \
+  --duration 30 --bind-interface eth1
 ```
 
 ### Client - Cron Management
@@ -234,7 +245,7 @@ Each invocation sends several webhook calls that share a `run_id`; every call ca
 `iperf_run_on_hostname`, `timestamp` and, when set, `bind_interface`.
 
 | `test_type` | Body |
-|---|---|
+| --- | --- |
 | `trace` | `trace.path` / `trace.ecmp`: ttl JSON sessions without the per-probe event log, cut at the destination |
 | `download` | raw iperf3 JSON (reverse mode) + `omit_sec`, `duration_sec`, `latency_idle`, `latency_loaded` |
 | `upload` | same, normal mode |
@@ -278,7 +289,8 @@ After deploying a client, check logs in syslog or run manually:
 
 ```bash
 # Manual run
-/usr/local/bin/iperf3_client.py --host <server-ip> --port 5201 --threads 4 --duration 10
+/usr/local/bin/iperf3_client.py --host <server-ip> --port 5201 \
+  --threads 4 --duration 10
 
 # Check cron execution logs (Ubuntu)
 grep iperf3_client /var/log/syslog

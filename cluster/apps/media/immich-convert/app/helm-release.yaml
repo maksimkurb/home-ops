@@ -58,7 +58,7 @@ spec:
                   kind: Middleware
                   name: oidc-admins
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Personal Services
           gethomepage.dev/icon: /icons/immich/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Immich Convert

@@ -27,7 +27,7 @@
     state: directory
     owner: root
     group: root
-    mode: '0755'
+    mode: "0755"
   tags:
     - iperf3
     - iperf3-client
@@ -44,7 +44,7 @@
     dest: /usr/local/bin/iperf3_client.py
     owner: root
     group: root
-    mode: '0755'
+    mode: "0755"
   tags:
     - iperf3
     - iperf3-client
@@ -64,7 +64,7 @@
     create: true
     owner: root
     group: root
-    mode: '0600'
+    mode: "0600"
     state: present
   loop: "{{ iperf3_client_runs }}"
   when: iperf3_client_runs | length > 0

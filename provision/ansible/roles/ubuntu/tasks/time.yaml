@@ -5,7 +5,7 @@
     src: "timesyncd.j2"
     owner: root
     group: root
-    mode: '0644'
+    mode: "0644"
 - name: Start systemd-timesyncd service
   ansible.builtin.systemd:
     name: systemd-timesyncd

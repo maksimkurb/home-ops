@@ -39,10 +39,10 @@ spec:
       tlsEnabled: false
       annotations:
         traefik.ingress.kubernetes.io/router.entrypoints: websecure
-        traefik.ingress.kubernetes.io/router.tls: 'true'
-        external-dns.kubernetes.io/enabled: 'true'
+        traefik.ingress.kubernetes.io/router.tls: "true"
+        external-dns.kubernetes.io/enabled: "true"
         external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
-        external-dns.kubernetes.io/cloudflare-proxied: 'false'
+        external-dns.kubernetes.io/cloudflare-proxied: "false"
     elementWeb:
       additional:
         user-config.json: |
@@ -84,7 +84,7 @@ spec:
         host: mrtc.matrix.${SECRET_PUBLIC_DOMAIN}
         annotations:
           traefik.ingress.kubernetes.io/router.entrypoints: websecure
-          traefik.ingress.kubernetes.io/router.tls: 'true'
+          traefik.ingress.kubernetes.io/router.tls: "true"
           traefik.ingress.kubernetes.io/router.middlewares: messaging_ess-matrixrtc-cors@kubernetescrd
       resources:
         requests:
@@ -144,7 +144,7 @@ spec:
         host: synapse.matrix.${SECRET_PUBLIC_DOMAIN}
         annotations:
           traefik.ingress.kubernetes.io/router.entrypoints: websecure
-          traefik.ingress.kubernetes.io/router.tls: 'true'
+          traefik.ingress.kubernetes.io/router.tls: "true"
           traefik.ingress.kubernetes.io/router.middlewares: messaging_ess-synapse-msc2965-compat@kubernetescrd
       media:
         storage:

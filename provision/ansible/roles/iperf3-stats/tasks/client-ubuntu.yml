@@ -42,7 +42,7 @@
     dest: /usr/local/bin/iperf3_client.py
     owner: root
     group: root
-    mode: '0755'
+    mode: "0755"
   become: true
   tags:
     - iperf3

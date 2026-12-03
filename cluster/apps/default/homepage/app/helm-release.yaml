@@ -20,11 +20,11 @@ spec:
       main:
         pod:
           labels:
-            access.home/sonarr: 'true'
-            access.home/radarr: 'true'
-            access.home/prowlarr: 'true'
+            access.home/sonarr: "true"
+            access.home/radarr: "true"
+            access.home/prowlarr: "true"
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         serviceAccount:
           identifier: homepage
         containers:
@@ -140,7 +140,7 @@ spec:
                   kind: Middleware
                   name: oidc-people
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
       icons:
@@ -181,7 +181,7 @@ spec:
           type: ClusterRole
           rules:
             - apiGroups:
-                - ''
+                - ""
               resources:
                 - namespaces
                 - pods

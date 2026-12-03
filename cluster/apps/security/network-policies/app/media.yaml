@@ -12,14 +12,14 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '8000', protocol: TCP}
+            - {port: "8000", protocol: TCP}
 ---
 # Redis without a password.
 apiVersion: cilium.io/v2
@@ -34,14 +34,14 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': media
+            "k8s:io.kubernetes.pod.namespace": media
             app.kubernetes.io/name: immich-server
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '6379', protocol: TCP}
+            - {port: "6379", protocol: TCP}
 ---
 # Unauthenticated inference.
 apiVersion: cilium.io/v2
@@ -56,11 +56,11 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': media
+            "k8s:io.kubernetes.pod.namespace": media
             app.kubernetes.io/name: immich-server
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '3003', protocol: TCP}
+            - {port: "3003", protocol: TCP}

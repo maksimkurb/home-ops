@@ -40,7 +40,7 @@ spec:
             sectionName: websecure-public
             namespace: networking
         hostnames:
-          - '{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}'
+          - "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}"
         rules:
           - matches:
               - path:
@@ -56,10 +56,10 @@ spec:
                   kind: Middleware
                   name: oidc-media
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Media
           gethomepage.dev/icon: /icons/prowlarr/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Prowlarr
@@ -72,8 +72,8 @@ spec:
         existingClaim: prowlarr-config-v1
     defaultPodOptions:
       labels:
-        access.home/sonarr: 'true'
-        access.home/radarr: 'true'
+        access.home/sonarr: "true"
+        access.home/radarr: "true"
       securityContext:
         runAsUser: 777
         runAsGroup: 777
@@ -82,7 +82,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:
@@ -95,7 +95,7 @@ spec:
               PROWLARR__LOG_LEVEL: info
               PROWLARR__AUTH__METHOD: External
               PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
-              PROWLARR__LOG__DBENABLED: 'False'
+              PROWLARR__LOG__DBENABLED: "False"
               PROWLARR__LOG__LEVEL: info
               PROWLARR__POSTGRES__HOST: homelab-pgsql.database.svc.cluster.local
               PROWLARR__POSTGRES__PORT: 5432
