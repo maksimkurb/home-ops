@@ -1,0 +1,39 @@
+---
+# Routers live outside the cluster. In-cluster targets: DNS and the MinIO destination.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: keenetic-router-backup-egress
+  namespace: backups
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: keenetic-router-backup
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - {port: '53', protocol: UDP}
+            - {port: '53', protocol: TCP}
+    - toEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': files
+            app.kubernetes.io/name: minio
+      toPorts:
+        - ports:
+            - {port: '9000', protocol: TCP}
+    # Router SSH, and HTTPS for the Cronitor ping
+    - toEntities: [world]
+      toPorts:
+        - ports:
+            - {port: '22', protocol: TCP}
+            - {port: '1122', protocol: TCP}
+            - {port: '443', protocol: TCP}
+    - toEntities: [world]
+      icmps:
+        - fields:
+            - {type: 8, family: IPv4}
+            - {type: 3, family: IPv4}

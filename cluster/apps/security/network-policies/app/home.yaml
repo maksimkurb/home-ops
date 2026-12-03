@@ -71,9 +71,6 @@ spec:
         - matchLabels:
             'k8s:io.kubernetes.pod.namespace': home
             app.kubernetes.io/name: frigate-notifier
-        - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': ml
-            app.kubernetes.io/name: printguard
       toPorts:
         - ports:
             - {port: '5000', protocol: TCP}
