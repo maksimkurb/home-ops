@@ -89,6 +89,8 @@ AI agents may create a new plaintext `*.sops.*` file when the path does not exis
 - Before creating a plaintext SOPS-named file, confirm the path does not exist. Write it only once; leave encryption to the user.
 - If a change to an existing encrypted secret is needed, leave it untouched and print the exact cleartext YAML, TOML, JSON, or key-value snippet for the user to apply manually.
 - Never commit decrypted temporary files such as `.decrypted~*` or `*.sops.tmp.*`
+- While such a file exists, Claude Code (`.claude/settings.json`) and OpenCode (`.opencode/plugins/`) refuse prompts and tool calls in this repo.
+  Ask the user to delete it; do not delete it or work around the block yourself.
 
 ## Validation
 
