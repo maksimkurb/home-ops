@@ -1,6 +1,12 @@
 {
   "packageRules": [
     {
+      "description": "Paperless-ngx still calls the /forms/pdfengines routes removed in Gotenberg 9",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/gotenberg/gotenberg", "gotenberg/gotenberg"],
+      "allowedVersions": "<9"
+    },
+    {
       "matchDatasources": ["docker"],
       "matchPackageNames": ["docker.io/kopia/kopia", "kopia/kopia"],
       "allowedVersions": "<10"
