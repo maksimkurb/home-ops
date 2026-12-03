@@ -39,6 +39,8 @@ spec:
     keepHistory: false
   values:
     victoria-metrics-operator:
+      podLabels:
+        access.home/vmsingle: 'true'
       operator:
         enable_converter_ownership: true
     defaultRules:
@@ -114,6 +116,10 @@ spec:
     vmagent:
       enabled: true
       spec:
+        podMetadata:
+          labels:
+            access.home/victoria-logs: 'true'
+            access.home/vmsingle: 'true'
         externalLabels:
           cluster: cluster-name
         scrapeInterval: 60s
@@ -182,6 +188,10 @@ spec:
         hosts:
           - vmalert.${SECRET_PRIVATE_DOMAIN}
       spec:
+        podMetadata:
+          labels:
+            access.home/victoria-logs: 'true'
+            access.home/vmsingle: 'true'
         resources:
           requests:
             memory: 64Mi

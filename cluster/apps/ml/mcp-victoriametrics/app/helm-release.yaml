@@ -16,6 +16,9 @@ spec:
         name: bjw-s-charts
         namespace: flux-system
   values:
+    defaultPodOptions:
+      labels:
+        access.home/vmsingle: 'true'
     controllers:
       app:
         containers:
