@@ -106,7 +106,7 @@ spec:
       # required by cron which needs setuid
       spilo_allow_privilege_escalation: true
       # storage resize strategy, available options are: ebs, pvc, off or mixed
-      storage_resize_mode: off # We do not need to increase PVC size as it is NFS anyways
+      storage_resize_mode: "off" # We do not need to increase PVC size as it is NFS anyways
       # operator watches for postgres objects in the given namespace
       watched_namespace: "*" # listen to all namespaces
     # configure resource requests for the Postgres pods

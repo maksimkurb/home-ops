@@ -13,7 +13,7 @@
     dest: /etc/init.d/iperf3
     owner: root
     group: root
-    mode: '0755'
+    mode: "0755"
   notify: Restart iperf3
   tags:
     - iperf3

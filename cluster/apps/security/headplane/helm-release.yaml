@@ -73,7 +73,7 @@ spec:
               - identifier: main
                 port: 3000
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: mdi-lan-connect
           gethomepage.dev/name: Headplane

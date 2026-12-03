@@ -19,7 +19,7 @@ spec:
   values:
     controller:
       annotations:
-        reloader.stakater.com/auto: 'true'
+        reloader.stakater.com/auto: "true"
     service:
       main:
         controller: frigate
@@ -74,12 +74,12 @@ spec:
                   kind: Middleware
                   name: oidc-frigate
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Home
-          gethomepage.dev/weight: '-90'
+          gethomepage.dev/weight: "-90"
           gethomepage.dev/icon: /icons/frigate/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Frigate
     persistence:
@@ -127,12 +127,12 @@ spec:
                   - key: feature.node.kubernetes.io/custom-nvidia-gpu
                     operator: In
                     values:
-                      - 'true'
+                      - "true"
       runtimeClassName: nvidia
     controllers:
       frigate:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         initContainers:
           seed-config:
             image:
@@ -160,11 +160,11 @@ spec:
               requests:
                 cpu: 200m
                 memory: 3500Mi
-                nvidia.com/gpu: '1'
+                nvidia.com/gpu: "1"
               limits:
                 cpu: 4000m
                 memory: 6Gi
-                nvidia.com/gpu: '1'
+                nvidia.com/gpu: "1"
             probes:
               liveness:
                 enabled: true

@@ -40,7 +40,7 @@ spec:
             env:
               TZ: ${TZ}
               SCRUTINY_WEB_INFLUXDB_HOST: localhost
-              SCRUTINY_WEB_INFLUXDB_PORT: '8086'
+              SCRUTINY_WEB_INFLUXDB_PORT: "8086"
             envFrom:
               - secretRef:
                   name: scrutiny-secrets
@@ -108,12 +108,12 @@ spec:
                   kind: Middleware
                   name: oidc-admins
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: /icons/scrutiny/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Scrutiny (SMART)
           gethomepage.dev/pod-selector: app.kubernetes.io/name=${APP}
-          gethomepage.dev/weight: '-90'
+          gethomepage.dev/weight: "-90"
           gethomepage.dev/widget.type: scrutiny
           gethomepage.dev/widget.url: http://scrutiny-web.monitoring:8080
       api:

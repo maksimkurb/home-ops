@@ -96,7 +96,7 @@ spec:
                   kind: Middleware
                   name: oidc-admins
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Middleware
           gethomepage.dev/icon: mdi-cloud
           gethomepage.dev/name: Syncthing

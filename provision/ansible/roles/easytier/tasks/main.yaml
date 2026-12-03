@@ -32,7 +32,8 @@
          ('/opt/etc/easytier/configs' if easytier_platform_r == 'entware' else '/etc/easytier/configs') }}
   tags: [easytier]
 
-- name: Detect MIPS endianness from the package arch (ansible reports both as mips)
+# No pipefail: one of opkg/dpkg is always missing, which would force the "mips" branch.
+- name: Detect MIPS endianness from the package arch (ansible reports both as mips) # noqa: risky-shell-pipe
   ansible.builtin.shell: >-
     { opkg print-architecture 2>/dev/null; dpkg --print-architecture 2>/dev/null; }
     | grep -q mipsel && echo mipsel || echo mips

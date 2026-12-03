@@ -14,7 +14,7 @@
     dest: /etc/systemd/system/iperf3.service
     owner: root
     group: root
-    mode: '0644'
+    mode: "0644"
   become: true
   notify:
     - Reload systemd

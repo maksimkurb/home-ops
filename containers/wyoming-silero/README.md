@@ -16,12 +16,13 @@ Voices: `aidar`, `baya`, `kseniya`, `eugene`, `xenia`. Wyoming is exposed on TCP
 
 ## Build
 
-```
+```sh
 docker build --build-arg SILERO_MODEL=v5_1_ru -t wyoming-silero containers/wyoming-silero
 ```
 
 Available models are listed in `models.yml` of snakers4/silero-models.
 Text is cleaned before synthesis, because Silero only understands Cyrillic and drops digits:
+
 - markdown, links, code blocks, URLs and emoji are removed (`text_prep.py`);
 - English words are transcribed to Cyrillic via the CMU dictionary;
 - numbers are spelled out in Russian (`numbers_ru.py`): integers with gender and
@@ -37,8 +38,9 @@ such as announcements and `/api/tts_get_url`: those arrive as a single
 
 Protocol as sent by Home Assistant:
 
-```
-synthesize-start(voice?) -> synthesize-chunk(text)* -> synthesize(full text) -> synthesize-stop
+```text
+synthesize-start(voice?) -> synthesize-chunk(text)*
+  -> synthesize(full text) -> synthesize-stop
 ```
 
 - `synthesize-chunk` carries arbitrary LLM token fragments and may split words,
@@ -55,7 +57,7 @@ Implementation notes:
   (including a fence split across chunks or never closed) are dropped, markdown
   links are unwrapped and URLs dropped, and nothing is emitted until such a
   construct is complete. Sentences are cut at sentence punctuation or newlines,
-  never inside decimals, list markers (`1. `), abbreviations (`т. е.`, `г.`,
+  never inside decimals, list markers (`1.`), abbreviations (`т. е.`, `г.`,
   `стр.`), initials or numbers; a run without punctuation is force-flushed at a
   word boundary after 700 characters. `prepare_text` is then applied to each
   complete sentence, so the spoken text equals preparing the whole reply at once.
@@ -81,9 +83,10 @@ The tests use a fake model (no torch, no model download) and drive a real
 `AsyncServer` on localhost with the wyoming client, the same way Home Assistant
 does. Run them from this directory:
 
-```
+```sh
 python -m venv /tmp/wyoming-silero-test
-/tmp/wyoming-silero-test/bin/pip install "wyoming==1.8.0" numpy cmudict pymorphy3 pymorphy3-dicts-ru
+/tmp/wyoming-silero-test/bin/pip install "wyoming==1.8.0" numpy cmudict \
+  pymorphy3 pymorphy3-dicts-ru
 /tmp/wyoming-silero-test/bin/python -m unittest discover -s tests -t .
 ```
 

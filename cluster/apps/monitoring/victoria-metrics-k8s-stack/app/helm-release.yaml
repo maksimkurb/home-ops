@@ -127,8 +127,8 @@ spec:
         annotations:
           traefik.ingress.kubernetes.io/router.entrypoints: websecure-private
           traefik.ingress.kubernetes.io/router.middlewares: networking_authelia@kubernetescrd
-          traefik.ingress.kubernetes.io/router.tls: 'true'
-          gethomepage.dev/enabled: 'true'
+          traefik.ingress.kubernetes.io/router.tls: "true"
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: mdi-face-agent
           gethomepage.dev/name: VM Agent
@@ -157,8 +157,8 @@ spec:
         annotations:
           traefik.ingress.kubernetes.io/router.entrypoints: websecure-private
           traefik.ingress.kubernetes.io/router.middlewares: networking_authelia@kubernetescrd
-          traefik.ingress.kubernetes.io/router.tls: 'true'
-          gethomepage.dev/enabled: 'true'
+          traefik.ingress.kubernetes.io/router.tls: "true"
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: mdi-database-alert
           gethomepage.dev/name: VM Single
@@ -173,8 +173,8 @@ spec:
         annotations:
           traefik.ingress.kubernetes.io/router.entrypoints: websecure-private
           traefik.ingress.kubernetes.io/router.middlewares: networking_authelia@kubernetescrd
-          traefik.ingress.kubernetes.io/router.tls: 'true'
-          gethomepage.dev/enabled: 'true'
+          traefik.ingress.kubernetes.io/router.tls: "true"
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: mdi-alert-circle-outline
           gethomepage.dev/name: VM Alert
@@ -261,8 +261,8 @@ spec:
         annotations:
           traefik.ingress.kubernetes.io/router.entrypoints: websecure-private
           traefik.ingress.kubernetes.io/router.middlewares: networking_authelia@kubernetescrd
-          traefik.ingress.kubernetes.io/router.tls: 'true'
-          gethomepage.dev/enabled: 'true'
+          traefik.ingress.kubernetes.io/router.tls: "true"
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: mdi-bell-alert-outline
           gethomepage.dev/name: VM Alert Manager
@@ -278,7 +278,7 @@ spec:
           receiver: discord
           repeat_interval: 12h
           routes:
-            - receiver: 'null'
+            - receiver: "null"
               matchers:
                 - alertname="InfoInhibitor"
             - receiver: heartbeat
@@ -297,7 +297,7 @@ spec:
             target_matchers:
               - severity = warning
         receivers:
-          - name: 'null'
+          - name: "null"
           - name: heartbeat
             webhook_configs:
               - url_secret:

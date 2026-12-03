@@ -4,7 +4,7 @@ kind: HTTPRoute
 metadata:
   name: vmagent
   annotations:
-    gethomepage.dev/enabled: 'true'
+    gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Maintenance
     gethomepage.dev/icon: mdi-face-agent
     gethomepage.dev/name: VM Agent
@@ -13,7 +13,7 @@ spec:
     - name: private
       namespace: networking
       sectionName: websecure-private
-  hostnames: ['vmagent.${SECRET_PRIVATE_DOMAIN}']
+  hostnames: ["vmagent.${SECRET_PRIVATE_DOMAIN}"]
   rules:
     - filters:
         - type: ExtensionRef
@@ -25,7 +25,7 @@ kind: HTTPRoute
 metadata:
   name: vmsingle
   annotations:
-    gethomepage.dev/enabled: 'true'
+    gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Maintenance
     gethomepage.dev/icon: mdi-database-alert
     gethomepage.dev/name: VM Single
@@ -34,7 +34,7 @@ spec:
     - name: private
       namespace: networking
       sectionName: websecure-private
-  hostnames: ['vmsingle.${SECRET_PRIVATE_DOMAIN}']
+  hostnames: ["vmsingle.${SECRET_PRIVATE_DOMAIN}"]
   rules:
     - filters:
         - type: ExtensionRef
@@ -46,7 +46,7 @@ kind: HTTPRoute
 metadata:
   name: vmalert
   annotations:
-    gethomepage.dev/enabled: 'true'
+    gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Maintenance
     gethomepage.dev/icon: mdi-alert-circle-outline
     gethomepage.dev/name: VM Alert
@@ -55,7 +55,7 @@ spec:
     - name: private
       namespace: networking
       sectionName: websecure-private
-  hostnames: ['vmalert.${SECRET_PRIVATE_DOMAIN}']
+  hostnames: ["vmalert.${SECRET_PRIVATE_DOMAIN}"]
   rules:
     - filters:
         - type: ExtensionRef
@@ -67,7 +67,7 @@ kind: HTTPRoute
 metadata:
   name: alertmanager
   annotations:
-    gethomepage.dev/enabled: 'true'
+    gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Maintenance
     gethomepage.dev/icon: mdi-bell-alert-outline
     gethomepage.dev/name: VM Alert Manager
@@ -77,7 +77,7 @@ spec:
     - name: private
       namespace: networking
       sectionName: websecure-private
-  hostnames: ['alertmanager.${SECRET_PRIVATE_DOMAIN}']
+  hostnames: ["alertmanager.${SECRET_PRIVATE_DOMAIN}"]
   rules:
     - filters:
         - type: ExtensionRef

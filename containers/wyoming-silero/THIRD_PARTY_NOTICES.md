@@ -11,7 +11,7 @@ The image bundles an unmodified Silero TTS model (`v5_*_ru`), downloaded from
 - Changes: none. The model file is used as published.
 
 **This image is for non-commercial use only.** Commercial use of the model
-requires a separate license from Silero (hello@silero.ai).
+requires a separate license from Silero (<hello@silero.ai>).
 
 The Wyoming server code in this directory is separate from the model and is
 not a derivative work of it.

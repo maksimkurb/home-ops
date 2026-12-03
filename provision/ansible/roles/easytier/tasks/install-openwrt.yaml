@@ -14,6 +14,7 @@
   # version (e.g. nightly) may write fields this version refuses to parse and
   # crash on start. The panel resends the config on connect.
   ansible.builtin.shell: |
+    set -o pipefail
     cur=$(/usr/bin/easytier-core -V 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+[^ ]*' | head -n1)
     case "$cur" in "{{ easytier_version }}"|"{{ easytier_version }}"-*) exit 0;; esac
     ls {{ easytier_config_dir_r }}/*.toml >/dev/null 2>&1 || exit 0

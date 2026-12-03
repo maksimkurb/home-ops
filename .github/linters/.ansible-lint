@@ -1,4 +1,15 @@
 ---
 # .ansible-lint
+# Paths are relative to the repository root.
+exclude_paths:
+  # Not Ansible content; these are covered by yamllint and prettier.
+  - .github/
+  - .taskfiles/
+  - cluster/
+  - hack/
+  - scripts/
+  - mkdocs.yml
+  # SOPS-encrypted files must not be edited by hand (it breaks the MAC).
+  - "**/*.sops.*"
 warn_list:
   - unnamed-task

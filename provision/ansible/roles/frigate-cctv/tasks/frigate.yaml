@@ -3,26 +3,26 @@
   ansible.builtin.file:
     path: "/opt/frigate"
     state: directory
-    mode: '0755'
+    mode: "0755"
 - name: CCTV / Create Frigate media directory
   ansible.builtin.file:
     path: "/opt/frigate/media"
     state: directory
-    mode: '0755'
+    mode: "0755"
 - name: CCTV / Create Frigate config
   ansible.builtin.copy:
     dest: /opt/frigate/config.yml
     content: "{{ frigate_config_yaml }}"
     owner: root
     group: root
-    mode: '0600'
+    mode: "0600"
 - name: CCTV / Create docker-compose.yml file
   ansible.builtin.template:
     dest: /opt/frigate/docker-compose.yml
     src: frigate-docker-compose.yml.j2
     owner: root
     group: root
-    mode: '0600'
+    mode: "0600"
 - name: CCTV / Deploy with docker-compose
   community.docker.docker_compose_v2:
     project_src: /opt/frigate
