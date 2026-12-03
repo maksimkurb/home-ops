@@ -20,9 +20,9 @@ spec:
       main:
         pod:
           labels:
-            access.home/sonarr: 'true'
-            access.home/radarr: 'true'
-            access.home/prowlarr: 'true'
+            access.home/sonarr: "true"
+            access.home/radarr: "true"
+            access.home/prowlarr: "true"
         annotations:
           reloader.stakater.com/auto: "true"
         serviceAccount:

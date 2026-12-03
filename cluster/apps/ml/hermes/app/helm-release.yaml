@@ -29,9 +29,9 @@ spec:
   values:
     defaultPodOptions:
       labels:
-        access.home/sonarr: 'true'
-        access.home/radarr: 'true'
-        access.home/prowlarr: 'true'
+        access.home/sonarr: "true"
+        access.home/radarr: "true"
+        access.home/prowlarr: "true"
     controllers:
       app:
         # state.db and sessions must never be written by two pods at once
