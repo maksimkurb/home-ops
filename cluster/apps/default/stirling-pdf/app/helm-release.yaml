@@ -42,7 +42,7 @@ spec:
             sectionName: websecure-public
             namespace: networking
         hostnames:
-          - '{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}'
+          - "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}"
         rules:
           - matches:
               - path:
@@ -52,10 +52,10 @@ spec:
               - identifier: main
                 port: 8080
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Tools
           gethomepage.dev/icon: /icons/stirling-pdf/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Stirling PDF
@@ -94,7 +94,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:
@@ -102,8 +102,8 @@ spec:
               tag: 3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a
             env:
               TZ: ${TIMEZONE}
-              DOCKER_ENABLE_SECURITY: 'true'
-              SECURITY_ENABLELOGIN: 'true'
+              DOCKER_ENABLE_SECURITY: "true"
+              SECURITY_ENABLELOGIN: "true"
               SECURITY_LOGINMETHOD: oauth2
               SECURITY_INITIALLOGIN_USERNAME: admin
               SECURITY_INITIALLOGIN_PASSWORD:
@@ -111,7 +111,7 @@ spec:
                   secretKeyRef:
                     name: ${APP}
                     key: SECRET_STIRLING_PDF_ADMIN_PASSWORD
-              SECURITY_OAUTH2_ENABLED: 'true'
+              SECURITY_OAUTH2_ENABLED: "true"
               SECURITY_OAUTH2_ISSUER: https://auth.${SECRET_PUBLIC_DOMAIN}
               SECURITY_OAUTH2_CLIENTID: stirling-pdf
               SECURITY_OAUTH2_CLIENTSECRET:
@@ -120,18 +120,18 @@ spec:
                     name: ${APP}
                     key: SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET
               SECURITY_OAUTH2_PROVIDER: authelia
-              SECURITY_OAUTH2_AUTOCREATEUSER: 'true'
+              SECURITY_OAUTH2_AUTOCREATEUSER: "true"
               SECURITY_OAUTH2_SCOPES: openid,profile,email
               SECURITY_OAUTH2_USEASUSERNAME: email
-              STORAGE_ENABLED: 'true'
+              STORAGE_ENABLED: "true"
               STORAGE_PROVIDER: local
               STORAGE_LOCAL_BASEPATH: /storage
               SYSTEM_BACKENDURL: https://stirling-pdf.${SECRET_PUBLIC_DOMAIN}
-              INSTALL_BOOK_AND_ADVANCED_HTML_OPS: 'false'
-              DISABLE_ADDITIONAL_FEATURES: 'false'
-              SYSTEM_ENABLEANALYTICS: 'false'
-              SYSTEM_ENABLEPOSTHOG: 'false'
-              SYSTEM_ENABLESCARF: 'false'
+              INSTALL_BOOK_AND_ADVANCED_HTML_OPS: "false"
+              DISABLE_ADDITIONAL_FEATURES: "false"
+              SYSTEM_ENABLEANALYTICS: "false"
+              SYSTEM_ENABLEPOSTHOG: "false"
+              SYSTEM_ENABLESCARF: "false"
             resources:
               requests:
                 cpu: 1m

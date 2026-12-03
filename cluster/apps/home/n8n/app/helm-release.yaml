@@ -254,11 +254,11 @@ spec:
               - identifier: app
                 port: 8080
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Tools
           gethomepage.dev/icon: /icons/n8n/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: n8n
-          gethomepage.dev/weight: '-100'
+          gethomepage.dev/weight: "-100"
           gethomepage.dev/pod-selector: app.kubernetes.io/name=${APP}
       webhook:
         enabled: true
@@ -344,6 +344,6 @@ spec:
               - identifier: app
                 port: 8080
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}

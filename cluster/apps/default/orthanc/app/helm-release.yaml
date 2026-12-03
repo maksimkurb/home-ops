@@ -29,7 +29,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
@@ -38,10 +38,10 @@ spec:
             env:
               TZ: ${TIMEZONE}
               ORTHANC__NAME: Orthanc
-              ORTHANC__AUTHENTICATION_ENABLED: 'false'
+              ORTHANC__AUTHENTICATION_ENABLED: "false"
               # Enable DICOM web viewer plugins
-              STONE_WEB_VIEWER_PLUGIN_ENABLED: 'true'
-              DICOM_WEB_PLUGIN_ENABLED: 'true'
+              STONE_WEB_VIEWER_PLUGIN_ENABLED: "true"
+              DICOM_WEB_PLUGIN_ENABLED: "true"
             probes:
               liveness:
                 enabled: true
@@ -90,10 +90,10 @@ spec:
                   kind: Middleware
                   name: oidc-documents
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Personal Services
           gethomepage.dev/icon: mdi-medical-bag
           gethomepage.dev/name: Orthanc

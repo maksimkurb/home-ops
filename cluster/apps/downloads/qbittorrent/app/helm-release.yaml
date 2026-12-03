@@ -48,7 +48,7 @@ spec:
             sectionName: websecure-private
             namespace: networking
         hostnames:
-          - '{{ .Release.Name }}.${SECRET_PRIVATE_DOMAIN}'
+          - "{{ .Release.Name }}.${SECRET_PRIVATE_DOMAIN}"
         rules:
           - matches:
               - path:
@@ -64,7 +64,7 @@ spec:
                   kind: Middleware
                   name: oidc-media
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Media
           gethomepage.dev/icon: /icons/qbittorrent/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: qBittorrent
@@ -73,8 +73,8 @@ spec:
           gethomepage.dev/widget.url: http://qbittorrent.downloads:50400
           gethomepage.dev/widget.username: '{{ "{{HOMEPAGE_VAR_QBITTORRENT_USERNAME}}" }}'
           gethomepage.dev/widget.password: '{{ "{{HOMEPAGE_VAR_QBITTORRENT_PASSWORD}}" }}'
-          gethomepage.dev/widget.enableLeechProgress: 'true'
-          gethomepage.dev/widget.enableLeechSize: 'true'
+          gethomepage.dev/widget.enableLeechProgress: "true"
+          gethomepage.dev/widget.enableLeechSize: "true"
       api:
         enabled: true
         kind: HTTPRoute
@@ -83,7 +83,7 @@ spec:
             sectionName: websecure-private
             namespace: networking
         hostnames:
-          - '{{ .Release.Name }}.${SECRET_PRIVATE_DOMAIN}'
+          - "{{ .Release.Name }}.${SECRET_PRIVATE_DOMAIN}"
         rules:
           - matches:
               - path:
@@ -93,7 +93,7 @@ spec:
               - identifier: main
                 port: 50400
         annotations:
-          gethomepage.dev/enabled: 'false'
+          gethomepage.dev/enabled: "false"
     persistence:
       config:
         existingClaim: qbittorrent-config-v1

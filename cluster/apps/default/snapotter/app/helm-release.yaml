@@ -63,10 +63,10 @@ spec:
                   kind: Middleware
                   name: oidc-people
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Tools
           gethomepage.dev/icon: mdi-image-edit
           gethomepage.dev/name: SnapOtter
@@ -103,7 +103,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:
@@ -117,10 +117,10 @@ spec:
                 export DATABASE_URL="postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@homelab-pgsql.database.svc.cluster.local:5432/snapotter"; exec entrypoint.sh ./node_modules/.bin/tsx --import ./src/tracing.ts --import ./src/instrument.ts src/index.ts
             env:
               TZ: ${TIMEZONE}
-              AUTH_ENABLED: 'true'
-              ANALYTICS_ENABLED: 'false'
-              TRUST_PROXY: 'true'
-              RATE_LIMIT_PER_MIN: '100'
+              AUTH_ENABLED: "true"
+              ANALYTICS_ENABLED: "false"
+              TRUST_PROXY: "true"
+              RATE_LIMIT_PER_MIN: "100"
               DEFAULT_USERNAME: admin
               DEFAULT_PASSWORD:
                 valueFrom:
@@ -146,7 +146,7 @@ spec:
                   secretKeyRef:
                     name: snapotter-cluster-secrets
                     key: SECRET_SNAPOTTER_COOKIE_SECRET
-              OIDC_ENABLED: 'true'
+              OIDC_ENABLED: "true"
               OIDC_ISSUER_URL: https://auth.${SECRET_PUBLIC_DOMAIN}
               OIDC_CLIENT_ID: snapotter
               OIDC_CLIENT_SECRET:
@@ -156,8 +156,8 @@ spec:
                     key: SECRET_SNAPOTTER_OAUTH_CLIENT_SECRET
               OIDC_PROVIDER_NAME: Authelia
               OIDC_SCOPES: openid profile email
-              OIDC_AUTO_CREATE_USERS: 'true'
-              OIDC_AUTO_LINK_USERS: 'true'
+              OIDC_AUTO_CREATE_USERS: "true"
+              OIDC_AUTO_LINK_USERS: "true"
               OIDC_DEFAULT_ROLE: user
               OIDC_USERNAME_CLAIM: preferred_username
             resources:

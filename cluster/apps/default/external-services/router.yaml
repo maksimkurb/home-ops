@@ -29,10 +29,10 @@ metadata:
   name: ext-svc-router-dashboard-outbound
   namespace: default
   annotations:
-    external-dns.kubernetes.io/enabled: 'true'
+    external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/target: ${SECRET_ROUTER_OUTBOUND_IP}
-    external-dns.kubernetes.io/cloudflare-proxied: 'false'
-    gethomepage.dev/enabled: 'true'
+    external-dns.kubernetes.io/cloudflare-proxied: "false"
+    gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Middleware
     gethomepage.dev/icon: mdi-router-wireless
     gethomepage.dev/name: Router
@@ -63,9 +63,9 @@ metadata:
   name: ext-svc-router-dashboard-cloudflare
   namespace: default
   annotations:
-    external-dns.kubernetes.io/enabled: 'true'
+    external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/target: ${SECRET_ROUTER_OUTBOUND_IP}
-    external-dns.kubernetes.io/cloudflare-proxied: 'true'
+    external-dns.kubernetes.io/cloudflare-proxied: "true"
 spec:
   parentRefs:
     - name: public

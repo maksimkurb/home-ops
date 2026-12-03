@@ -29,7 +29,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:
@@ -42,7 +42,7 @@ spec:
               TZ: ${TIMEZONE}
               NTFY_BASE_URL: https://unified-push.${SECRET_PUBLIC_DOMAIN}
               NTFY_LISTEN_HTTP: :80
-              NTFY_BEHIND_PROXY: 'true'
+              NTFY_BEHIND_PROXY: "true"
               NTFY_CACHE_FILE: /var/cache/ntfy/cache.db
               NTFY_ATTACHMENT_CACHE_DIR: /var/cache/ntfy/attachments
               NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
@@ -103,10 +103,10 @@ spec:
                 name: ntfy-backend
                 port: 80
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Messaging
           gethomepage.dev/icon: /icons/ntfy/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: ntfy

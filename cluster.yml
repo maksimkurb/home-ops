@@ -40,7 +40,7 @@ spec:
   postgresql:
     parameters:
       shared_preload_libraries: bg_mon,pg_stat_statements,pgextwlist,pg_auth_mon,set_user,vectors
-    version: '15'
+    version: "15"
   teamId: homelab
   users:
     authelia: []

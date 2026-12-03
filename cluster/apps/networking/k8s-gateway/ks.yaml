@@ -6,6 +6,8 @@ metadata:
   name: &appname k8s-gateway
   namespace: flux-system
 spec:
+  # dependsOn:
+  #   - name: some-dependency
   targetNamespace: networking
   commonMetadata:
     labels:
@@ -30,5 +32,3 @@ spec:
         name: cluster-settings
       - kind: Secret
         name: cluster-secrets
-  # dependsOn:
-  #   - name: some-dependency

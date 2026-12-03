@@ -6,6 +6,9 @@ metadata:
   name: &appname jellyfin
   namespace: flux-system
 spec:
+  # dependsOn:
+  #   - name: cluster-apps-node-feature-discovery
+  #   - name: cluster-apps-intel-gpu-plugin
   targetNamespace: media
   commonMetadata:
     labels:
@@ -30,6 +33,3 @@ spec:
         name: cluster-settings
       - kind: Secret
         name: cluster-secrets
-  # dependsOn:
-  #   - name: cluster-apps-node-feature-discovery
-  #   - name: cluster-apps-intel-gpu-plugin

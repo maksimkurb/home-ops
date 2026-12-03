@@ -56,7 +56,8 @@ This repository is the source of truth for a home infrastructure GitOps setup.
 Flux substitution pastes `${SECRET_*}` values into the resource that references them, so a credential inlined into a HelmRelease, ConfigMap or Middleware is readable by anyone who can read that object.
 
 - Only non-credential values (domains, public IPs, e-mails; see `ALLOWED` in `scripts/check-secret-substitution.py`) may be substituted directly.
-- Render credentials into a plain `kind: Secret` in the app directory whose `stringData` values are only `${SECRET_*}` placeholders, listed in the app `kustomization.yaml`. Any file name works; `cluster-secrets.yaml` / `<app>-cluster-secrets` is the usual convention.
+- Render credentials into a plain `kind: Secret` in the app directory whose `stringData` values are only `${SECRET_*}` placeholders, listed in the app
+  `kustomization.yaml`. Any file name works; `cluster-secrets.yaml` / `<app>-cluster-secrets` is the usual convention.
 - Reference it with `secretKeyRef`/`envFrom`, or with the app's own env expansion (Authelia `{{ env "..." }}`, CrowdSec `$${VAR}`, Homepage `{{HOMEPAGE_VAR_*}}`, sftpgo `SFTPGO_*` overrides, ESS `configSecret`).
 - The `check-secret-substitution` pre-commit hook enforces this.
 
