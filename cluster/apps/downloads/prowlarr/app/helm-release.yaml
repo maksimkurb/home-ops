@@ -71,6 +71,9 @@ spec:
         enabled: true
         existingClaim: prowlarr-config-v1
     defaultPodOptions:
+      labels:
+        access.home/sonarr: 'true'
+        access.home/radarr: 'true'
       securityContext:
         runAsUser: 777
         runAsGroup: 777
