@@ -20,6 +20,13 @@ spec:
       toPorts:
         - ports:
             - {port: '8000', protocol: TCP}
+    # ICMP errors from the network on the way to a printer
+    - fromEntities: [world]
+      icmps:
+        - fields:
+            - {type: 0, family: IPv4}
+            - {type: 3, family: IPv4}
+            - {type: 11, family: IPv4}
 ---
 # Wyoming has no authentication.
 apiVersion: cilium.io/v2
@@ -68,3 +75,36 @@ spec:
       toPorts:
         - ports:
             - {port: '10200', protocol: TCP}
+---
+# Printers and cameras live outside the cluster: DNS is the only in-cluster target.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: printguard-egress
+  namespace: ml
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: printguard
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - {port: '53', protocol: UDP}
+            - {port: '53', protocol: TCP}
+    # Moonraker (7125, TLS 7130), webcam and web UI (80), HTTPS for the plugin catalogue
+    - toEntities: [world]
+      toPorts:
+        - ports:
+            - {port: '7125', protocol: TCP}
+            - {port: '7130', protocol: TCP}
+            - {port: '80', protocol: TCP}
+            - {port: '443', protocol: TCP}
+    - toEntities: [world]
+      icmps:
+        - fields:
+            - {type: 8, family: IPv4}
+            - {type: 3, family: IPv4}
