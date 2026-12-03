@@ -7,6 +7,14 @@ limited to the clients that need them. Kubelet probes are always allowed.
 Sources: one hour of Hubble flows, the Cilium connection table and service
 references in configuration. Rare jobs may be missing.
 
+## Where policies live
+
+Shared targets keep their policy in their own app folder
+(`network-policy.yaml`) and admit any pod labelled `access.home/<app>: 'true'`.
+A client sets that label in its own HelmRelease. Traefik and Gatus are listed
+by name. So far: Sonarr, Radarr, Prowlarr. The rest are still in this folder,
+with explicit client lists.
+
 ## Egress
 
 Every pod may reach any address outside the cluster. PrintGuard and the Keenetic

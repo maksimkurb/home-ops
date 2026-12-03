@@ -52,6 +52,9 @@ spec:
                 memory: 128Mi
         pod:
           restartPolicy: Never
+          labels:
+            access.home/sonarr: 'true'
+            access.home/radarr: 'true'
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
