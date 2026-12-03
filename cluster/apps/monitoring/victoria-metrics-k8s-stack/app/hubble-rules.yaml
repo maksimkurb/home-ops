@@ -15,7 +15,7 @@ spec:
               -> {{ $labels.destination_namespace }}/{{ $labels.destination_workload }}
           expr: |
             sum by (source_namespace, source_workload, destination_namespace, destination_workload) (
-              increase(hubble_drop_total{reason="POLICY_DENIED"}[15m])
+              increase(hubble_drop_total{reason="POLICY_DENIED",protocol!~"ICMP.*"}[15m])
             ) > 0
           for: 5m
           labels:
