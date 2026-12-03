@@ -95,16 +95,5 @@ spec:
         - ports:
             - {port: '53', protocol: UDP}
             - {port: '53', protocol: TCP}
-    # Moonraker (7125, TLS 7130), webcam and web UI (80), HTTPS for the plugin catalogue
+    # Anything outside the cluster, on any port
     - toEntities: [world]
-      toPorts:
-        - ports:
-            - {port: '7125', protocol: TCP}
-            - {port: '7130', protocol: TCP}
-            - {port: '80', protocol: TCP}
-            - {port: '443', protocol: TCP}
-    - toEntities: [world]
-      icmps:
-        - fields:
-            - {type: 8, family: IPv4}
-            - {type: 3, family: IPv4}

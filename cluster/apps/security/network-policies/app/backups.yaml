@@ -25,15 +25,5 @@ spec:
       toPorts:
         - ports:
             - {port: '9000', protocol: TCP}
-    # Router SSH, and HTTPS for the Cronitor ping
+    # Anything outside the cluster, on any port
     - toEntities: [world]
-      toPorts:
-        - ports:
-            - {port: '22', protocol: TCP}
-            - {port: '1122', protocol: TCP}
-            - {port: '443', protocol: TCP}
-    - toEntities: [world]
-      icmps:
-        - fields:
-            - {type: 8, family: IPv4}
-            - {type: 3, family: IPv4}
