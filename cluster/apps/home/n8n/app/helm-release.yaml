@@ -178,7 +178,7 @@ spec:
           setup-certs:
             image:
               repository: ghcr.io/maksimkurb/n8n-runners-ffmpeg
-              tag: 2.49.8@sha256:f84b33cca0f2276cafd34e3c9015a2a7875f8078942961a6e286569c335b3ca0
+              tag: 3.4.1@sha256:335f29528484c9cd0f9223847a69ee1d1bcab65c9bfe375a641970c3fa797ec3
               pullPolicy: IfNotPresent
             securityContext:
               runAsUser: 0
@@ -196,7 +196,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maksimkurb/n8n-runners-ffmpeg
-              tag: 2.49.8@sha256:f84b33cca0f2276cafd34e3c9015a2a7875f8078942961a6e286569c335b3ca0
+              tag: 3.4.1@sha256:335f29528484c9cd0f9223847a69ee1d1bcab65c9bfe375a641970c3fa797ec3
               pullPolicy: IfNotPresent
             env:
               TZ: "${TIMEZONE_FAILSAFE}"
