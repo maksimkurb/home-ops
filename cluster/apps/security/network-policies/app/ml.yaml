@@ -1,0 +1,70 @@
+---
+# Only a Host header check.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: printguard-ingress
+  namespace: ml
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: printguard
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '8000', protocol: TCP}
+---
+# Wyoming has no authentication.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: faster-whisper-ingress
+  namespace: ml
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: faster-whisper
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: home-assistant
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '10300', protocol: TCP}
+---
+# Wyoming has no authentication; LAN access is kept.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: silero-tts-ingress
+  namespace: ml
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: silero-tts
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: home-assistant
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '10200', protocol: TCP}
+    - fromEntities: [world]
+      toPorts:
+        - ports:
+            - {port: '10200', protocol: TCP}
