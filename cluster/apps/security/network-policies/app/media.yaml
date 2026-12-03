@@ -1,0 +1,66 @@
+---
+# API returns photo assets without authentication.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: immich-convert-ingress
+  namespace: media
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: immich-convert
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '8000', protocol: TCP}
+---
+# Redis without a password.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: immich-redis-ingress
+  namespace: media
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: immich-redis
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': media
+            app.kubernetes.io/name: immich-server
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '6379', protocol: TCP}
+---
+# Unauthenticated inference.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: immich-machine-learning-ingress
+  namespace: media
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: immich-machine-learning
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': media
+            app.kubernetes.io/name: immich-server
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '3003', protocol: TCP}
