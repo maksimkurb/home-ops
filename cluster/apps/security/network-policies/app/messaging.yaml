@@ -1,0 +1,92 @@
+---
+# No password; only the Matrix stack uses it. Exporter stays open.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: valkey-ingress
+  namespace: messaging
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: valkey
+      app.kubernetes.io/instance: ess-community-valkey
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': messaging
+            app.kubernetes.io/part-of: matrix-stack
+      toPorts:
+        - ports:
+            - {port: '6379', protocol: TCP}
+    - fromEntities: [cluster]
+      toPorts:
+        - ports:
+            - {port: '9121', protocol: TCP}
+---
+# Replication (9093) is closed to everything outside the Matrix stack.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: synapse-main-ingress
+  namespace: messaging
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: synapse-main
+  ingress:
+    - fromEntities: [cluster]
+      toPorts:
+        - ports:
+            - {port: '8008', protocol: TCP}
+            - {port: '8080', protocol: TCP}
+            - {port: '9001', protocol: TCP}
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': messaging
+            app.kubernetes.io/part-of: matrix-stack
+      toPorts:
+        - ports:
+            - {port: '9093', protocol: TCP}
+---
+# Anonymous publish and subscribe. The public route is not covered by this policy.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: ntfy-ingress
+  namespace: messaging
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: ntfy
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: home-assistant
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': ml
+            app.kubernetes.io/name: hermes
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: frigate-notifier
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: n8n
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': home
+            app.kubernetes.io/name: node-red
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: scrutiny
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: vmalertmanager
+      toPorts:
+        - ports:
+            - {port: '80', protocol: TCP}

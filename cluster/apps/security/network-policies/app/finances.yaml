@@ -1,0 +1,16 @@
+---
+# Web UI has a login. PHP FastCGI (9000) must never be reachable.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wallos-ingress
+  namespace: finances
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: wallos
+  ingress:
+    - fromEntities: [cluster]
+      toPorts:
+        - ports:
+            - {port: '80', protocol: TCP}
