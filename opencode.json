@@ -1,0 +1,65 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*.decrypted~*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.sops.tmp.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.decrypted~*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.sops.tmp.*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*sops -d*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*sops --decrypt*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*sops decrypt*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*sops edit*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*sops exec-env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*sops exec-file*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*.decrypted~*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*scripts/secret-env*",
+      "effect": "ask"
+    }
+  ]
+}
