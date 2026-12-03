@@ -23,42 +23,21 @@ subsets:
       - port: 443
         name: https
 ---
-apiVersion: gateway.networking.k8s.io/v1
-kind: Gateway
+# Not a Gateway API TLS listener on purpose: sharing the HTTPS port with one makes Traefik >= 3.8
+# add a catch-all TCP router that resets every client connecting without ALPN (Go clients, the
+# traefik-oidc-auth plugin among them).
+apiVersion: traefik.io/v1alpha1
+kind: IngressRouteTCP
 metadata:
   name: parents-passthrough
   namespace: default
 spec:
-  gatewayClassName: traefik-public
-  listeners:
-    - name: parents
-      hostname: "${SECRET_PARENTS_DOMAIN}"
-      protocol: TLS
-      port: 8443
-      tls:
-        mode: Passthrough
-    - name: parents-wildcard
-      hostname: "*.${SECRET_PARENTS_DOMAIN}"
-      protocol: TLS
-      port: 8443
-      tls:
-        mode: Passthrough
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: TLSRoute
-metadata:
-  name: parents-passthrough
-  namespace: default
-spec:
-  parentRefs:
-    - name: parents-passthrough
-      sectionName: parents
-    - name: parents-passthrough
-      sectionName: parents-wildcard
-  hostnames:
-    - "${SECRET_PARENTS_DOMAIN}"
-    - "*.${SECRET_PARENTS_DOMAIN}"
-  rules:
-    - backendRefs:
+  entryPoints:
+    - websecure
+  routes:
+    - match: HostSNI(`${SECRET_PARENTS_DOMAIN}`) || HostSNI(`**.${SECRET_PARENTS_DOMAIN}`)
+      services:
         - name: ext-svc-parents
           port: 443
+  tls:
+    passthrough: true
