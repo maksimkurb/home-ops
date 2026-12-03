@@ -5,3 +5,8 @@ semi: false
 singleQuote: false
 bracketSpacing: false
 useTabs: false
+overrides:
+  # Match yamlfmt (max_line_length: 0), which never wraps flow collections.
+  - files: ["*.yaml", "*.yml"]
+    options:
+      printWidth: 1000

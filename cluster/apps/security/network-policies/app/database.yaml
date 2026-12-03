@@ -14,22 +14,22 @@ spec:
     - fromEntities: [cluster]
       toPorts:
         - ports:
-            - {port: '5432', protocol: TCP}
+            - {port: "5432", protocol: TCP}
     - fromEntities: [world]
       toPorts:
         - ports:
-            - {port: '5432', protocol: TCP}
+            - {port: "5432", protocol: TCP}
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': database
+            "k8s:io.kubernetes.pod.namespace": database
             app.kubernetes.io/name: postgres-operator
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': database
+            "k8s:io.kubernetes.pod.namespace": database
             application: spilo
             cluster-name: homelab-pgsql
       toPorts:
         - ports:
-            - {port: '8008', protocol: TCP}
+            - {port: "8008", protocol: TCP}
 ---
 # Operator REST API: kubelet probes only.
 apiVersion: cilium.io/v2

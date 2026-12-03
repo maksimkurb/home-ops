@@ -19,7 +19,7 @@ spec:
     controllers:
       scanservjs:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
@@ -52,7 +52,7 @@ spec:
               runAsGroup: 777
               fsGroup: 777
               fsGroupChangePolicy: OnRootMismatch
-              supplementalGroups: ['777']
+              supplementalGroups: ["777"]
               readOnlyRootFilesystem: true
     service:
       app:
@@ -85,10 +85,10 @@ spec:
                   kind: Middleware
                   name: oidc-documents
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Tools
           gethomepage.dev/icon: mdi-scanner
           gethomepage.dev/name: ScanServJS

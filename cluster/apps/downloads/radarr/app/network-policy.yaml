@@ -15,20 +15,20 @@ spec:
     # Platform: reverse proxies and health checks
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '80', protocol: TCP}
+            - {port: "80", protocol: TCP}
     # Any pod in any namespace that carries the access label
     - fromEndpoints:
         - matchLabels:
-            access.home/radarr: 'true'
+            access.home/radarr: "true"
           matchExpressions:
-            - {key: 'k8s:io.kubernetes.pod.namespace', operator: Exists}
+            - {key: "k8s:io.kubernetes.pod.namespace", operator: Exists}
       toPorts:
         - ports:
-            - {port: '80', protocol: TCP}
+            - {port: "80", protocol: TCP}

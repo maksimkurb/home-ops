@@ -12,11 +12,11 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': kube-system
+            "k8s:io.kubernetes.pod.namespace": kube-system
             k8s-app: hubble-ui
       toPorts:
         - ports:
-            - {port: '4245', protocol: TCP}
+            - {port: "4245", protocol: TCP}
 ---
 # No authentication of its own.
 apiVersion: cilium.io/v2
@@ -31,11 +31,11 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '8081', protocol: TCP}
+            - {port: "8081", protocol: TCP}

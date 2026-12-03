@@ -19,7 +19,7 @@ spec:
     controllers:
       gatus:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
@@ -63,14 +63,14 @@ spec:
                   kind: Middleware
                   name: oidc-authenticated
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: /icons/gatus/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Gatus
-          gethomepage.dev/weight: '-100'
+          gethomepage.dev/weight: "-100"
           gethomepage.dev/widget.type: gatus
           gethomepage.dev/widget.url: http://gatus.monitoring:8080
     persistence:

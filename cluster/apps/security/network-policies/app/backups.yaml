@@ -12,18 +12,18 @@ spec:
   egress:
     - toEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': kube-system
+            "k8s:io.kubernetes.pod.namespace": kube-system
             k8s-app: kube-dns
       toPorts:
         - ports:
-            - {port: '53', protocol: UDP}
-            - {port: '53', protocol: TCP}
+            - {port: "53", protocol: UDP}
+            - {port: "53", protocol: TCP}
     - toEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': files
+            "k8s:io.kubernetes.pod.namespace": files
             app.kubernetes.io/name: minio
       toPorts:
         - ports:
-            - {port: '9000', protocol: TCP}
+            - {port: "9000", protocol: TCP}
     # Anything outside the cluster, on any port
     - toEntities: [world]

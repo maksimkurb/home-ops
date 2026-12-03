@@ -13,7 +13,7 @@ spec:
     - fromEntities: [cluster]
       toPorts:
         - ports:
-            - {port: '8080', protocol: TCP}
+            - {port: "8080", protocol: TCP}
 ---
 # Redis without a password.
 apiVersion: cilium.io/v2
@@ -29,11 +29,11 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/instance: frappe
       toPorts:
         - ports:
-            - {port: '6379', protocol: TCP}
+            - {port: "6379", protocol: TCP}
 ---
 # Redis without a password.
 apiVersion: cilium.io/v2
@@ -49,15 +49,15 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/instance: grist
             app.kubernetes.io/controller: main
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '6379', protocol: TCP}
+            - {port: "6379", protocol: TCP}
 ---
 # Redis without a password.
 apiVersion: cilium.io/v2
@@ -73,15 +73,15 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/instance: paperless
             app.kubernetes.io/controller: paperless
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '6379', protocol: TCP}
+            - {port: "6379", protocol: TCP}
 ---
 # Redis without a password.
 apiVersion: cilium.io/v2
@@ -97,12 +97,12 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/instance: snapotter
             app.kubernetes.io/controller: main
       toPorts:
         - ports:
-            - {port: '6379', protocol: TCP}
+            - {port: "6379", protocol: TCP}
 ---
 # Converts whatever it is sent.
 apiVersion: cilium.io/v2
@@ -118,12 +118,12 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/instance: paperless
             app.kubernetes.io/controller: paperless
       toPorts:
         - ports:
-            - {port: '3000', protocol: TCP}
+            - {port: "3000", protocol: TCP}
 ---
 # Parses whatever it is sent.
 apiVersion: cilium.io/v2
@@ -139,12 +139,12 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': default
+            "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/instance: paperless
             app.kubernetes.io/controller: paperless
       toPorts:
         - ports:
-            - {port: '9998', protocol: TCP}
+            - {port: "9998", protocol: TCP}
 ---
 # The build service is meant to be used; its embedded Redis (6379) is not.
 apiVersion: cilium.io/v2
@@ -160,7 +160,7 @@ spec:
     - fromEntities: [cluster]
       toPorts:
         - ports:
-            - {port: '8000', protocol: TCP}
+            - {port: "8000", protocol: TCP}
 ---
 # Medical studies without authentication. DICOM (4242) is closed.
 apiVersion: cilium.io/v2
@@ -175,14 +175,14 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '8042', protocol: TCP}
+            - {port: "8042", protocol: TCP}
 ---
 # Scanned documents without authentication.
 apiVersion: cilium.io/v2
@@ -197,14 +197,14 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '8080', protocol: TCP}
+            - {port: "8080", protocol: TCP}
 ---
 # Dashboard proxies widget APIs; icons are public.
 apiVersion: cilium.io/v2
@@ -219,15 +219,15 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': networking
+            "k8s:io.kubernetes.pod.namespace": networking
             app.kubernetes.io/name: traefik
         - matchLabels:
-            'k8s:io.kubernetes.pod.namespace': monitoring
+            "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:
         - ports:
-            - {port: '3000', protocol: TCP}
+            - {port: "3000", protocol: TCP}
     - fromEntities: [cluster]
       toPorts:
         - ports:
-            - {port: '4050', protocol: TCP}
+            - {port: "4050", protocol: TCP}

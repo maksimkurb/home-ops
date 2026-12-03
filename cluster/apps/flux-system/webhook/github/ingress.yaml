@@ -5,7 +5,7 @@ metadata:
   name: webhook-receiver
   namespace: flux-system
   annotations:
-    external-dns.kubernetes.io/enabled: 'true'
+    external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/target: ${INGRESS_DIRECT}
     external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
 spec:

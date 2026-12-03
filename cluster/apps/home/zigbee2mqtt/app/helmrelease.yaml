@@ -19,7 +19,7 @@ spec:
     controllers:
       zigbee2mqtt:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         pod:
           securityContext:
             runAsUser: 1000
@@ -53,7 +53,7 @@ spec:
               ZIGBEE2MQTT_CONFIG_DEVICE_OPTIONS_LEGACY: false
               ZIGBEE2MQTT_CONFIG_DEVICE_OPTIONS_RETAIN: true
               ZIGBEE2MQTT_CONFIG_EXPERIMENTAL_NEW_API: true
-              ZIGBEE2MQTT_CONFIG_FRONTEND_ENABLED: 'true'
+              ZIGBEE2MQTT_CONFIG_FRONTEND_ENABLED: "true"
               ZIGBEE2MQTT_CONFIG_FRONTEND_PORT: 8080
               ZIGBEE2MQTT_CONFIG_FRONTEND_URL: https://z2m.${SECRET_PRIVATE_DOMAIN}
               ZIGBEE2MQTT_CONFIG_MQTT_BASE_TOPIC: zigbee2mqtt
@@ -107,7 +107,7 @@ spec:
                   kind: Middleware
                   name: oidc-admins
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Home
           gethomepage.dev/icon: /icons/zigbee2mqtt/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Zigbee2MQTT
@@ -117,16 +117,16 @@ spec:
         advancedMounts:
           zigbee2mqtt:
             app:
+              # usb:
+              #   enabled: true
+              #   type: hostPath
+              #   hostPath: /dev/serial/by-id/usb-Texas_Instruments_CC2538_USB_CDC-if00
+              #   hostPathType: CharDevice
+              #   advancedMounts:
+              #     zigbee2mqtt:
+              #       app:
+              #         - path: /dev/ttyACM0
               - path: /data
-                # usb:
-                #   enabled: true
-                #   type: hostPath
-                #   hostPath: /dev/serial/by-id/usb-Texas_Instruments_CC2538_USB_CDC-if00
-                #   hostPathType: CharDevice
-                #   advancedMounts:
-                #     zigbee2mqtt:
-                #       app:
-                #         - path: /dev/ttyACM0
 
 # defaultPodOptions:
 #   affinity:

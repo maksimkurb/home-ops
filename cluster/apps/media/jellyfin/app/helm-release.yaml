@@ -46,7 +46,7 @@ spec:
                   - key: feature.node.kubernetes.io/custom-nvidia-gpu
                     operator: In
                     values:
-                      - 'true'
+                      - "true"
       runtimeClassName: nvidia
       securityContext:
         runAsUser: 777
@@ -72,21 +72,21 @@ spec:
               - identifier: main
                 port: 8096
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Media
-          gethomepage.dev/weight: '-110'
+          gethomepage.dev/weight: "-110"
           gethomepage.dev/icon: /icons/jellyfin/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Jellyfin
           gethomepage.dev/pod-selector: app.kubernetes.io/name=${APP}
           gethomepage.dev/widget.type: jellyfin
           gethomepage.dev/widget.url: http://jellyfin.media:8096
           gethomepage.dev/widget.key: '{{ "{{HOMEPAGE_VAR_JELLYFIN_API_KEY}}" }}'
-          gethomepage.dev/widget.version: '2'
-          gethomepage.dev/widget.enableBlocks: 'true'
-          gethomepage.dev/widget.enableNowPlaying: 'false'
+          gethomepage.dev/widget.version: "2"
+          gethomepage.dev/widget.enableBlocks: "true"
+          gethomepage.dev/widget.enableNowPlaying: "false"
       main-cf:
         enabled: true
         kind: HTTPRoute
@@ -105,10 +105,10 @@ spec:
               - identifier: main
                 port: 8096
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DIRECT}
-          gethomepage.dev/enabled: 'true'
-          gethomepage.dev/weight: '-100'
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/weight: "-100"
           gethomepage.dev/group: Media
           gethomepage.dev/icon: /icons/jellyfin/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Jellyfin (CF)
@@ -116,9 +116,9 @@ spec:
           gethomepage.dev/widget.type: jellyfin
           gethomepage.dev/widget.url: http://jellyfin.media:8096
           gethomepage.dev/widget.key: '{{ "{{HOMEPAGE_VAR_JELLYFIN_API_KEY}}" }}'
-          gethomepage.dev/widget.version: '2'
-          gethomepage.dev/widget.enableBlocks: 'true'
-          gethomepage.dev/widget.enableNowPlaying: 'false'
+          gethomepage.dev/widget.version: "2"
+          gethomepage.dev/widget.enableBlocks: "true"
+          gethomepage.dev/widget.enableNowPlaying: "false"
     persistence:
       config:
         existingClaim: jellyfin-config-v1

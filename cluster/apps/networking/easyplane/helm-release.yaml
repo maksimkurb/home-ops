@@ -34,7 +34,7 @@ spec:
         replicas: 1
         strategy: Recreate
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             image:
@@ -70,8 +70,8 @@ spec:
               EASYPLANE_PUBLIC_CONFIG_SERVER_URL: wss://et.${SECRET_PUBLIC_DOMAIN}
               # Both routes sit behind the in-cluster gateways, so X-Forwarded-*
               # is trusted for OIDC redirects and per-IP rate limiting.
-              EASYPLANE_TRUST_PROXY: 'true'
-              EASYPLANE_SECURE_COOKIES: 'true'
+              EASYPLANE_TRUST_PROXY: "true"
+              EASYPLANE_SECURE_COOKIES: "true"
               EASYPLANE_LOG_LEVEL: info
               # AES-256-GCM key for EasyTier secrets at rest. Losing it makes the
               # stored network secrets unrecoverable - back it up with the DB.
@@ -86,7 +86,7 @@ spec:
                   secretKeyRef:
                     name: easyplane-secret
                     key: EASYPLANE_BOOTSTRAP_ADMIN_TOKEN
-              EASYPLANE_BOOTSTRAP_REENABLE: 'false'
+              EASYPLANE_BOOTSTRAP_REENABLE: "false"
               # OIDC callback: https://et-admin.<private>/api/auth/callback/authelia
               SECRET_EASYPLANE_OAUTH_CLIENT_SECRET:
                 valueFrom:
@@ -171,7 +171,7 @@ spec:
               - identifier: main
                 port: 8080
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: mdi-lan-connect
           gethomepage.dev/name: EasyPlane
@@ -193,6 +193,6 @@ spec:
               - identifier: config
                 port: 22023
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}

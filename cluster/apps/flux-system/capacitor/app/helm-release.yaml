@@ -82,7 +82,7 @@ spec:
                   kind: Middleware
                   name: oidc-admins
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Maintenance
           gethomepage.dev/icon: mdi-cog-sync-outline
           gethomepage.dev/name: Capacitor
@@ -91,7 +91,7 @@ spec:
         capacitor:
           type: ClusterRole
           rules:
-            - apiGroups: [networking.k8s.io, apps, '']
+            - apiGroups: [networking.k8s.io, apps, ""]
               resources: [pods, pods/log, ingresses, deployments, services, events]
               verbs: [get, watch, list]
             - apiGroups: [source.toolkit.fluxcd.io, kustomize.toolkit.fluxcd.io, helm.toolkit.fluxcd.io, infra.contrib.fluxcd.io]

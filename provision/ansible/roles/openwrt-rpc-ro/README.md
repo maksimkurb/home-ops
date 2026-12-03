@@ -6,7 +6,7 @@ There is no shell. Access is HTTP JSON-RPC to `ubus`, read-only, from the EasyTi
 ## How to connect
 
 | Parameter | Value |
-|---|---|
+| --- | --- |
 | URL | `http://<router-ip>/ubus` (port 80, the same uhttpd that serves LuCI) |
 | Login | `hermes` (`rpc_ro_username`) |
 | Password | `rpc_ro_password`, stored in `inventory/group_vars/openwrt-rpc-ro/rpc-ro.sops.yaml` |
@@ -35,7 +35,10 @@ The format is always the same: `params = [SID, object, method, {arguments}]`.
 
 ```sh
 SID=<ubus_rpc_session>
-call() { curl -s $R -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"call\",\"params\":[\"$SID\",$1]}"; }
+call() {
+  curl -s $R \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"call\",\"params\":[\"$SID\",$1]}"
+}
 
 call '"system","board",{}'
 call '"network.interface","dump",{}'
@@ -54,8 +57,10 @@ The main tool is `file exec` with the command `/usr/libexec/rpc-ro-view` and exa
 The ACL rejects any other command and any extra argument. The one exception is `test-routing`, see below.
 Every view finishes in under 10 s except `delta` (about 6 s); the whole call must stay under 30 s.
 
+<!-- markdownlint-disable MD013 -- table rows cannot be wrapped -->
+
 | View | What it shows | When to use it |
-|---|---|---|
+| --- | --- | --- |
 | `snapshot` | `time` + `conntrack` + `dns-probe` + `links` + `kernel` + `keen-pbr` + `resolver dnsmasq detect` in one call | first, at the moment of a failure: one call instead of seven, about 2 s |
 | `delta` | what the counters grew by in the last 5 s: bytes and drops per interface, bytes per AWG peer (`<-- no traffic` if both directions are 0), conntrack and DNS flows, softnet drops, TCP retransmits, UDP errors, dnsmasq `forwarded`/`unanswered` | "what is happening right now": every other view shows totals since boot, in which a 3-minute outage is invisible |
 | `time` | local time, UTC, timezone, uptime, NTP servers, `ntpd` running | compare clocks first when logs and reports disagree |
@@ -79,6 +84,8 @@ Every view finishes in under 10 s except `delta` (about 6 s); the whole call mus
 | `config-keen-pbr` | keen-pbr `config.json` without password and token hashes | routing settings |
 | `syslog` | the last 200 lines of the system log | "what just happened", including logs that are not shipped to VictoriaLogs (amneziawg) |
 | `syslog-errors` | the last 150 lines of the log that match error, warning, handshake, awg, dnsproxy, keen-pbr, easytier, netifd, l2tp | the same, filtered |
+
+<!-- markdownlint-enable MD013 -->
 
 Secrets are masked in the views (`<redacted>`). That is expected, do not try to get them another way.
 
@@ -114,7 +121,7 @@ default is to stream the log. The `syslog` views above need no arguments.
 ubus calls:
 
 | Object | Methods |
-|---|---|
+| --- | --- |
 | `system` | `board`, `info` |
 | `log` | `read` |
 | `network.interface` | `dump` |
@@ -133,12 +140,21 @@ The actual list of permissions is in `/usr/share/rpcd/acl.d/rpc-ro.json` on the 
 ## Where to start
 
 - **"Everything is down", "DNS does not work".** Call `snapshot` right away.
-  - In `dns-probe`, `127.0.0.1` with `no answer` or `SERVFAIL` while the others are `ok`: AdGuard, dnsmasq or the keen-pbr DNS proxy on the router is the culprit. Look at `keen-pbr-dnsmasq`, `config-adguardhome`, `agh-stats`, `dnsmasq metrics` and `syslog-errors`.
-  - **`NXDOMAIN` is an answer, not an outage.** If a resolver answers `NXDOMAIN` or no answers over UDP while TCP and the control name are fine (the verdict says "UDP/53 answers are rewritten or dropped on the path"), the provider's path is tampering with plain UDP DNS for that name. Resolver 8.8.8.8 does this to `youtube.com` on routers behind the Saratov provider (router-3sad, router-tkh2), router-kaz is not affected. Do not raise an alert for it: alert on `no answer` over both UDP and TCP, on the router's own resolver failing, or on `delta`/`tunnel-path` showing real loss.
+  - In `dns-probe`, `127.0.0.1` with `no answer` or `SERVFAIL` while the others are `ok`: AdGuard, dnsmasq or the keen-pbr DNS proxy on the router is the
+    culprit. Look at `keen-pbr-dnsmasq`, `config-adguardhome`, `agh-stats`, `dnsmasq metrics` and `syslog-errors`.
+  - **`NXDOMAIN` is an answer, not an outage.** If a resolver answers `NXDOMAIN` or no answers over UDP while TCP and the control name are fine (the verdict
+    says "UDP/53 answers are rewritten or dropped on the path"), the provider's path is tampering with plain UDP DNS for that name. Resolver 8.8.8.8 does this
+    to `youtube.com` on routers behind the Saratov provider (router-3sad, router-tkh2), router-kaz is not affected. Do not raise an alert for it: alert on
+    `no answer` over both UDP and TCP, on the router's own resolver failing, or on `delta`/`tunnel-path` showing real loss.
   - Several resolvers say `no answer` at once, including ones that go through a tunnel (the `routing` view shows which interface each target uses): check `tunnel-path` and `delta` for that tunnel.
   - In `conntrack`, `count` close to `max`: the table is full. Look at the top `dst` and `dport` and at `kernel` (`table full`).
-- **"It was down for a few minutes and now it is fine".** The totals hide it, so catch it live: call `delta` while it happens (or right after, together with `syslog-errors` and `agh-stats` for the history). A peer with `<-- no traffic`, growing `drop` or `softnet.dropped`, or `dnsmasq.dns_unanswered` growing as fast as `forwarded` points at the cause.
-- **"The VPN does not work".** `vpn`: for the peer, check `latest handshake` (it keeps updating while anything gets through, so a fresh one does not prove the path is fine) and `transfer`. Then `tunnel-path`: the ping loss and the TCP lines separate "the path to the VPS is dead" from "the VPS does not answer". Then `mtu` (`largest DF size that passed`) and `keen-pbr`: the outbound state is `UNAVAILABLE` or `HEALTHY`. Then `routing`: are the rules and routes of the right table there.
+- **"It was down for a few minutes and now it is fine".** The totals hide it, so catch it live: call `delta` while it happens (or right after, together with
+  `syslog-errors` and `agh-stats` for the history). A peer with `<-- no traffic`, growing `drop` or `softnet.dropped`, or `dnsmasq.dns_unanswered` growing as
+  fast as `forwarded` points at the cause.
+- **"The VPN does not work".** `vpn`: for the peer, check `latest handshake` (it keeps updating while anything gets through, so a fresh one does not prove the
+  path is fine) and `transfer`. Then `tunnel-path`: the ping loss and the TCP lines separate "the path to the VPS is dead" from "the VPS does not answer". Then
+  `mtu` (`largest DF size that passed`) and `keen-pbr`: the outbound state is `UNAVAILABLE` or `HEALTHY`. Then `routing`: are the rules and routes of the right
+  table there.
 - **"DNS is slow or fails for some names".** `agh-stats`: which upstream has SERVFAIL or a high p95. `dns-probe` for who answers. `keen-pbr-dnsmasq` for which resolver a domain is sent to.
 - **"The overlay / a peer is unreachable".** `easytier`: is the peer in `peer` and `route`, its `cost`, `lat(ms)` and `loss`, are connectors up. Then `links` for `tun0` and `routing`.
 - **"Wrong exit, wrong IP".** `egress`, then `test-routing <domain-or-ip>` with the client's address and port, and `routing`.
@@ -150,7 +166,8 @@ This is deliberate, do not try to work around it:
 
 - Any write or action: `uci`, `system reboot`, `service`, restarting anything.
 - Configs with keys: `/etc/config/*`, `network.wireless status` (Wi-Fi passwords), `service list` and process lists with arguments (they hold tokens), `awg showconf`.
-- Arbitrary commands: `file exec` is allowed only for the views above. This includes `easytier-cli`: only the fixed read-only subcommands of the `easytier` views run, never `connector add`, `port-forward`, `credential`, `service`, `logger`, `dns`, `whitelist` or `vpn-portal`.
+- Arbitrary commands: `file exec` is allowed only for the views above. This includes `easytier-cli`: only the fixed read-only subcommands of the `easytier`
+  views run, never `connector add`, `port-forward`, `credential`, `service`, `logger`, `dns`, `whitelist` or `vpn-portal`.
 - The whole of `/proc/net/nf_conntrack` (every LAN connection). The `conntrack` view has the aggregates.
 
 If the view you need does not exist, tell the human. New views are added to the role, not by working around the restrictions.
@@ -160,9 +177,16 @@ If the view you need does not exist, tell the human. New views are added to the 
 - Install: `task ansible:playbook:openwrt-rpc-ro-install`. Hosts are in the `openwrt-rpc-ro` group in `inventory/hosts.yaml`.
 - The `cubly_et` interface over `tun0` and the `easytier` zone are created if they are missing (`easytier/tasks/openwrt-network.yaml`).
 - Password: `sops -d provision/ansible/inventory/group_vars/openwrt-rpc-ro/rpc-ro.sops.yaml`.
-- The views are one Python 3 file, `files/rpc-ro-view` (no shell; every command runs as an argument list with a fixed environment), installed to `/usr/libexec/rpc-ro-view`. Its settings (probe domains and servers, tunnel ports, MTU sizes, ...) are the `rpc_ro_*` variables, rendered to `/etc/rpc-ro/view.json`.
-- A new view is a `v_<name>` function and an entry in `VIEWS`, plus its name in `rpc_ro_views`. The ACL is built from that list automatically and the role fails if the script and the list disagree (`rpc-ro-view --list`). Do not add a view that prints secrets.
+- The views are one Python 3 file, `files/rpc-ro-view` (no shell; every command runs as an argument list with a fixed environment), installed to
+  `/usr/libexec/rpc-ro-view`. Its settings (probe domains and servers, tunnel ports, MTU sizes, ...) are the `rpc_ro_*` variables, rendered to
+  `/etc/rpc-ro/view.json`.
+- A new view is a `v_<name>` function and an entry in `VIEWS`, plus its name in `rpc_ro_views`. The ACL is built from that list automatically and the role fails
+  if the script and the list disagree (`rpc-ro-view --list`). Do not add a view that prints secrets.
 - A view with arguments goes into `rpc_ro_views_with_args` and gets an ACL pattern (`<view> *`), so the script must validate every argument itself. Only `test-routing` does this today; copy its checks.
-- Some settings are per router and live in `inventory/host_vars/<host>/<host>.yaml`, not in the role defaults: `rpc_ro_tunnel_ifaces` (the AWG interfaces that `tunnel-path` and `mtu` probe; a hub such as router-3sad lists only its client tunnel, otherwise it would probe every client endpoint) and `rpc_ro_mtu_inner_targets` (the far end of each tunnel, `{host, dev}`; it must answer `ping -I <dev> <host>` on that router). A router without them is probed on every AWG endpoint and has no in-tunnel DF test. All three routers are filled in; for a new one run `awg show all endpoints` and `ping -I <iface> <peer address>` on it first.
+- Some settings are per router and live in `inventory/host_vars/<host>/<host>.yaml`, not in the role defaults: `rpc_ro_tunnel_ifaces` (the AWG interfaces that
+  `tunnel-path` and `mtu` probe; a hub such as router-3sad lists only its client tunnel, otherwise it would probe every client endpoint) and
+  `rpc_ro_mtu_inner_targets` (the far end of each tunnel, `{host, dev}`; it must answer `ping -I <dev> <host>` on that router). A router without them is probed
+  on every AWG endpoint and has no in-tunnel DF test. All three routers are filled in; for a new one run `awg show all endpoints` and
+  `ping -I <iface> <peer address>` on it first.
 - Python 3 is required on the router (the playbook installs it for Ansible). A view that needs a tool the router lacks says so and does not fail the others.
 - At the end of every run the role checks over HTTP: login, an allowed call, denial of `uci get`, denial of `exec` of another command or with an extra argument, and that `test-routing` refuses a bad target and an unknown option.

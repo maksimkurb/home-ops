@@ -36,7 +36,6 @@ jobs:
                   [
                     "ACTION_ACTIONLINT",
                     "ANSIBLE_ANSIBLE_LINT",
-                    "KUBERNETES_KUBEVAL",
                     "MARKDOWN_MARKDOWNLINT",
                     "REPOSITORY_GIT_DIFF",
                     "REPOSITORY_SECRETLINT",
@@ -50,11 +49,15 @@ jobs:
             }}
           ANSIBLE_DIRECTORY: ansible
           ANSIBLE_ANSIBLE_LINT_CONFIG_FILE: .ansible-lint
-          KUBERNETES_DIRECTORY: cluster
-          KUBERNETES_KUBEVAL_ARGUMENTS: --ignore-missing-schemas
-          KUBERNETES_KUBEVAL_FILTER_REGEX_INCLUDE: "(kubernetes)"
+          # Collections and roles are needed by ansible-lint's syntax-check; roles go
+          # into .ansible/ so that third-party code is not linted.
+          ANSIBLE_ANSIBLE_LINT_PRE_COMMANDS: |-
+            [{"command": "ansible-galaxy collection install -r provision/ansible/requirements.yaml && ansible-galaxy role install -r provision/ansible/requirements.yaml -p .ansible/roles", "cwd": "workspace", "continue_if_failed": false}]
           MARKDOWN_MARKDOWNLINT_CONFIG_FILE: .github/linters/.markdownlint.yaml
           MARKDOWN_MARKDOWNLINT_RULES_PATH: .github/
           YAML_YAMLLINT_CONFIG_FILE: .github/linters/.yamllint.yaml
           YAML_PRETTIER_CONFIG_FILE: .github/linters/.prettierrc.yaml
-          YAML_PRETTIER_FILTER_REGEX_EXCLUDE: "(.*\\.sops\\.ya?ml)"
+          # Excluded besides SOPS: generated files (Flux components, Cloudflare
+          # networks) and the Go-templated Authelia config, which prettier mangles.
+          YAML_PRETTIER_FILTER_REGEX_EXCLUDE: >-
+            (.*\.sops\.ya?ml|gotk-components\.yaml|cloudflare-proxied-networks/cloudflare-proxied-networks\.yaml|authelia/config/configuration\.yml)

@@ -41,7 +41,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         initContainers:
           configurator:
             image: &frappeImage
@@ -69,9 +69,9 @@ spec:
           backend:
             image: *frappeImage
             env:
-              GUNICORN_THREADS: '4'
-              GUNICORN_WORKERS: '2'
-              GUNICORN_TIMEOUT: '120'
+              GUNICORN_THREADS: "4"
+              GUNICORN_WORKERS: "2"
+              GUNICORN_TIMEOUT: "120"
               SITE_NAME: erp.${SECRET_PUBLIC_DOMAIN}
               POSTGRES_USER:
                 valueFrom:
@@ -139,7 +139,7 @@ spec:
               UPSTREAM_REAL_IP_ADDRESS: 0.0.0.0/0
               UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
               UPSTREAM_REAL_IP_RECURSIVE: on
-              PROXY_READ_TIMEOUT: '120'
+              PROXY_READ_TIMEOUT: "120"
               CLIENT_MAX_BODY_SIZE: 50m
             resources:
               requests:
@@ -233,10 +233,10 @@ spec:
               - identifier: main
                 port: 8080
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Personal Services
           gethomepage.dev/icon: frappe
           gethomepage.dev/name: Frappe

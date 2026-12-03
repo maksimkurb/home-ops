@@ -20,14 +20,14 @@ deny_action: DROP
 deny_log: false
 supported_decisions_types:
   - ban
-#to change log prefix
-#deny_log_prefix: "crowdsec: "
-#to change the blacklists name
+# to change log prefix
+# deny_log_prefix: "crowdsec: "
+# to change the blacklists name
 blacklists_ipv4: crowdsec-blacklists
 blacklists_ipv6: crowdsec6-blacklists
-#type of ipset to use
+# type of ipset to use
 ipset_type: nethash
-#if present, insert rule in those chains
+# if present, insert rule in those chains
 iptables_chains:
   - "@PPPoE0"
 #  - FORWARD

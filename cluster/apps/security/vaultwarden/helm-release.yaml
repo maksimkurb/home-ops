@@ -51,12 +51,12 @@ spec:
               - identifier: main
                 port: 80
         annotations:
-          external-dns.kubernetes.io/enabled: 'true'
+          external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Personal Services
-          gethomepage.dev/weight: '-80'
+          gethomepage.dev/weight: "-80"
           gethomepage.dev/icon: /icons/vaultwarden/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Vaultwarden
     persistence:

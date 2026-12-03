@@ -23,7 +23,8 @@ For `cluster/apps/<namespace>/<app>/`, normally create only:
 - `app/kustomization.yaml`: includes the HelmRelease and only the extra resources actually required.
 - `app/helm-release.yaml`: bjw-s `app-template` HelmRelease matching the nearest maintained example.
 
-When creating a namespace, also create `namespace.yaml` and the namespace-level `kustomization.yaml`, then include that namespace from `cluster/apps/kustomization.yaml`. When adding an app to an existing namespace, include its `ks.yaml` in the existing namespace kustomization.
+When creating a namespace, also create `namespace.yaml` and the namespace-level `kustomization.yaml`, then include that namespace from
+`cluster/apps/kustomization.yaml`. When adding an app to an existing namespace, include its `ks.yaml` in the existing namespace kustomization.
 
 In the HelmRelease:
 
@@ -46,7 +47,9 @@ Do not move app-specific credentials into `cluster-secrets` unless the user expl
 
 ## Authentication
 
-Prefer native community-edition OIDC/OAuth support. Follow the existing Authelia client and authorization-policy conventions, including the requested group restriction. Use the existing Traefik OIDC middleware only for browser UIs that lack native SSO; never place browser-login middleware in front of S3, WebDAV, API, webhook, or other machine-client endpoints unless protocol compatibility is verified.
+Prefer native community-edition OIDC/OAuth support. Follow the existing Authelia client and authorization-policy conventions, including the requested group
+restriction. Use the existing Traefik OIDC middleware only for browser UIs that lack native SSO; never place browser-login middleware in front of S3, WebDAV,
+API, webhook, or other machine-client endpoints unless protocol compatibility is verified.
 
 ## Validate and hand off
 

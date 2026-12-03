@@ -63,7 +63,7 @@ spec:
                   kind: Middleware
                   name: oidc-admins
         annotations:
-          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Home
           gethomepage.dev/icon: /icons/visual-studio-code/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Home Assistant Config
@@ -81,7 +81,7 @@ spec:
     controllers:
       main:
         annotations:
-          reloader.stakater.com/auto: 'true'
+          reloader.stakater.com/auto: "true"
         containers:
           main:
             enabled: true
