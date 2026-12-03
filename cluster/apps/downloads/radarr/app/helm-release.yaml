@@ -96,6 +96,8 @@ spec:
         globalMounts:
           - path: /media
     defaultPodOptions:
+      labels:
+        access.home/prowlarr: 'true'
       annotations:
         reloader.stakater.com/auto: 'true'
       securityContext:

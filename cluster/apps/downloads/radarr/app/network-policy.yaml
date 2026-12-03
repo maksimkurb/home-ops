@@ -1,0 +1,34 @@
+---
+# /initialize.json returns the API key without a login, so access is limited.
+# A client asks for access with the pod label access.home/radarr: 'true'.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: radarr-access
+  labels:
+    policy.home/set: network-policies
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: radarr
+  ingress:
+    # Platform: reverse proxies and health checks
+    - fromEndpoints:
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            'k8s:io.kubernetes.pod.namespace': monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: '80', protocol: TCP}
+    # Any pod in any namespace that carries the access label
+    - fromEndpoints:
+        - matchLabels:
+            access.home/radarr: 'true'
+          matchExpressions:
+            - {key: 'k8s:io.kubernetes.pod.namespace', operator: Exists}
+      toPorts:
+        - ports:
+            - {port: '80', protocol: TCP}
