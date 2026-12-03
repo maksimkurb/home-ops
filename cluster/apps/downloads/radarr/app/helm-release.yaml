@@ -116,10 +116,11 @@ spec:
               RADARR__SERVER__PORT: 80
               RADARR__APPLICATION_URL: https://{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}
               RADARR__LOG_LEVEL: info
-              RADARR__POSTGRES_HOST: homelab-pgsql.database.svc.cluster.local
-              RADARR__POSTGRES_MAIN_DB: radarr
-              RADARR__POSTGRES_LOG_DB: radarr_log
-              RADARR__POSTGRES_USER: radarr
+              RADARR__POSTGRES__HOST: homelab-pgsql.database.svc.cluster.local
+              RADARR__POSTGRES__PORT: 5432
+              RADARR__POSTGRES__MAINDB: radarr
+              RADARR__POSTGRES__LOGDB: radarr_log
+              RADARR__POSTGRES__USER: radarr
               RADARR__AUTH__METHOD: External
               RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
             envFrom:
