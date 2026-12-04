@@ -109,6 +109,7 @@ The top-level Flux Kustomizations under `cluster/flux/` apply the cluster in thi
 
 ```text
 charts -> config -> crds -> core -> apps
+charts -> crds -> secrets-cert-manager -> external-secrets
 ```
 
 - `charts` applies HelmRepository resources from `cluster/charts`.
@@ -116,11 +117,30 @@ charts -> config -> crds -> core -> apps
 - `crds` applies CRDs from `cluster/crds`.
 - `core` waits for `charts`, `config`, and `crds`, then applies `cluster/core`.
 - `apps` waits for `core`, then applies `cluster/apps`.
+- `secrets-cert-manager` waits for `charts`, `crds`, and `crds-kube-prometheus-stack`, then installs cert-manager from `cluster/secrets/cert-manager`.
+- `external-secrets` waits for `charts` and `secrets-cert-manager`, then installs External Secrets Operator and the Bitwarden bridge from `cluster/secrets/external-secrets`.
 
 `core` and `apps` both use `postBuild.substituteFrom` with:
 
 - `ConfigMap/cluster-settings`
 - `Secret/cluster-secrets`
+
+## Secrets Bootstrap
+
+External Secrets Operator has to come up on a cluster that has no secrets yet. Keep everything under `cluster/secrets/` free of:
+
+- SOPS files and `decryption`;
+- `postBuild` substitution from `cluster-settings` or `cluster-secrets`;
+- dependencies on `config`, `core`, or `apps`;
+- resources that need more than the CRDs from `crds` and what these two layers install. Network policies for `external-secrets` live in `cluster/apps/security/network-policies/`.
+
+The only secret created by hand is the Bitwarden Secrets Manager access token, once the `external-secrets` namespace exists:
+
+```sh
+bash -c 'read -rsp "Token: " T && printf %s "$T" | kubectl -n external-secrets create secret generic bitwarden-access-token --from-file=token=/dev/stdin'
+```
+
+A CNI is still a prerequisite: Flux pods cannot start without one, and Cilium is currently managed by `core`, which needs `cluster-secrets`.
 
 ## Verify
 
