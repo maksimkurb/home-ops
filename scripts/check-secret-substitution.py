@@ -40,19 +40,11 @@ ALLOWED = {
 
 # Known leftovers, tracked for a follow-up. Do not add new entries casually.
 BASELINE = {
-    # Traefik v3.7 cannot resolve urn:k8s:secret in plugin config (v3.8+);
-    # Gatus bypass tokens are embedded inside rule strings.
+    # Traefik v3.7 cannot resolve urn:k8s:secret in plugin config (v3.8+).
     "cluster/apps/networking/traefik/config/middlewares.yaml": {
         "SECRET_CROWDSEC_NGINX_BOUNCER_API_KEY",
         "SECRET_TURNSTILE_SECRET",
         "SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET",
-        "SECRET_GATUS_OIDC_AUTHENTICATED_BEARER_TOKEN",
-        "SECRET_GATUS_OIDC_ADMINS_BEARER_TOKEN",
-        "SECRET_GATUS_OIDC_PEOPLE_BEARER_TOKEN",
-        "SECRET_GATUS_OIDC_DOCUMENTS_BEARER_TOKEN",
-        "SECRET_GATUS_OIDC_HOME_BEARER_TOKEN",
-        "SECRET_GATUS_OIDC_MEDIA_BEARER_TOKEN",
-        "SECRET_GATUS_OIDC_FRIGATE_BEARER_TOKEN",
     },
     # Not deployed (not referenced from cluster/apps/networking/kustomization.yaml).
     "cluster/apps/networking/ingress-nginx/app/helm-release.yaml": {

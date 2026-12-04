@@ -94,14 +94,14 @@ server:
   disable_healthcheck: true
   headers:
     # frame-ancestors whitelist: allow embedding into Telegram Web only
-    csp_template: "default-src 'self'; base-uri 'self'; connect-src 'self'; frame-ancestors 'self' https://web.telegram.org https://webk.telegram.org https://webz.telegram.org; frame-src 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'nonce-${NONCE}'"
+    csp_template: "default-src 'self'; base-uri 'self'; connect-src 'self'; frame-ancestors 'self' https://web.telegram.org https://webk.telegram.org https://webz.telegram.org; frame-src 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'nonce-$${NONCE}'"
   buffers:
     read: 16384
     write: 4096
 notifier:
   disable_startup_check: true
   smtp:
-    address: 'smtp://${SMTP_HOST}:587'
+    address: 'smtp://${SMTP_HOST}:${SMTP_PORT}'
     timeout: '5s'
     username: '${SMTP_EMAIL}'
     password: '{{ env "SECRET_SMTP_PASSWORD" }}'

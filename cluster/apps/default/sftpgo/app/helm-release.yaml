@@ -146,6 +146,7 @@ spec:
                 memory: 256Mi
             env:
               TZ: ${TIMEZONE}
+              SFTPGO_SMTP__PORT: ${SMTP_PORT}
               # OIDC client secret overrides the empty value in config.json
               SFTPGO_HTTPD__BINDINGS__0__OIDC__CLIENT_SECRET:
                 valueFrom:
