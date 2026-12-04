@@ -28,7 +28,8 @@ if [ ! -d "${backup_dir}" ]; then
   exit 1
 fi
 
-mc alias set backup "${S3_ENDPOINT}" "${MINIO_ACCESS_KEY}" "${MINIO_SECRET_KEY}"
+# Keys on stdin: arguments are readable in the process list
+printf '%s\n%s\n' "${MINIO_ACCESS_KEY}" "${MINIO_SECRET_KEY}" | mc alias set backup "${S3_ENDPOINT}"
 mc mb --ignore-existing "backup/${S3_BUCKET}"
 
 echo "Uploading Frappe backups to ${remote}"
