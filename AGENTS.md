@@ -82,7 +82,8 @@ There are no SOPS files under `cluster/`, and secret values never go into this r
 
 ### Authelia OIDC client secrets
 
-- The client app owns its secret: the entry is `k8s/<namespace>/<app>/<key>` (clients with no consumer in this repository included).
+- A client secret read by an app here and by Authelia is `global/<APP>_OAUTH_CLIENT_SECRET`; for a client with no consumer in this repository
+  (configured in the app's UI or running elsewhere) it stays `k8s/<namespace>/<app>/<key>`.
 - Authelia reads client secrets from files: `client_secret: '{{ secret "/secrets/oidc/<KEY>" }}'`.
 - `/secrets/oidc` is the `authelia-oidc-clients` Secret. To add a client, add an item to `cluster/apps/security/authelia/oidc-clients.external-secret.yaml`
   that points at the same Bitwarden entry as the app, and reference the key in `configuration.yml`.
