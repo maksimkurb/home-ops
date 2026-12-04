@@ -75,6 +75,14 @@
   ],
   "packageRules": [
     {
+      // Merging a Flux update upgrades the live controllers.
+      "description": "Flux updates are always merged by hand",
+      "matchPackageNames": ["fluxcd/flux2"],
+      "groupName": null,
+      "automerge": false,
+      "prBodyNotes": ["Merging upgrades the running Flux. For a new minor version follow `docs/flux.md` first."]
+    },
+    {
       // A re-pushed tag cannot change what gets deployed once the digest is pinned.
       "description": "Pin every container image to a digest",
       "matchDatasources": ["docker"],
