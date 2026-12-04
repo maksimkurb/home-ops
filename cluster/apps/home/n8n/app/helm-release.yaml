@@ -59,12 +59,6 @@ spec:
         runAsGroup: 777
         fsGroup: 777
         fsGroupChangePolicy: "OnRootMismatch"
-    resources:
-      requests:
-        cpu: 1m
-        memory: 10Mi
-      limits:
-        memory: 500Mi
     controllers:
       n8n:
         annotations:
@@ -93,6 +87,12 @@ spec:
               repository: ghcr.io/maksimkurb/n8n-ffmpeg
               tag: 3.4.1@sha256:9d8f1e2c8f8b255133be299f70d4e45610beb366ff044e5f8d40f374df623e89
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
             env:
               TZ: "${TIMEZONE_FAILSAFE}"
               DB_TYPE: postgresdb
@@ -198,6 +198,12 @@ spec:
               repository: ghcr.io/maksimkurb/n8n-runners-ffmpeg
               tag: 3.4.1@sha256:335f29528484c9cd0f9223847a69ee1d1bcab65c9bfe375a641970c3fa797ec3
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 20m
+                memory: 200Mi
+              limits:
+                memory: 1Gi
             env:
               TZ: "${TIMEZONE_FAILSAFE}"
               GENERIC_TIMEZONE: "${TIMEZONE_FAILSAFE}"

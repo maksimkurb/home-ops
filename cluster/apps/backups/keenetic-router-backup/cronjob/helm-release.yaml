@@ -44,12 +44,6 @@ spec:
         type: persistentVolumeClaim
         globalMounts:
           - path: /data
-    resources:
-      requests:
-        cpu: 1m
-        memory: 10Mi
-      limits:
-        memory: 100Mi
     defaultPodOptions:
       securityContext:
         fsGroup: 777
@@ -71,6 +65,12 @@ spec:
               repository: ghcr.io/maksimkurb/keenetic-router-backup
               tag: "20261014092330@sha256:424afa0166408c1f625bd75954611872d488d5cb312096316688f89f8c1d372e"
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 1m
+                memory: 10Mi
+              limits:
+                memory: 100Mi
             env:
               TZ: "${TIMEZONE}"
               PYTHONUNBUFFERED: "1"
