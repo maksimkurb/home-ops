@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &appname external-secrets
+  namespace: flux-system
+spec:
+  targetNamespace: external-secrets
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *appname
+  interval: 30m
+  timeout: 15m
+  path: "./cluster/apps/external-secrets/external-secrets/app"
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-cluster
+  # Wait so that the CRDs exist before anything that depends on this applies stores
+  wait: true

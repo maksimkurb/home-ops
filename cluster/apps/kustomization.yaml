@@ -6,6 +6,7 @@ resources:
   - default
   - database
   - downloads
+  - external-secrets
   - files
   # - envrouter
   - flux-system
