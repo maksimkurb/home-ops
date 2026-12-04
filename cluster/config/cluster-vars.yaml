@@ -1,0 +1,68 @@
+# Non-credential values (domains, public IPs, e-mails) that Flux substitutes into manifests.
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: cluster-vars
+  namespace: flux-system
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden
+  target:
+    name: cluster-vars
+    creationPolicy: Owner
+    deletionPolicy: Retain
+  data:
+    - secretKey: INGRESS_DIRECT
+      remoteRef:
+        key: global/INGRESS_DIRECT
+    - secretKey: INGRESS_DEFAULT
+      remoteRef:
+        key: global/INGRESS_DEFAULT
+    - secretKey: SMTP_EMAIL
+      remoteRef:
+        key: global/SMTP_EMAIL
+    - secretKey: SECRET_CLOUDFLARE_EMAIL
+      remoteRef:
+        key: global/SECRET_CLOUDFLARE_EMAIL
+    - secretKey: SECRET_COTURN_PUBLIC_IP
+      remoteRef:
+        key: global/SECRET_COTURN_PUBLIC_IP
+    - secretKey: SECRET_CROWDSEC_WHITELISTED_IPS
+      remoteRef:
+        key: global/SECRET_CROWDSEC_WHITELISTED_IPS
+    - secretKey: SECRET_DOMAIN
+      remoteRef:
+        key: global/SECRET_DOMAIN
+    - secretKey: SECRET_EMAIL
+      remoteRef:
+        key: global/SECRET_EMAIL
+    - secretKey: SECRET_PARENTS_DOMAIN
+      remoteRef:
+        key: global/SECRET_PARENTS_DOMAIN
+    - secretKey: SECRET_PG_DOMAIN
+      remoteRef:
+        key: global/SECRET_PG_DOMAIN
+    - secretKey: SECRET_PRIVATE_DOMAIN
+      remoteRef:
+        key: global/SECRET_PRIVATE_DOMAIN
+    - secretKey: SECRET_PUBLIC_DOMAIN
+      remoteRef:
+        key: global/SECRET_PUBLIC_DOMAIN
+    - secretKey: SECRET_ROUTER_CLOUDFLARE_HOST
+      remoteRef:
+        key: global/SECRET_ROUTER_CLOUDFLARE_HOST
+    - secretKey: SECRET_ROUTER_OUTBOUND_HOST
+      remoteRef:
+        key: global/SECRET_ROUTER_OUTBOUND_HOST
+    - secretKey: SECRET_ROUTER_OUTBOUND_IP
+      remoteRef:
+        key: global/SECRET_ROUTER_OUTBOUND_IP
+    - secretKey: SECRET_UNIBOT_DOMAIN
+      remoteRef:
+        key: global/SECRET_UNIBOT_DOMAIN
+    - secretKey: SECRET_VPS_IPS
+      remoteRef:
+        key: global/SECRET_VPS_IPS
