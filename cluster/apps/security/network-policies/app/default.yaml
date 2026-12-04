@@ -31,6 +31,9 @@ spec:
         - matchLabels:
             "k8s:io.kubernetes.pod.namespace": default
             app.kubernetes.io/instance: frappe
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": default
+            app.kubernetes.io/instance: frappe-backup
       toPorts:
         - ports:
             - {port: "6379", protocol: TCP}
