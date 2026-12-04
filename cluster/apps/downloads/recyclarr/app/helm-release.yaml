@@ -40,7 +40,9 @@ spec:
             envFrom:
               - secretRef:
                   name: recyclarr
-            args: ["sync"]
+            # The image points the CLI at a long-running server. Without that
+            # variable each run starts its own temporary server.
+            args: ["env", "-u", "RECYCLARR_SERVER_URL", "recyclarr", "sync"]
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -48,8 +50,9 @@ spec:
             resources:
               requests:
                 cpu: 10m
-              limits:
                 memory: 128Mi
+              limits:
+                memory: 512Mi
         pod:
           restartPolicy: Never
           labels:
