@@ -17,6 +17,9 @@ rules:
     resources:
       - secrets
     resourceNames:
+      - default.cublyverse.homelab-pgsql.credentials.postgresql.acid.zalan.do
+      - default.frappe.homelab-pgsql.credentials.postgresql.acid.zalan.do
+      - default.snapotter.homelab-pgsql.credentials.postgresql.acid.zalan.do
       - firefly.homelab-pgsql.credentials.postgresql.acid.zalan.do
       - paperless.homelab-pgsql.credentials.postgresql.acid.zalan.do
       - sftpgo.homelab-pgsql.credentials.postgresql.acid.zalan.do
