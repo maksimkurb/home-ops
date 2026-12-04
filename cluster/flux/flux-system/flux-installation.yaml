@@ -16,3 +16,13 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-cluster
+  patches:
+    # The Namespace belongs to cluster/apps/flux-system; two owners would keep overwriting its labels.
+    - patch: |-
+        $patch: delete
+        apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: flux-system
+      target:
+        kind: Namespace
