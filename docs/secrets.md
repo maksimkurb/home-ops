@@ -8,6 +8,20 @@ Rotation classes are explained in [secrets-rotation.md](secrets-rotation.md). Th
 
 To add a secret: create the entry in Bitwarden with a note, add it to this catalog, and list it in the application's `ExternalSecret`.
 
+## Editing the Gatus Configuration
+
+Gatus's `config.yaml` is larger than one Bitwarden value, so it is stored base64-encoded in five entries
+(`k8s/monitoring/gatus-config/config.yaml.b64.0` to `.4`) that the `ExternalSecret` joins. To change it, take the current file,
+edit it outside the repository, and produce the new values:
+
+```sh
+base64 -w0 config.yaml | split -b 15000 -d -a 1 - part.
+```
+
+Paste `part.0` onwards into the entries with the same number (leave an entry holding only a newline if the file needs fewer parts),
+then delete the working files. A file that needs more than five parts also needs a new entry and an item in
+`cluster/apps/monitoring/gatus/app/external-secret.yaml`.
+
 ## Global
 
 | Name | Rotation | Note | Formerly |
