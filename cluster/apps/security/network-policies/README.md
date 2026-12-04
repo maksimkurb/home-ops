@@ -17,7 +17,8 @@ still in this folder, with explicit client lists. ntfy has no policy and is open
 to every pod.
 
 Services that only process what they are sent and keep no data, such as speech
-to text and text to speech (faster-whisper, silero-tts), carry no policy.
+to text and text to speech (faster-whisper, silero-tts), carry no policy. Neither does the
+Gatus status page.
 
 ## Egress
 
