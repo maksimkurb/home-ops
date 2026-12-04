@@ -18,9 +18,9 @@ edit it outside the repository, and produce the new values:
 base64 -w0 config.yaml | split -b 15000 -d -a 1 - part.
 ```
 
-Paste `part.0` onwards into the entries with the same number (leave an entry holding only a newline if the file needs fewer parts),
-then delete the working files. A file that needs more than five parts also needs a new entry and an item in
-`cluster/apps/monitoring/gatus/app/external-secret.yaml`.
+Paste `part.0` onwards into the entries with the same number, then delete the working files.
+If the number of parts changes, change the items and the template in
+`cluster/apps/monitoring/gatus/app/external-secret.yaml` too, and create entries for any new part.
 
 ## Global
 
