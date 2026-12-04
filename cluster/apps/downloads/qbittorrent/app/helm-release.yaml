@@ -34,6 +34,9 @@ spec:
             port: 50400
           bt:
             port: 50401
+          bt-udp:
+            port: 50401
+            protocol: UDP
         type: LoadBalancer
         loadBalancerIP: ${SVC_QBITTORRENT_ADDR}
         annotations:
