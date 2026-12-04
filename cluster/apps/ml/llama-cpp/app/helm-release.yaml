@@ -120,8 +120,7 @@ spec:
                   --host 0.0.0.0 \
                   --port 9931 \
                   --models-preset /config/models.ini \
-                  --models-max 2 \
-                  --api-key "$LLAMA_API_KEY"
+                  --models-max 2
             probes:
               readiness:
                 enabled: true

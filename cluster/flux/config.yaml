@@ -8,6 +8,10 @@ spec:
   interval: 10m
   path: ./cluster/config
   prune: true
+  retryInterval: 1m
+  dependsOn:
+    # cluster-vars is an ExternalSecret
+    - name: external-secrets
   sourceRef:
     kind: GitRepository
     name: flux-cluster

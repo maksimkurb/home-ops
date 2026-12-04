@@ -39,10 +39,15 @@ spec:
             image:
               repository: redis
               tag: 8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+            # The password goes to redis-server on stdin, so it is not visible in the process list
             command:
-              - "redis-server"
-              - "--requirepass"
-              - "$(REDIS_PASSWORD)"
+              - /bin/sh
+              - -c
+            args:
+              - |
+                exec redis-server - <<EOF
+                requirepass "$$REDIS_PASSWORD"
+                EOF
             env:
               REDIS_REPLICATION_MODE: master
             envFrom:
