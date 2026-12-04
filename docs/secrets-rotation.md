@@ -50,7 +50,7 @@ kubectl -n <namespace> annotate externalsecret <name> force-sync="$(date +%s)" -
 ```
 
 Pods with the Reloader annotation restart by themselves; others need `kubectl rollout restart`.
-OIDC client secrets live with the client application, and Authelia reads the same entry, so one change covers both.
+OIDC client secrets shared with an application are `global/` entries that Authelia reads too, so one change covers both.
 
 ## Safety Net
 
