@@ -95,13 +95,6 @@ Rotation classes are explained in [secrets-rotation.md](secrets-rotation.md).
 | `k8s/default/snapotter/DEFAULT_PASSWORD` | coord | SnapOtter: начальный пароль admin | cluster-secrets `SECRET_SNAPOTTER_DEFAULT_PASSWORD` |
 | `k8s/default/stirling-pdf/SECRET_STIRLING_PDF_ADMIN_PASSWORD` | coord | Stirling PDF: пароль администратора | default/stirling-pdf `SECRET_STIRLING_PDF_ADMIN_PASSWORD` |
 | `k8s/default/stirling-pdf/SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET` | coord | Stirling PDF: OIDC client secret в Authelia | default/stirling-pdf `SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET` |
-| `k8s/downloads/radarr-postgres/POSTGRES_DB` | dead | Приложение не развёрнуто (downloads/radarr-postgres) | `cluster/apps/downloads/radarr/app/postgres-secret.sops.yaml` |
-| `k8s/downloads/radarr-postgres/POSTGRES_HOST` | dead | Приложение не развёрнуто (downloads/radarr-postgres) | `cluster/apps/downloads/radarr/app/postgres-secret.sops.yaml` |
-| `k8s/downloads/radarr-postgres/POSTGRES_LOG_URL` | dead | Приложение не развёрнуто (downloads/radarr-postgres) | `cluster/apps/downloads/radarr/app/postgres-secret.sops.yaml` |
-| `k8s/downloads/radarr-postgres/POSTGRES_PASS` | dead | Приложение не развёрнуто (downloads/radarr-postgres) | `cluster/apps/downloads/radarr/app/postgres-secret.sops.yaml` |
-| `k8s/downloads/radarr-postgres/POSTGRES_PASSWORD` | dead | Приложение не развёрнуто (downloads/radarr-postgres) | `cluster/apps/downloads/radarr/app/postgres-secret.sops.yaml` |
-| `k8s/downloads/radarr-postgres/POSTGRES_URL` | dead | Приложение не развёрнуто (downloads/radarr-postgres) | `cluster/apps/downloads/radarr/app/postgres-secret.sops.yaml` |
-| `k8s/downloads/radarr-postgres/POSTGRES_USER` | dead | Приложение не развёрнуто (downloads/radarr-postgres) | `cluster/apps/downloads/radarr/app/postgres-secret.sops.yaml` |
 | `k8s/envrouter/envrouter/SECRET_ENVROUTER_OAUTH_CLIENT_SECRET` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
 | `k8s/envrouter/envrouter/api-token` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
 | `k8s/envrouter/envrouter/oidc-client-id` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
