@@ -110,12 +110,6 @@ spec:
         existingClaim: sftpgo-filehosting
         globalMounts:
           - path: /data/filehosting
-    resources:
-      requests:
-        cpu: 1m
-        memory: 10Mi
-      limits:
-        memory: 200Mi
     defaultPodOptions:
       securityContext:
         runAsUser: 777
@@ -144,6 +138,12 @@ spec:
             image:
               repository: ghcr.io/drakkan/sftpgo
               tag: v2.7.6-distroless-slim@sha256:483f4ff2e6b6c659b7ec5b4beaa11506665fde1a4528cdeb6b4f4b624c0fff6e
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
             env:
               TZ: ${TIMEZONE}
               # OIDC client secret overrides the empty value in config.json
