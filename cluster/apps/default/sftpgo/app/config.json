@@ -406,7 +406,6 @@
   },
   "smtp": {
     "host": "${SMTP_HOST}",
-    "port": 587,
     "from": "",
     "user": "${SMTP_EMAIL}",
     "password": "",

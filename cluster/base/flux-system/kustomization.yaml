@@ -4,3 +4,13 @@ kind: Kustomization
 resources:
   - gotk-components.yaml
 # - gotk-sync.yaml
+patches:
+  # Strict mode (default since kustomize-controller 1.9) fails on variables that
+  # some manifests reference but cluster-settings/cluster-secrets do not define.
+  - patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --feature-gates=StrictPostBuildSubstitutions=false
+    target:
+      kind: Deployment
+      name: kustomize-controller

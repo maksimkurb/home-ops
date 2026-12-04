@@ -38,7 +38,7 @@ spec:
               repository: ghcr.io/analogj/scrutiny
               tag: v0.10.0-web@sha256:1a3eb7802907e48c960c06b412592969efe5514b9c01b70fa634076f7e675adf
             env:
-              TZ: ${TZ}
+              TZ: ${TIMEZONE}
               SCRUTINY_WEB_INFLUXDB_HOST: localhost
               SCRUTINY_WEB_INFLUXDB_PORT: "8086"
               # ponytail: collector cron is */15; the default (0s) estimates the period from upload jitter

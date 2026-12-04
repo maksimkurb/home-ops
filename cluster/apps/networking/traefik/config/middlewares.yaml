@@ -84,7 +84,6 @@ spec:
         UsePkce: true
       Scopes: [openid, profile, email, groups]
       CallbackUri: /_gateway-oidc/callback
-      BypassAuthenticationRule: "Header(`Authorization`, `Bearer ${SECRET_GATUS_OIDC_AUTHENTICATED_BEARER_TOKEN}`)"
       Headers:
         - Name: Remote-User
           Value: "{{ .claims.preferred_username }}"
@@ -109,7 +108,6 @@ spec:
         UsePkce: true
       Scopes: [openid, profile, email, groups]
       CallbackUri: /_gateway-oidc/callback
-      BypassAuthenticationRule: "Header(`Authorization`, `Bearer ${SECRET_GATUS_OIDC_ADMINS_BEARER_TOKEN}`)"
       Headers:
         - {Name: Remote-User, Value: "{{ .claims.preferred_username }}"}
         - {Name: Remote-Name, Value: "{{ .claims.name }}"}
@@ -135,7 +133,6 @@ spec:
         UsePkce: true
       Scopes: [openid, profile, email, groups]
       CallbackUri: /_gateway-oidc/callback
-      BypassAuthenticationRule: "Header(`Authorization`, `Bearer ${SECRET_GATUS_OIDC_PEOPLE_BEARER_TOKEN}`)"
       Headers:
         - {Name: Remote-User, Value: "{{ .claims.preferred_username }}"}
         - {Name: Remote-Name, Value: "{{ .claims.name }}"}
@@ -161,7 +158,6 @@ spec:
         UsePkce: true
       Scopes: [openid, profile, email, groups]
       CallbackUri: /_gateway-oidc/callback
-      BypassAuthenticationRule: "Header(`Authorization`, `Bearer ${SECRET_GATUS_OIDC_DOCUMENTS_BEARER_TOKEN}`)"
       Headers:
         - {Name: Remote-User, Value: "{{ .claims.preferred_username }}"}
         - {Name: Remote-Name, Value: "{{ .claims.name }}"}
@@ -187,7 +183,6 @@ spec:
         UsePkce: true
       Scopes: [openid, profile, email, groups]
       CallbackUri: /_gateway-oidc/callback
-      BypassAuthenticationRule: "Header(`Authorization`, `Bearer ${SECRET_GATUS_OIDC_HOME_BEARER_TOKEN}`)"
       Headers:
         - {Name: Remote-User, Value: "{{ .claims.preferred_username }}"}
         - {Name: Remote-Name, Value: "{{ .claims.name }}"}
@@ -213,7 +208,6 @@ spec:
         UsePkce: true
       Scopes: [openid, profile, email, groups]
       CallbackUri: /_gateway-oidc/callback
-      BypassAuthenticationRule: "Header(`Authorization`, `Bearer ${SECRET_GATUS_OIDC_MEDIA_BEARER_TOKEN}`)"
       Headers:
         - {Name: Remote-User, Value: "{{ .claims.preferred_username }}"}
         - {Name: Remote-Name, Value: "{{ .claims.name }}"}
@@ -239,7 +233,6 @@ spec:
         UsePkce: true
       Scopes: [openid, profile, email, groups]
       CallbackUri: /_gateway-oidc/callback
-      BypassAuthenticationRule: "Header(`Authorization`, `Bearer ${SECRET_GATUS_OIDC_FRIGATE_BEARER_TOKEN}`)"
       Headers:
         - {Name: Remote-User, Value: "{{ .claims.preferred_username }}"}
         - {Name: Remote-Name, Value: "{{ .claims.name }}"}
