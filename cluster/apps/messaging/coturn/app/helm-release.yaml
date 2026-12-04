@@ -83,9 +83,11 @@ spec:
                 # Cilium forwards the LoadBalancer IP to this pod. Coturn
                 # allocates relay sockets on the pod IP, so map that actual
                 # relay address to the public WAN address in ICE candidates.
+                # The shared secret goes into a private copy of the config: arguments are readable in the process list
+                umask 077
+                { cat /etc/coturn/turnserver.conf; printf '\nstatic-auth-secret=%s\n' "$TURN_SHARED_SECRET"; } > /tmp/turnserver.conf
                 exec turnserver \
-                  -c /etc/coturn/turnserver.conf \
-                  --static-auth-secret="$TURN_SHARED_SECRET" \
+                  -c /tmp/turnserver.conf \
                   --external-ip="$TURN_PUBLIC_IP/$TURN_POD_IP"
             env:
               TZ: "${TIMEZONE}"
