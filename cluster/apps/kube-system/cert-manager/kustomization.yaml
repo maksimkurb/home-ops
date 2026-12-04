@@ -4,4 +4,3 @@ kind: Kustomization
 resources:
   - dashboard
   - prometheus-rule.yaml
-  - helm-release.yaml

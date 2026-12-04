@@ -6,6 +6,7 @@ resources:
   - ./database.yaml
   - ./default.yaml
   - ./downloads.yaml
+  - ./external-secrets.yaml
   - ./finances.yaml
   - ./flux-system.yaml
   - ./home.yaml

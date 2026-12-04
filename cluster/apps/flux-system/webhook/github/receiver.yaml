@@ -40,3 +40,15 @@ spec:
       kind: Kustomization
       name: crds-kube-prometheus-stack
       namespace: flux-system
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      name: external-secrets
+      namespace: flux-system
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      name: secrets-cert-manager
+      namespace: flux-system
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      name: bitwarden-store
+      namespace: flux-system
