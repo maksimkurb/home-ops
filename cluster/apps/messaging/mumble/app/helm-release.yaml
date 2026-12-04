@@ -47,12 +47,6 @@ spec:
         fsGroup: 777
         seccompProfile:
           type: RuntimeDefault
-    resources:
-      requests:
-        cpu: 1m
-        memory: 10Mi
-      limits:
-        memory: 500Mi
     controllers:
       main:
         annotations:
@@ -63,6 +57,12 @@ spec:
               repository: docker.io/mumblevoip/mumble-server
               tag: v1.6.870-4@sha256:5129662d9cbe0bc83bca152056cb9c337f592a2ad9e87fa0ea7844b4efb3d5b7
               pullPolicy: IfNotPresent
+            resources:
+              requests:
+                cpu: 150m
+                memory: 64Mi
+              limits:
+                memory: 500Mi
             env:
               TZ: "${TIMEZONE}"
               # MUMBLE_CONFIG_DB_DRIVER: postgresql
