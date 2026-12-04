@@ -188,6 +188,10 @@ spec:
         hosts:
           - vmalert.${SECRET_PRIVATE_DOMAIN}
       spec:
+        # LogsQL rules belong to the second vmalert in log-alerts.yaml.
+        ruleSelector:
+          matchExpressions:
+            - {key: vmalert, operator: NotIn, values: [logs]}
         podMetadata:
           labels:
             access.home/victoria-logs: 'true'
