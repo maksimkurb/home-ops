@@ -4,4 +4,4 @@ kind: Kustomization
 resources:
   - helm-release.yaml
   - data-pvc.yaml
-  - secret.sops.yaml
+  - external-secret.yaml

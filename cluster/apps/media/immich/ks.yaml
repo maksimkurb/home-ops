@@ -18,10 +18,6 @@ spec:
     kind: GitRepository
     name: flux-cluster
   wait: false
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
   dependsOn:
     - name: immich-redis
   postBuild:
@@ -31,7 +27,7 @@ spec:
       - kind: ConfigMap
         name: cluster-settings
       - kind: Secret
-        name: cluster-secrets
+        name: cluster-vars
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -52,10 +48,6 @@ spec:
     kind: GitRepository
     name: flux-cluster
   wait: false
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
   postBuild:
     substitute:
       APP: *appname
@@ -63,4 +55,4 @@ spec:
       - kind: ConfigMap
         name: cluster-settings
       - kind: Secret
-        name: cluster-secrets
+        name: cluster-vars
