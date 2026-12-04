@@ -14,8 +14,8 @@ This repository is the source of truth for a home infrastructure GitOps setup.
 - Services live under `cluster/apps/<namespace>/<app>/`.
 - Namespace parent files, for example `cluster/apps/default/kustomization.yaml`, include each app `ks.yaml`.
 - Each `ks.yaml` is a Flux `Kustomization` that points at the app folder, usually `./cluster/apps/<namespace>/<app>/app`.
-- `ks.yaml` normally enables SOPS decryption and injects `cluster-settings` plus `cluster-secrets` with `postBuild.substituteFrom`.
-- App folders usually contain `app/kustomization.yaml`, `app/helm-release.yaml`, and optional PVC, ConfigMap, certificate, dashboard, or non-secret config files.
+- `ks.yaml` normally injects `cluster-settings` plus `cluster-vars` with `postBuild.substituteFrom`.
+- App folders usually contain `app/kustomization.yaml`, `app/helm-release.yaml`, and optional PVC, ConfigMap, certificate, dashboard, `ExternalSecret`, or non-secret config files.
 - Prefer the existing bjw-s `app-template` HelmRelease pattern before adding new chart structure.
 - When a namespace uses an `oidc-*` Traefik middleware, add `<namespace>/oidc.yaml` containing its `authelia-chain-<namespace>` Flux Kustomization,
   include it from that namespace's `kustomization.yaml`, and register every protected domain's `https://<domain>/_gateway-oidc/callback` URI in Authelia's `traefik` client.
@@ -51,43 +51,51 @@ This repository is the source of truth for a home infrastructure GitOps setup.
 - Add new database users and databases in `cluster/apps/database/zalando/postgres-cluster.yaml`.
 - Cross-namespace credential secrets follow `{username}.homelab-pgsql.credentials.postgresql.acid.zalan.do`.
 
-## Credentials From cluster-secrets
+## Secrets
 
-Flux substitution pastes `${SECRET_*}` values into the resource that references them, so a credential inlined into a HelmRelease, ConfigMap or Middleware is readable by anyone who can read that object.
+Kubernetes secrets live in Bitwarden Secrets Manager and reach the cluster through External Secrets Operator (`cluster/secrets/`).
+There are no SOPS files under `cluster/`, and secret values never go into this repository.
 
-- Only non-credential values (domains, public IPs, e-mails; see `ALLOWED` in `scripts/check-secret-substitution.py`) may be substituted directly.
-- Render credentials into a plain `kind: Secret` in the app directory whose `stringData` values are only `${SECRET_*}` placeholders, listed in the app
-  `kustomization.yaml`. Any file name works; `cluster-secrets.yaml` / `<app>-cluster-secrets` is the usual convention.
-- Reference it with `secretKeyRef`/`envFrom`, or with the app's own env expansion (Authelia `{{ env "..." }}`, CrowdSec `$${VAR}`, Homepage `{{HOMEPAGE_VAR_*}}`, sftpgo `SFTPGO_*` overrides, ESS `configSecret`).
-- The `check-secret-substitution` pre-commit hook enforces this.
+- Entry names: `global/<NAME>` for a value used in more than one place, `k8s/<namespace>/<app>/<key>` for a value of one app,
+  `archive/<key>` for a value nothing references. Names are unique within the project.
+- An app declares an `ExternalSecret` in its directory (`external-secret.yaml` or `<name>.external-secret.yaml`) that lists each key
+  and reads it from the `ClusterSecretStore/bitwarden`. Never pull a whole group.
+- Ask the user to create new entries in Bitwarden: give the exact name, a description for the note, and how to generate the value.
+  Add the entry to `docs/secrets.md` with its rotation class (`docs/secrets-rotation.md`).
+- A value shared between apps is one `global/` entry referenced by each app's `ExternalSecret`, never a copy.
+
+### Credentials stay out of non-Secret objects
+
+- `postBuild` substitution is for non-credential values only. `ConfigMap/cluster-settings` is in this repository;
+  `Secret/cluster-vars` (`cluster/config/cluster-vars.yaml`) holds domains, public IPs and e-mails from Bitwarden. Never add a credential to it.
+- Pass credentials with `secretKeyRef`/`envFrom`, or through the app's own env expansion (Authelia `{{ env "..." }}`, CrowdSec `$${VAR}`,
+  Homepage `{{HOMEPAGE_VAR_*}}`, sftpgo `SFTPGO_*` overrides, ESS `configSecret`). Not as command line arguments, not inside ConfigMaps.
+- Prefer environment variables to files with embedded secrets. Where only a file works, keep the whole file in a Secret.
+- Traefik middlewares reference `urn:k8s:secret:<secret>:<key>` of a Secret in the middleware's namespace.
+- The `check-secret-substitution` pre-commit hook enforces the substitution rules.
+
+### Database passwords
+
+- The Postgres operator generates them; they are not copied to Bitwarden.
+- An app outside namespace `database` reads them with an `ExternalSecret` item that uses `sourceRef.storeRef` of the namespace's `SecretStore/postgres`.
+  `cluster/apps/<namespace>/postgres-reader.yaml` grants `get` on the named operator Secrets only: add the new role to `resourceNames` there.
 
 ### Authelia OIDC client secrets
 
-- The client app owns its secret: it lives in the app's own SOPS Secret under `SECRET_<APP>_OAUTH_CLIENT_SECRET`,
-  and the app maps it onto whatever env var it reads with `secretKeyRef` (or kubelet `$(VAR)` expansion inside a larger value, with `dependsOn`).
-- Clients with no consumer in this repo (configured in the app's UI or running elsewhere) keep the key in `cluster-secrets`.
-- Authelia reads client secrets from files: `client_secret: '{{ secret "/secrets/oidc/<KEY>" }}'`, where `<KEY>` is the full key name.
-- `/secrets/oidc` is the `authelia-oidc-clients` Secret (`cluster/apps/security/authelia/oidc-clients.sops.yaml`), a generated mirror.
-  `scripts/sync-authelia-oidc-secrets.py` collects every `SECRET_*_OAUTH_CLIENT_SECRET` key from `cluster/**/*.sops.yaml` and fails on conflicting values.
-- To add or rotate a client: change the key in the app's SOPS Secret, reference `/secrets/oidc/<KEY>` in `configuration.yml`,
-  and ask the user to run the script (it decrypts SOPS, so agents must not run it).
+- The client app owns its secret: the entry is `k8s/<namespace>/<app>/<key>` (clients with no consumer in this repository included).
+- Authelia reads client secrets from files: `client_secret: '{{ secret "/secrets/oidc/<KEY>" }}'`.
+- `/secrets/oidc` is the `authelia-oidc-clients` Secret. To add a client, add an item to `cluster/apps/security/authelia/oidc-clients.external-secret.yaml`
+  that points at the same Bitwarden entry as the app, and reference the key in `configuration.yml`.
 
-### Credentials shared between apps
+## Secret Access Rules
 
-- When two apps share a credential (an API token between a service in `default` and one in `ml`), keep a copy in each app's own SOPS Secret.
-- Add a comment next to each copy naming the other file, so a rotation updates both.
-
-## SOPS Rules
-
-AI agents may create a new plaintext `*.sops.*` file when the path does not exist, so the user can encrypt it. Existing encrypted SOPS files are off limits.
-
-- Never run `sops -d`, `sops edit`, or equivalent decrypt/edit commands.
-- Do not read secret values from anywhere else either: `.decrypted~*` files, `kubectl get secret -o yaml|json`, or recursive searches that reach them (use `git grep`).
+- Do not read secret values: no `kubectl get secret -o yaml|json`, no reading them through the External Secrets bridge or the Bitwarden CLI,
+  no `.decrypted~*` files, no recursive searches that reach them (use `git grep`).
 - The one exception: when the user explicitly allows it for the task, use `scripts/secret-env` so a command gets the values in its environment and they are never printed.
-  `--keys` lists key names without decrypting. Do not echo, transform or write the values anywhere.
-- Never read or modify an existing encrypted file matching `*.sops.yaml`, `*.sops.yml`, `*.sops.json`, `*.sops.toml`, or `*.sops.conf`.
-- Before creating a plaintext SOPS-named file, confirm the path does not exist. Write it only once; leave encryption to the user.
-- If a change to an existing encrypted secret is needed, leave it untouched and print the exact cleartext YAML, TOML, JSON, or key-value snippet for the user to apply manually.
+  `--keys` lists key names without values. Do not echo, transform or write the values anywhere.
+- SOPS remains only for Ansible (`provision/`). Never run `sops -d`, `sops edit`, or equivalent, and never read or modify an existing encrypted `*.sops.*` file.
+  A new plaintext `*.sops.*` file may be created when the path does not exist, written once, for the user to encrypt;
+  for changes to existing ones print the exact snippet for the user to apply.
 - Never commit decrypted temporary files such as `.decrypted~*` or `*.sops.tmp.*`
 - While such a file exists, Claude Code (`.claude/settings.json`) and OpenCode (`.opencode/plugins/`) refuse prompts and tool calls in this repo.
   Ask the user to delete it; do not delete it or work around the block yourself.

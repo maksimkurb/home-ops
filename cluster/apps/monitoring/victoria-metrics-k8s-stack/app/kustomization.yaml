@@ -6,7 +6,7 @@ resources:
   # - alertmanagerconfig.yaml
   - helm-release.yaml
   - network-policy.yaml
-  - alertmanager-secret.sops.yaml
-  - grafana-secret.sops.yaml
+  - alertmanager-secret.external-secret.yaml
+  - grafana-secret.external-secret.yaml
   - pve-node-exporter.yaml
   - log-alerts.yaml
