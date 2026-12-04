@@ -47,12 +47,6 @@ spec:
         fsGroup: 777
         seccompProfile:
           type: RuntimeDefault
-    resources:
-      requests:
-        cpu: 150m
-        memory: 10Mi
-      limits:
-        memory: 500Mi
     controllers:
       main:
         annotations:
@@ -71,6 +65,12 @@ spec:
             envFrom:
               - secretRef:
                   name: ${APP}-secret
+            resources:
+              requests:
+                cpu: 150m
+                memory: 64Mi
+              limits:
+                memory: 500Mi
     service:
       main:
         controller: main
