@@ -28,7 +28,6 @@ access_control:
     - domain:
         - "hubble.${SECRET_PRIVATE_DOMAIN}"
         - "traefik.${SECRET_PUBLIC_DOMAIN}"
-        - "capacitor.${SECRET_PRIVATE_DOMAIN}"
         - "scrutiny.${SECRET_PRIVATE_DOMAIN}"
         - "vmagent.${SECRET_PRIVATE_DOMAIN}"
         - "vmsingle.${SECRET_PRIVATE_DOMAIN}"
@@ -299,7 +298,6 @@ identity_providers:
         scopes: [openid, profile, email, groups]
         redirect_uris:
           - https://alertmanager.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
-          - https://capacitor.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://echo-server-auth.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://echo-server-auth.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://frigate.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
