@@ -6,6 +6,7 @@ resources:
   - cilium-charts.yaml
   # - bitnami-charts.yaml
   - containeroo-charts.yaml
+  - external-secrets-charts.yaml
   - crowdsec-charts.yaml
   - external-dns-charts.yaml
   - ingress-nginx-charts.yaml
