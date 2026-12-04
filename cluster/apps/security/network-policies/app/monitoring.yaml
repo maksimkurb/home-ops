@@ -195,6 +195,9 @@ spec:
         - matchLabels:
             "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": ml
+            app.kubernetes.io/name: hermes
       toPorts:
         - ports:
             - {port: "8080", protocol: TCP}
