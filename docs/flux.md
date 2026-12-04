@@ -109,7 +109,7 @@ The top-level Flux Kustomizations under `cluster/flux/` apply the cluster in thi
 
 ```text
 charts -> config -> crds -> core -> apps
-charts -> crds -> secrets-cert-manager -> external-secrets
+charts -> crds -> secrets-cert-manager -> external-secrets -> bitwarden-store
 ```
 
 - `charts` applies HelmRepository resources from `cluster/charts`.
@@ -119,6 +119,7 @@ charts -> crds -> secrets-cert-manager -> external-secrets
 - `apps` waits for `core`, then applies `cluster/apps`.
 - `secrets-cert-manager` waits for `charts`, `crds`, and `crds-kube-prometheus-stack`, then installs cert-manager from `cluster/secrets/cert-manager`.
 - `external-secrets` waits for `charts` and `secrets-cert-manager`, then installs External Secrets Operator and the Bitwarden bridge from `cluster/secrets/external-secrets`.
+- `bitwarden-store` waits for `external-secrets`, then applies the `ClusterSecretStore/bitwarden` from `cluster/secrets/bitwarden-store`. It is not ready until the access token exists.
 
 `core` and `apps` both use `postBuild.substituteFrom` with:
 
