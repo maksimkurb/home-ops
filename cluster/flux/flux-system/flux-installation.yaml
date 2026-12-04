@@ -1,0 +1,28 @@
+---
+# Flux manages its own controllers from the manifests committed in this repository.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: flux-installation
+  namespace: flux-system
+spec:
+  interval: 1h
+  retryInterval: 2m
+  timeout: 10m
+  path: ./cluster/base/flux-system
+  # A bad commit must never delete the controllers, or CRDs together with every object of them.
+  prune: false
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-cluster
+  patches:
+    # The Namespace belongs to cluster/apps/flux-system; two owners would keep overwriting its labels.
+    - patch: |-
+        $patch: delete
+        apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: flux-system
+      target:
+        kind: Namespace
