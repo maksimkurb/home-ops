@@ -125,7 +125,7 @@ spec:
               DEFAULT_PASSWORD:
                 valueFrom:
                   secretKeyRef:
-                    name: snapotter-cluster-secrets
+                    name: snapotter-bitwarden
                     key: SECRET_SNAPOTTER_DEFAULT_PASSWORD
               POSTGRES_USER:
                 valueFrom:
@@ -144,7 +144,7 @@ spec:
               COOKIE_SECRET:
                 valueFrom:
                   secretKeyRef:
-                    name: snapotter-cluster-secrets
+                    name: snapotter-bitwarden
                     key: SECRET_SNAPOTTER_COOKIE_SECRET
               OIDC_ENABLED: "true"
               OIDC_ISSUER_URL: https://auth.${SECRET_PUBLIC_DOMAIN}
