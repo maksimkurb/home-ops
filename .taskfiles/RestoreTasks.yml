@@ -26,7 +26,7 @@ tasks:
       APP:
         sh: kubectl -n {{.NAMESPACE}} get pvc {{.PVC}} -o jsonpath='{.metadata.labels.app\.kubernetes\.io\/name}'
       KOPIA_PASSWORD:
-        sh: sops -d cluster/config/cluster-secrets.sops.yaml | grep SECRET_KOPIA_REPO_PASSWORD | awk '{print $2}'
+        sh: kubectl -n default get secret kopia-cluster-secrets -o jsonpath='{.data.SECRET_KOPIA_REPO_PASSWORD}' | base64 -d
     preconditions:
       - sh: kubectl -n {{.NAMESPACE}} get pvc {{.PVC}}
         msg: "Error: pvc/{{.PVC}} in namespace/{{.NAMESPACE}} not found"

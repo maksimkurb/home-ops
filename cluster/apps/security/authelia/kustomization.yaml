@@ -3,10 +3,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: security
 resources:
-  - keys.sops.yaml
-  - secret.sops.yaml
-  - cluster-secrets.yaml
-  - oidc-clients.sops.yaml
+  - keys.external-secret.yaml
+  - external-secret.yaml
+  - shared.external-secret.yaml
+  - oidc-clients.external-secret.yaml
   - middleware.yaml
   - helm-release.yaml
 configMapGenerator:

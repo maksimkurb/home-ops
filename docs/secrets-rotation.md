@@ -43,7 +43,7 @@ rotation); the operator issues a new password and applications pick it up throug
 
 ## How a Change Reaches an Application
 
-External Secrets refreshes within `refreshInterval` (1h). To apply at once:
+External Secrets refreshes within `refreshInterval` (6h; 1h for `cluster-vars` and Traefik). To apply at once:
 
 ```sh
 kubectl -n <namespace> annotate externalsecret <name> force-sync="$(date +%s)" --overwrite

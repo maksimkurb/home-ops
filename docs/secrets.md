@@ -4,7 +4,9 @@ Every secret in the Bitwarden Secrets Manager project, with the note stored next
 
 Names: `global/<NAME>` is used in more than one place; `k8s/<namespace>/<app>/<key>` belongs to one app; `archive/<key>` is referenced nowhere.
 
-Rotation classes are explained in [secrets-rotation.md](secrets-rotation.md).
+Rotation classes are explained in [secrets-rotation.md](secrets-rotation.md). The Formerly column names the SOPS source the entry was copied from.
+
+To add a secret: create the entry in Bitwarden with a note, add it to this catalog, and list it in the application's `ExternalSecret`.
 
 ## Global
 
@@ -276,6 +278,8 @@ Rotation classes are explained in [secrets-rotation.md](secrets-rotation.md).
 ## Database Passwords
 
 Not stored in Bitwarden: the Postgres operator generates them, and applications read its Secret in namespace `database`.
+Connection strings that embed a password (Vaultwarden `DATABASE_URL`, Home Assistant `HASS_POSTGRESQL_CONNECTION_STRING`,
+the Grafana PostgreSQL datasource, Plik's configuration) are Bitwarden entries and must be updated by hand when that password changes.
 
 | Consumer | Role |
 |---|---|

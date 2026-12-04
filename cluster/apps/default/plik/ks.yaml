@@ -20,10 +20,6 @@ spec:
     kind: GitRepository
     name: flux-cluster
   wait: false
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
   postBuild:
     substitute:
       APP: *appname
@@ -31,4 +27,4 @@ spec:
       - kind: ConfigMap
         name: cluster-settings
       - kind: Secret
-        name: cluster-secrets
+        name: cluster-vars

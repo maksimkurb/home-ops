@@ -4,6 +4,6 @@ kind: Kustomization
 resources:
   - route.yaml
   - configmap.yaml
-  - secret.sops.yaml
+  - external-secret.yaml
   - rbac.yaml
   - helm-release.yaml
