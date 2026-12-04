@@ -15,9 +15,18 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `global/AUTHELIA_REDIS_PASSWORD` | auto | Пароль Redis для Authelia: задаётся Redis и используется Authelia | security/authelia-redis `REDIS_PASSWORD`, security/authelia `SECRET_REDIS_PASSWORD` |
 | `global/COTURN_KEY` | coord | Общий секрет TURN: coturn и Matrix (ESS) | cluster-secrets `SECRET_COTURN_KEY` |
 | `global/CROWDSEC_BOUNCER_API_KEY` | coord | API-ключ bouncer CrowdSec: Traefik и LAPI | cluster-secrets `SECRET_CROWDSEC_NGINX_BOUNCER_API_KEY` |
+| `global/CROWDSEC_WEB_UI_OAUTH_CLIENT_SECRET` | coord | CrowdSec Web UI: OIDC client secret в Authelia. Общий для приложения и Authelia | security/crowdsec-web-ui-secret `SECRET_CROWDSEC_WEB_UI_OAUTH_CLIENT_SECRET`, затем `k8s/security/crowdsec-web-ui-secret/SECRET_CROWDSEC_WEB_UI_OAUTH_CLIENT_SECRET` |
+| `global/CUBLYVERSE_OAUTH_CLIENT_SECRET` | coord | Cublyverse: OIDC client secret в Authelia. Общий для приложения и Authelia | default/cublyverse-secret `SECRET_CUBLYVERSE_OAUTH_CLIENT_SECRET`, затем `k8s/default/cublyverse-secret/SECRET_CUBLYVERSE_OAUTH_CLIENT_SECRET` |
+| `global/EASYPLANE_OAUTH_CLIENT_SECRET` | coord | Easyplane: OIDC client secret в Authelia. Общий для приложения и Authelia | networking/easyplane-secret `SECRET_EASYPLANE_OAUTH_CLIENT_SECRET`, затем `k8s/networking/easyplane-secret/SECRET_EASYPLANE_OAUTH_CLIENT_SECRET` |
+| `global/GRAFANA_OAUTH_CLIENT_SECRET` | coord | Grafana: OIDC client secret в Authelia. Общий для приложения и Authelia | monitoring/grafana-env-secret `SECRET_GRAFANA_OAUTH_CLIENT_SECRET`, затем `k8s/monitoring/grafana-env-secret/SECRET_GRAFANA_OAUTH_CLIENT_SECRET` |
+| `global/GRIST_OAUTH_CLIENT_SECRET` | coord | Grist: OIDC client secret в Authelia. Общий для приложения и Authelia | default/grist-env `SECRET_GRIST_OAUTH_CLIENT_SECRET`, затем `k8s/default/grist-env/SECRET_GRIST_OAUTH_CLIENT_SECRET` |
+| `global/HOMARR_OAUTH_CLIENT_SECRET` | coord | Homarr: OIDC client secret в Authelia. Общий для приложения и Authelia | home/homarr-secret `SECRET_HOMARR_OAUTH_CLIENT_SECRET`, затем `k8s/home/homarr-secret/SECRET_HOMARR_OAUTH_CLIENT_SECRET` |
 | `global/INGRESS_DEFAULT` | config | Цель DNS по умолчанию для публичных сервисов (не пароль, подставляется в манифесты Flux) | cluster-secrets `INGRESS_DEFAULT` |
 | `global/INGRESS_DIRECT` | config | Цель DNS для прямого входящего трафика (не пароль, подставляется в манифесты Flux) | cluster-secrets `INGRESS_DIRECT` |
 | `global/JELLYFIN_API_KEY` | external | API-ключ Jellyfin: Homepage и Hermes | cluster-secrets `SECRET_HOMEPAGE_JELLYFIN_API_KEY` |
+| `global/MCPHUB_OAUTH_CLIENT_SECRET` | coord | MCPHub: OIDC client secret в Authelia. Общий для приложения и Authelia | ml/mcphub `SECRET_MCPHUB_OAUTH_CLIENT_SECRET`, затем `k8s/ml/mcphub/SECRET_MCPHUB_OAUTH_CLIENT_SECRET` |
+| `global/PAPERLESS_OAUTH_CLIENT_SECRET` | coord | Paperless: OIDC client secret в Authelia. Общий для приложения и Authelia | default/paperless `SECRET_PAPERLESS_OAUTH_CLIENT_SECRET`, затем `k8s/default/paperless/SECRET_PAPERLESS_OAUTH_CLIENT_SECRET` |
+| `global/PLIK_OAUTH_CLIENT_SECRET` | coord | Plik: OIDC client secret в Authelia. Общий для приложения и Authelia | default/plik `SECRET_PLIK_OAUTH_CLIENT_SECRET`, затем `k8s/default/plik/SECRET_PLIK_OAUTH_CLIENT_SECRET` |
 | `global/PROWLARR_API_KEY` | coord | API-ключ Prowlarr. Задаётся самому Prowlarr и используется Homepage и Hermes | downloads/prowlarr `PROWLARR__AUTH__APIKEY`, cluster-secrets `SECRET_HOMEPAGE_PROWLARR_API_KEY` |
 | `global/QBITTORRENT_PASSWORD` | coord | Пароль qBittorrent: Homepage и Hermes | cluster-secrets `SECRET_HOMEPAGE_QBITTORRENT_PASSWORD` |
 | `global/QBITTORRENT_USERNAME` | config | Логин qBittorrent: Homepage и Hermes | cluster-secrets `SECRET_HOMEPAGE_QBITTORRENT_USERNAME` |
@@ -37,9 +46,13 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `global/SECRET_UNIBOT_DOMAIN` | config | Домен Unibot (OIDC-клиент вне кластера) (не пароль, подставляется в манифесты Flux) | cluster-secrets `SECRET_UNIBOT_DOMAIN` |
 | `global/SECRET_VPS_IPS` | config | Публичные IP VPS (не пароль, подставляется в манифесты Flux) | cluster-secrets `SECRET_VPS_IPS` |
 | `global/SEERR_API_KEY` | external | API-ключ Seerr: Homepage и Hermes | cluster-secrets `SECRET_HOMEPAGE_JELLYSEERR_API_KEY` |
+| `global/SFTPGO_OAUTH_CLIENT_SECRET` | coord | SFTPGo: OIDC client secret в Authelia. Общий для приложения и Authelia | default/sftpgo `SECRET_SFTPGO_OAUTH_CLIENT_SECRET`, затем `k8s/default/sftpgo/SECRET_SFTPGO_OAUTH_CLIENT_SECRET` |
 | `global/SMTP_EMAIL` | config | Адрес отправителя SMTP (не пароль, подставляется в манифесты Flux) | cluster-secrets `SMTP_EMAIL` |
 | `global/SMTP_PASSWORD` | external | Пароль SMTP: Authelia, Firefly III, SFTPGo, Vaultwarden | cluster-secrets `SECRET_SMTP_PASSWORD` |
+| `global/SNAPOTTER_OAUTH_CLIENT_SECRET` | coord | SnapOtter: OIDC client secret в Authelia. Общий для приложения и Authelia | default/snapotter-secret `SECRET_SNAPOTTER_OAUTH_CLIENT_SECRET`, затем `k8s/default/snapotter-secret/SECRET_SNAPOTTER_OAUTH_CLIENT_SECRET` |
 | `global/SONARR_API_KEY` | coord | API-ключ Sonarr. Задаётся самому Sonarr и используется Recyclarr, Homepage и Hermes | downloads/sonarr `SONARR__AUTH__APIKEY`, downloads/recyclarr `SONARR_APIKEY`, cluster-secrets `SECRET_HOMEPAGE_SONARR_API_KEY` |
+| `global/STIRLING_PDF_OAUTH_CLIENT_SECRET` | coord | Stirling PDF: OIDC client secret в Authelia. Общий для приложения и Authelia | default/stirling-pdf `SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET`, затем `k8s/default/stirling-pdf/SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET` |
+| `global/WALLOS_OAUTH_CLIENT_SECRET` | coord | Wallos: OIDC client secret в Authelia. Общий для приложения и Authelia | finances/wallos-secret `SECRET_WALLOS_OAUTH_CLIENT_SECRET`, затем `k8s/finances/wallos-secret/SECRET_WALLOS_OAUTH_CLIENT_SECRET` |
 
 ## Applications
 
@@ -51,7 +64,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/database/zalando-s3/AWS_SECRET_ACCESS_KEY` | coord | MinIO: secret key для WAL-архивов PostgreSQL | database/zalando-s3 `AWS_SECRET_ACCESS_KEY` |
 | `k8s/database/zalando/MINIO_ACCESS_KEY` | coord | MinIO: access key для логических бэкапов PostgreSQL | cluster-secrets `SECRET_MINIO_ACCESS_KEY` |
 | `k8s/database/zalando/MINIO_SECRET_KEY` | coord | MinIO: secret key для логических бэкапов PostgreSQL | cluster-secrets `SECRET_MINIO_SECRET_KEY` |
-| `k8s/default/cublyverse-secret/SECRET_CUBLYVERSE_OAUTH_CLIENT_SECRET` | coord | Cublyverse: OIDC client secret в Authelia | default/cublyverse-secret `SECRET_CUBLYVERSE_OAUTH_CLIENT_SECRET` |
 | `k8s/default/cublyverse-secret/TELEGRAM_BOT_TOKEN` | external | Cublyverse: токен Telegram-бота (BotFather) | default/cublyverse-secret `TELEGRAM_BOT_TOKEN` |
 | `k8s/default/firefly-iii-cron/STATIC_CRON_TOKEN` | auto | Firefly III: токен для запуска cron по HTTP | default/firefly-iii-cron `STATIC_CRON_TOKEN` |
 | `k8s/default/firefly-iii-env/APP_KEY` | data | Firefly III: APP_KEY, ключ шифрования данных. Смена ломает зашифрованные данные | default/firefly-iii-env `APP_KEY` |
@@ -65,7 +77,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/default/grist-env/GRIST_DOCS_MINIO_ACCESS_KEY` | coord | Grist: access key MinIO для документов | default/grist-env `GRIST_DOCS_MINIO_ACCESS_KEY` |
 | `k8s/default/grist-env/GRIST_DOCS_MINIO_SECRET_KEY` | coord | Grist: secret key MinIO для документов | default/grist-env `GRIST_DOCS_MINIO_SECRET_KEY` |
 | `k8s/default/grist-env/GRIST_SESSION_SECRET` | auto | Grist: секрет подписи сессий | default/grist-env `GRIST_SESSION_SECRET` |
-| `k8s/default/grist-env/SECRET_GRIST_OAUTH_CLIENT_SECRET` | coord | Grist: OIDC client secret в Authelia | default/grist-env `SECRET_GRIST_OAUTH_CLIENT_SECRET` |
 | `k8s/default/homepage/OPENWEATHERMAP_API_KEY` | external | Homepage: ключ OpenWeatherMap | cluster-secrets `SECRET_HOMEPAGE_OPENWEATHERMAP_API_KEY` |
 | `k8s/default/homepage/PAPERLESSNGX_API_KEY` | external | Homepage: API-токен Paperless | cluster-secrets `SECRET_HOMEPAGE_PAPERLESSNGX_API_KEY` |
 | `k8s/default/kopia-repository/repository.config` | coord | Kopia: конфиг подключения к репозиторию бэкапов | default/kopia-repository `repository.config` |
@@ -77,26 +88,21 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/default/paperless/PAPERLESS_ADMIN_PASSWORD` | coord | Paperless: начальный пароль администратора | default/paperless `PAPERLESS_ADMIN_PASSWORD` |
 | `k8s/default/paperless/PAPERLESS_ADMIN_USER` | config | Paperless: логин администратора | default/paperless `PAPERLESS_ADMIN_USER` |
 | `k8s/default/paperless/PAPERLESS_SECRET_KEY` | auto | Paperless: Django secret key, смена разлогинит всех | default/paperless `PAPERLESS_SECRET_KEY` |
-| `k8s/default/paperless/SECRET_PAPERLESS_OAUTH_CLIENT_SECRET` | coord | Paperless: OIDC client secret в Authelia | default/paperless `SECRET_PAPERLESS_OAUTH_CLIENT_SECRET` |
 | `k8s/default/plik/PLIKD_DATA_BACKEND_CONFIG` | coord | Plik: конфиг хранилища файлов (S3), содержит ключи | default/plik `PLIKD_DATA_BACKEND_CONFIG` |
 | `k8s/default/plik/PLIKD_METADATA_BACKEND_CONFIG` | coord | Plik: конфиг БД метаданных, содержит пароль PostgreSQL | default/plik `PLIKD_METADATA_BACKEND_CONFIG` |
 | `k8s/default/plik/PLIK_S3_ACCESS_KEY_ID` | coord | Plik: access key S3 | default/plik `PLIK_S3_ACCESS_KEY_ID` |
 | `k8s/default/plik/PLIK_S3_SECRET_ACCESS_KEY` | coord | Plik: secret key S3 | default/plik `PLIK_S3_SECRET_ACCESS_KEY` |
-| `k8s/default/plik/SECRET_PLIK_OAUTH_CLIENT_SECRET` | coord | Plik: OIDC client secret в Authelia | default/plik `SECRET_PLIK_OAUTH_CLIENT_SECRET` |
 | `k8s/default/rustdesk-key/id_ed25519` | coord | RustDesk: приватный ключ сервера. Смена требует перенастроить все клиенты | default/rustdesk-key `id_ed25519` |
 | `k8s/default/rustdesk-key/id_ed25519.pub` | config | RustDesk: публичный ключ сервера, прописан в клиентах | default/rustdesk-key `id_ed25519.pub` |
 | `k8s/default/scanservjs-env/PLTOKEN` | external | scanservjs: токен загрузки в Plik | default/scanservjs-env `PLTOKEN` |
 | `k8s/default/scanservjs-env/PLURL` | config | scanservjs: адрес Plik для выгрузки сканов | default/scanservjs-env `PLURL` |
-| `k8s/default/sftpgo/SECRET_SFTPGO_OAUTH_CLIENT_SECRET` | coord | SFTPGo: OIDC client secret в Authelia | default/sftpgo `SECRET_SFTPGO_OAUTH_CLIENT_SECRET` |
 | `k8s/default/sftpgo/SFTPGO_DEFAULT_ADMIN_PASSWORD` | coord | SFTPGo: начальный пароль администратора | default/sftpgo `SFTPGO_DEFAULT_ADMIN_PASSWORD` |
 | `k8s/default/sftpgo/SFTPGO_DEFAULT_ADMIN_USERNAME` | config | SFTPGo: логин администратора по умолчанию | default/sftpgo `SFTPGO_DEFAULT_ADMIN_USERNAME` |
 | `k8s/default/sftpgo/SFTPGO_HTTPD__SETUP__INSTALLATION_CODE` | auto | SFTPGo: код первоначальной настройки | default/sftpgo `SFTPGO_HTTPD__SETUP__INSTALLATION_CODE` |
 | `k8s/default/sftpgo/SFTPGO_HTTPD__SIGNING_PASSPHRASE` | auto | SFTPGo: ключ подписи веб-сессий | default/sftpgo `SFTPGO_HTTPD__SIGNING_PASSPHRASE` |
-| `k8s/default/snapotter-secret/SECRET_SNAPOTTER_OAUTH_CLIENT_SECRET` | coord | SnapOtter: OIDC client secret в Authelia | default/snapotter-secret `SECRET_SNAPOTTER_OAUTH_CLIENT_SECRET` |
 | `k8s/default/snapotter/COOKIE_SECRET` | auto | SnapOtter: секрет cookie | cluster-secrets `SECRET_SNAPOTTER_COOKIE_SECRET` |
 | `k8s/default/snapotter/DEFAULT_PASSWORD` | coord | SnapOtter: начальный пароль admin | cluster-secrets `SECRET_SNAPOTTER_DEFAULT_PASSWORD` |
 | `k8s/default/stirling-pdf/SECRET_STIRLING_PDF_ADMIN_PASSWORD` | coord | Stirling PDF: пароль администратора | default/stirling-pdf `SECRET_STIRLING_PDF_ADMIN_PASSWORD` |
-| `k8s/default/stirling-pdf/SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET` | coord | Stirling PDF: OIDC client secret в Authelia | default/stirling-pdf `SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET` |
 | `k8s/envrouter/envrouter/SECRET_ENVROUTER_OAUTH_CLIENT_SECRET` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
 | `k8s/envrouter/envrouter/api-token` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
 | `k8s/envrouter/envrouter/oidc-client-id` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
@@ -105,7 +111,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/files/minio/MINIO_ROOT_PASSWORD` | coord | MinIO: пароль root | files/minio `MINIO_ROOT_PASSWORD` |
 | `k8s/files/minio/MINIO_ROOT_USER` | coord | MinIO: логин root | files/minio `MINIO_ROOT_USER` |
 | `k8s/files/minio/SILO_OAUTH_CLIENT_SECRET` | coord | MinIO/Silo: OIDC client secret в Authelia | cluster-secrets `SECRET_SILO_OAUTH_CLIENT_SECRET` |
-| `k8s/finances/wallos-secret/SECRET_WALLOS_OAUTH_CLIENT_SECRET` | coord | Wallos: OIDC client secret в Authelia | finances/wallos-secret `SECRET_WALLOS_OAUTH_CLIENT_SECRET` |
 | `k8s/flux-system/discord-webhook-url/address` | external | Flux: Discord webhook для уведомлений | flux-system/discord-webhook-url `address` |
 | `k8s/flux-system/github-token/token` | external | Flux: GitHub token для статусов коммитов | flux-system/github-token `token` |
 | `k8s/flux-system/github-webhook-token/token` | coord | Flux: секрет проверки GitHub webhook, прописан и в настройках репозитория | flux-system/github-webhook-token `token` |
@@ -125,7 +130,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/home/frigate-secret/FRIGATE_MQTT_PASSWORD` | coord | Frigate: пароль MQTT (должен совпадать с mosquitto) | home/frigate-secret `FRIGATE_MQTT_PASSWORD` |
 | `k8s/home/frigate-secret/FRIGATE_MQTT_USERNAME` | config | Frigate: пользователь MQTT | home/frigate-secret `FRIGATE_MQTT_USERNAME` |
 | `k8s/home/homarr-secret/SECRET_ENCRYPTION_KEY` | data | Homarr: ключ шифрования сохранённых интеграций | home/homarr-secret `SECRET_ENCRYPTION_KEY` |
-| `k8s/home/homarr-secret/SECRET_HOMARR_OAUTH_CLIENT_SECRET` | coord | Homarr: OIDC client secret в Authelia | home/homarr-secret `SECRET_HOMARR_OAUTH_CLIENT_SECRET` |
 | `k8s/home/home-assistant-secrets-yaml/auth_oicd_ini` | coord | Home Assistant: настройки OIDC-входа | home/home-assistant-secrets-yaml `auth_oicd_ini` |
 | `k8s/home/home-assistant-secrets-yaml/secrets_yaml` | coord | Home Assistant: файл secrets.yaml целиком | home/home-assistant-secrets-yaml `secrets_yaml` |
 | `k8s/home/home-assistant/HASS_ELEVATION` | config | Home Assistant: высота дома над уровнем моря | home/home-assistant `HASS_ELEVATION` |
@@ -186,7 +190,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/ml/mcphub/BETTER_AUTH_SECRET` | auto | MCPHub: секрет сессий Better Auth | ml/mcphub `BETTER_AUTH_SECRET` |
 | `k8s/ml/mcphub/JWT_SECRET` | auto | MCPHub: подпись JWT | ml/mcphub `JWT_SECRET` |
 | `k8s/ml/mcphub/MCPHUB_CREDENTIAL_ENCRYPTION_KEY` | data | MCPHub: ключ шифрования сохранённых credentials | ml/mcphub `MCPHUB_CREDENTIAL_ENCRYPTION_KEY` |
-| `k8s/ml/mcphub/SECRET_MCPHUB_OAUTH_CLIENT_SECRET` | coord | MCPHub: OIDC client secret в Authelia | ml/mcphub `SECRET_MCPHUB_OAUTH_CLIENT_SECRET` |
 | `k8s/monitoring/alertmanager-secret/ALERTMANAGER_HEARTBEAT_URL` | external | Alertmanager: URL внешнего heartbeat-мониторинга | monitoring/alertmanager-secret `ALERTMANAGER_HEARTBEAT_URL` |
 | `k8s/monitoring/alertmanager-secret/DISCORD_WEBHOOK_URL` | external | Alertmanager: Discord webhook для алертов | monitoring/alertmanager-secret `DISCORD_WEBHOOK_URL` |
 | `k8s/monitoring/gatus-config/config.yaml.b64.0` | external | Gatus: config.yaml с токенами, часть 1 из 5 | monitoring/gatus-config `config.yaml` |
@@ -196,7 +199,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/monitoring/gatus-config/config.yaml.b64.4` | external | Gatus: config.yaml с токенами, часть 5 из 5 | monitoring/gatus-config `config.yaml` |
 | `k8s/monitoring/grafana-admin-secret/admin-password` | coord | Grafana: пароль администратора | monitoring/grafana-admin-secret `admin-password` |
 | `k8s/monitoring/grafana-admin-secret/admin-user` | config | Grafana: логин администратора | monitoring/grafana-admin-secret `admin-user` |
-| `k8s/monitoring/grafana-env-secret/SECRET_GRAFANA_OAUTH_CLIENT_SECRET` | coord | Grafana: OIDC client secret в Authelia | monitoring/grafana-env-secret `SECRET_GRAFANA_OAUTH_CLIENT_SECRET` |
 | `k8s/monitoring/keen-pbr-metrics-auth/password_55_1` | coord | Метрики keen-pbr роутера 192.168.55.1: пароль | monitoring/keen-pbr-metrics-auth `password_55_1` |
 | `k8s/monitoring/keen-pbr-metrics-auth/username_55_1` | config | Метрики keen-pbr роутера 192.168.55.1: логин | monitoring/keen-pbr-metrics-auth `username_55_1` |
 | `k8s/monitoring/kube-prometheus-stack/ALERTMANAGER_HEARTBEAT_URL` | dead | Приложение не развёрнуто (monitoring/kube-prometheus-stack) | `cluster/apps/monitoring/kube-prometheus-stack/app/secret.sops.yaml` |
@@ -218,7 +220,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/networking/cloudflared/credentials.json` | dead | Приложение не развёрнуто (networking/cloudflared) | `cluster/apps/networking/cloudflared/app/secret.sops.yaml` |
 | `k8s/networking/easyplane-secret/EASYPLANE_BOOTSTRAP_ADMIN_TOKEN` | auto | Easyplane: токен первичной настройки администратора | networking/easyplane-secret `EASYPLANE_BOOTSTRAP_ADMIN_TOKEN` |
 | `k8s/networking/easyplane-secret/EASYPLANE_ENCRYPTION_KEY` | data | Easyplane: ключ шифрования данных | networking/easyplane-secret `EASYPLANE_ENCRYPTION_KEY` |
-| `k8s/networking/easyplane-secret/SECRET_EASYPLANE_OAUTH_CLIENT_SECRET` | coord | Easyplane: OIDC client secret в Authelia | networking/easyplane-secret `SECRET_EASYPLANE_OAUTH_CLIENT_SECRET` |
 | `k8s/networking/tailscale/client_id` | dead | Приложение не развёрнуто (networking/tailscale) | `cluster/apps/networking/tailscale/app/secret.sops.yaml` |
 | `k8s/networking/tailscale/client_secret` | dead | Приложение не развёрнуто (networking/tailscale) | `cluster/apps/networking/tailscale/app/secret.sops.yaml` |
 | `k8s/networking/traefik/OIDC_ENCRYPTION_SECRET` | auto | Traefik: шифрование cookie OIDC-плагина, смена разлогинит всех | cluster-secrets `SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET` |
@@ -235,7 +236,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/security/crowdsec-lapi-keys/csLapiSecret` | auto | CrowdSec: секрет подписи LAPI | security/crowdsec-lapi-keys `csLapiSecret` |
 | `k8s/security/crowdsec-lapi-keys/enrollKey` | external | CrowdSec: ключ подключения к Console | security/crowdsec-lapi-keys `enrollKey` |
 | `k8s/security/crowdsec-lapi-keys/registrationToken` | coord | CrowdSec: токен авторегистрации агентов | security/crowdsec-lapi-keys `registrationToken` |
-| `k8s/security/crowdsec-web-ui-secret/SECRET_CROWDSEC_WEB_UI_OAUTH_CLIENT_SECRET` | coord | CrowdSec Web UI: OIDC client secret в Authelia | security/crowdsec-web-ui-secret `SECRET_CROWDSEC_WEB_UI_OAUTH_CLIENT_SECRET` |
 | `k8s/security/crowdsec/WEBHOOK_URL` | external | CrowdSec: webhook уведомлений о блокировках | cluster-secrets `SECRET_CROWDSEC_WEBHOOK_URL` |
 | `k8s/security/glauth/server.toml` | coord | glauth (LDAP): конфиг целиком с пользователями и хэшами паролей | security/glauth `server.toml` |
 | `k8s/security/headplane-config/config.yaml` | coord | Headplane: конфиг целиком с cookie secret и ключами | security/headplane-config `config.yaml` |
