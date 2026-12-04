@@ -43,6 +43,10 @@ spec:
             port: 53
             targetPort: 1053
             protocol: UDP
+          dns-tcp:
+            port: 53
+            targetPort: 1053
+            protocol: TCP
     serviceMonitor:
       main:
         enabled: true
