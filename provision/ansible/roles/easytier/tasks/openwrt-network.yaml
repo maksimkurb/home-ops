@@ -34,42 +34,47 @@
     echo changed
   register: easytier_net
   changed_when: "'changed' in easytier_net.stdout"
-- name: Firewall zone bound to the interface, forwarding to/from lan, allow input from the overlay
+- name: Firewall zone bound to the interface, forwarding to/from lan, allow input from the overlay, masquerade
   ansible.builtin.shell: |
     set -eo pipefail
     z='{{ easytier_firewall_zone }}'
     i='{{ easytier_interface }}'
+    ch=''
     # the zone may be anonymous (created in LuCI), so look it up by name
     sec=''
     for s in $(uci show firewall | sed -n 's/^\(firewall\.[^.=]*\)=zone$/\1/p'); do
       [ "$(uci -q get "$s.name")" = "$z" ] && { sec=$s; break; }
     done
     if [ -z "$sec" ]; then
-      uci set firewall.$z=zone
-      uci set firewall.$z.name="$z"
-      uci set firewall.$z.network="$i"
-      uci set firewall.$z.input='ACCEPT'
-      uci set firewall.$z.output='ACCEPT'
-      uci set firewall.$z.forward='ACCEPT'
-      uci set firewall.$z.masq='0'
+      sec=firewall.$z
+      uci set $sec=zone
+      uci set $sec.name="$z"
+      uci set $sec.input='ACCEPT'
+      uci set $sec.output='ACCEPT'
+      uci set $sec.forward='ACCEPT'
       for d in "lan:$z" "$z:lan"; do
         n="et_${d%%:*}_${d##*:}"
         uci set firewall.$n=forwarding
         uci set firewall.$n.src="${d%%:*}"
         uci set firewall.$n.dest="${d##*:}"
       done
-      uci commit firewall
-      /etc/init.d/firewall reload
-      echo changed
-      exit 0
+      ch=1
     fi
-    # existing zone: bind the interface and drop the old tun device binding
-    ch=''
+    # bind the interface and drop the old tun device binding
     if ! uci -q get $sec.network | tr ' ' '\n' | grep -qx "$i"; then
       uci add_list $sec.network="$i"; ch=1
     fi
     if uci -q get $sec.device | tr ' ' '\n' | grep -qx '{{ easytier_tun_device }}'; then
       uci del_list $sec.device='{{ easytier_tun_device }}'; ch=1
+    fi
+    masq='{{ easytier_firewall_masq | bool | ternary(1, 0) }}'
+    [ "$(uci -q get $sec.masq)" = "$masq" ] || { uci set $sec.masq="$masq"; ch=1; }
+    # "!net" entries: masquerade everything except these destinations
+    want='{{ easytier_firewall_masq | bool | ternary(["!"] | product(easytier_firewall_masq_exclude) | map("join") | join(" "), "") }}'
+    if [ "$(uci -q get $sec.masq_dest || true)" != "$want" ]; then
+      uci -q delete $sec.masq_dest || true
+      for n in $want; do uci add_list $sec.masq_dest="$n"; done
+      ch=1
     fi
     [ -z "$ch" ] && exit 0
     uci commit firewall
