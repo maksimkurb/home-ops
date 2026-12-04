@@ -41,6 +41,9 @@ spec:
               TZ: ${TZ}
               SCRUTINY_WEB_INFLUXDB_HOST: localhost
               SCRUTINY_WEB_INFLUXDB_PORT: "8086"
+              # ponytail: collector cron is */15; the default (0s) estimates the period from upload jitter
+              # and fires at period+10%. 20m → alert after 22m: one late run is fine, a skipped run still alerts.
+              SCRUTINY_NOTIFY_UPLOAD_PERIOD: 20m
             envFrom:
               - secretRef:
                   name: scrutiny-secrets
