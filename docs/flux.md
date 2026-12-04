@@ -143,6 +143,15 @@ bash -c 'read -rsp "Token: " T && printf %s "$T" | kubectl -n external-secrets c
 
 A CNI is still a prerequisite: Flux pods cannot start without one, and Cilium is currently managed by `core`, which needs `cluster-secrets`.
 
+## Bitwarden Secret Names
+
+External Secrets Operator imposes no naming scheme: `remoteRef.key` is the secret name in the Bitwarden project. This repository uses:
+
+- `<namespace>/<app>/<name>` for a secret of one app, for example `default/snapotter/cookie-secret`;
+- `shared/<name>` for a credential used by several apps, for example `shared/smtp-password`.
+
+Names are lowercase with `-` between words, and must be unique within the project.
+
 ## Verify
 
 Check Flux controllers:
