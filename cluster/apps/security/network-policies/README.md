@@ -16,6 +16,9 @@ by name. So far: Sonarr, Radarr, Prowlarr, VictoriaLogs, VMSingle. The rest are
 still in this folder, with explicit client lists. ntfy has no policy and is open
 to every pod.
 
+Services that only process what they are sent and keep no data, such as speech
+to text and text to speech (faster-whisper, silero-tts), carry no policy.
+
 ## Egress
 
 Every pod may reach any address outside the cluster. PrintGuard and the Keenetic
