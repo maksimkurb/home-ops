@@ -140,8 +140,8 @@ spec:
               tag: v2.7.6-distroless-slim@sha256:483f4ff2e6b6c659b7ec5b4beaa11506665fde1a4528cdeb6b4f4b624c0fff6e
             resources:
               requests:
-                cpu: 10m
-                memory: 64Mi
+                cpu: 1m
+                memory: 10Mi
               limits:
                 memory: 256Mi
             env:
