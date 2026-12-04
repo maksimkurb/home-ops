@@ -9,4 +9,4 @@ resources:
   - alertmanager-secret.sops.yaml
   - grafana-secret.sops.yaml
   - pve-node-exporter.yaml
-  - hubble-rules.yaml
+  - log-alerts.yaml
