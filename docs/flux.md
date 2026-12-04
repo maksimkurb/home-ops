@@ -62,18 +62,25 @@ flux reconcile -n flux-system kustomization flux-cluster
 - `GitRepository/flux-cluster`, pointing at the public `https://github.com/maksimkurb/home-ops` repo, branch `main`.
 - `Kustomization/flux-cluster`, pointing at `./cluster/flux`.
 
+`cluster/flux/flux-system/flux-installation.yaml` creates `Kustomization/flux-installation`, which applies `cluster/base/flux-system`,
+so Flux manages its own controllers. It has `prune: false`: remove obsolete Flux objects from the cluster by hand.
+
 ## Upgrade Flux
 
-Flux does not manage its own controllers: merging a new `gotk-components.yaml` changes nothing in the cluster.
-Read the release notes of every minor version being crossed, including the controller changelogs, then:
+Merging a new `cluster/base/flux-system/gotk-components.yaml` upgrades the running controllers.
+
+Before merging a new minor version:
+
+1. Read the release notes of every minor version being crossed, including the controller changelogs.
+2. Run `flux migrate`. It writes to the cluster: `--dry-run` only applies together with `--path`.
+3. Check that the sources are reachable: restarted controllers fetch the repository and charts again.
+
+After merging, run `flux check`.
+
+If the controllers cannot reconcile themselves, revert the commit in Git and apply the working manifests by hand:
 
 ```sh
-# Moves stored objects to the latest API versions. This writes to the cluster:
-# --dry-run only applies together with --path.
-flux migrate
-kubectl diff --server-side --force-conflicts -k cluster/base/flux-system
-kubectl apply --server-side --force-conflicts --field-manager=flux -k cluster/base/flux-system
-flux check
+kubectl apply --server-side --force-conflicts -k cluster/base/flux-system
 ```
 
 ## GitHub Tokens
