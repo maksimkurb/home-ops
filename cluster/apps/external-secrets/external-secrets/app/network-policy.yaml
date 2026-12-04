@@ -1,0 +1,18 @@
+---
+# Only the operator may talk to the Bitwarden bridge.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: bitwarden-sdk-server-ingress
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: bitwarden-sdk-server
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": external-secrets
+            app.kubernetes.io/name: external-secrets
+      toPorts:
+        - ports:
+            - {port: "9998", protocol: TCP}
