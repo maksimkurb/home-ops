@@ -55,14 +55,26 @@ flux reconcile -n flux-system kustomization flux-cluster
 
 ## What Gets Installed
 
-`cluster/bootstrap/kustomization.yaml` installs Flux `v2.7.5` from `github.com/fluxcd/flux2/manifests/install` and patches out the built-in Flux NetworkPolicies.
+`cluster/bootstrap/kustomization.yaml` installs the controllers, CRDs and NetworkPolicies from `cluster/base/flux-system/gotk-components.yaml`.
 
 `cluster/flux/flux-system/flux-cluster.yaml` creates:
 
 - `GitRepository/flux-cluster`, pointing at the public `https://github.com/maksimkurb/home-ops` repo, branch `main`.
 - `Kustomization/flux-cluster`, pointing at `./cluster/flux`.
 
-`cluster/flux/flux-system/flux-installation.yaml` lets Flux manage its own controller install from Flux upstream after the initial bootstrap.
+## Upgrade Flux
+
+Flux does not manage its own controllers: merging a new `gotk-components.yaml` changes nothing in the cluster.
+Read the release notes of every minor version being crossed, including the controller changelogs, then:
+
+```sh
+# Moves stored objects to the latest API versions. This writes to the cluster:
+# --dry-run only applies together with --path.
+flux migrate
+kubectl diff --server-side --force-conflicts -k cluster/base/flux-system
+kubectl apply --server-side --force-conflicts --field-manager=flux -k cluster/base/flux-system
+flux check
+```
 
 ## GitHub Tokens
 
