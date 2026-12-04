@@ -80,7 +80,7 @@ spec:
               SMTP_FROM: ${SMTP_EMAIL}
               SMTP_FROM_NAME: Vaultwarden
               SMTP_SSL: true
-              SMTP_PORT: 587
+              SMTP_PORT: ${SMTP_PORT}
               SMTP_USERNAME: ${SMTP_EMAIL}
               SMTP_PASSWORD:
                 valueFrom:
