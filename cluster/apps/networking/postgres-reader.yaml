@@ -1,0 +1,54 @@
+# Lets External Secrets copy the passwords this namespace needs from the Postgres operator's Secrets.
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: postgres-reader
+  namespace: networking
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: postgres-reader-networking
+  namespace: database
+rules:
+  - apiGroups:
+      - ''
+    resources:
+      - secrets
+    resourceNames:
+      - networking.easyplane.homelab-pgsql.credentials.postgresql.acid.zalan.do
+    verbs:
+      - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: postgres-reader-networking
+  namespace: database
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: postgres-reader-networking
+subjects:
+  - kind: ServiceAccount
+    name: postgres-reader
+    namespace: networking
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: postgres
+  namespace: networking
+spec:
+  provider:
+    kubernetes:
+      remoteNamespace: database
+      server:
+        caProvider:
+          type: ConfigMap
+          name: kube-root-ca.crt
+          key: ca.crt
+      auth:
+        serviceAccount:
+          name: postgres-reader

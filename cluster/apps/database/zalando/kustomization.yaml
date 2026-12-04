@@ -5,6 +5,7 @@ namespace: database
 resources:
   - shared.external-secret.yaml
   - pv.yaml
+  - operator-rbac.yaml
   - helm-release.yaml
   - zalando-env.yaml
   - external-secret.yaml

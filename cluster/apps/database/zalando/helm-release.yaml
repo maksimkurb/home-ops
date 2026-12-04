@@ -22,6 +22,19 @@ spec:
   upgrade:
     remediation:
       retries: 5
+  # The chart lets the operator manage Secrets in every namespace; operator-rbac.yaml grants that in database only
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: ClusterRole
+              name: postgres-operator
+            patch: |
+              - op: test
+                path: /rules/5/resources
+                value: ["secrets"]
+              - op: remove
+                path: /rules/5
   values:
     # general configuration parameters
     configGeneral:
@@ -60,8 +73,8 @@ spec:
       cluster_labels:
         application: spilo
       cluster_name_label: cluster-name
-      # allow user secrets in other namespaces than the Postgres cluster
-      enable_cross_namespace_secret: true
+      # All user Secrets stay in this namespace; applications copy theirs with External Secrets
+      enable_cross_namespace_secret: false
       enable_pod_antiaffinity: true
       enable_pod_disruption_budget: true
       # annotations to be ignored when comparing statefulsets, services etc.
@@ -108,7 +121,7 @@ spec:
       # storage resize strategy, available options are: ebs, pvc, off or mixed
       storage_resize_mode: "off" # We do not need to increase PVC size as it is NFS anyways
       # operator watches for postgres objects in the given namespace
-      watched_namespace: "*" # listen to all namespaces
+      watched_namespace: "database"
     # configure resource requests for the Postgres pods
     configPostgresPodResources:
       # CPU limits for the postgres containers

@@ -4,5 +4,3 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - zalando
-  # Temporary: removed once the operator keeps all user Secrets in this namespace
-  - zalando-adopt
