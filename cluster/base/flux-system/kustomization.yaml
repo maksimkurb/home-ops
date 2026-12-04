@@ -5,15 +5,6 @@ resources:
   - gotk-components.yaml
 # - gotk-sync.yaml
 patches:
-  # The cluster runs without Flux's NetworkPolicies; applying them cuts Traefik off from capacitor.
-  - patch: |-
-      $patch: delete
-      apiVersion: networking.k8s.io/v1
-      kind: NetworkPolicy
-      metadata:
-        name: not-used
-    target:
-      kind: NetworkPolicy
   # Strict mode (default since kustomize-controller 1.9) fails on variables that
   # some manifests reference but cluster-settings/cluster-secrets do not define.
   - patch: |-
