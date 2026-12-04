@@ -5,6 +5,6 @@ kind: Kustomization
 resources:
   - route.yaml
   - ./dashboards
-  - ./grafana-admin.sops.yaml
-  - ./grafana-env.sops.yaml
+  - ./grafana-admin.external-secret.yaml
+  - ./grafana-env.external-secret.yaml
   - ./helm-release.yaml

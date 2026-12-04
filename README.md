@@ -1,6 +1,6 @@
 # home-ops
 
-Home infrastructure as code, managed with Kubernetes, Flux, SOPS, Renovate, and Ansible.
+Home infrastructure as code, managed with Kubernetes, Flux, External Secrets, Renovate, and Ansible.
 
 ## Overview
 
@@ -12,7 +12,8 @@ Most Kubernetes services are configured in `cluster/apps/<namespace>/<app>/` and
 
 - K3s: Kubernetes distribution installed through Ansible.
 - Flux: GitOps controller installed from `cluster/bootstrap/` and reconciled through `cluster/flux/`.
-- SOPS with Age: encrypted secret handling for Flux, Ansible, and app manifests.
+- Bitwarden Secrets Manager with External Secrets Operator: Kubernetes secrets.
+- SOPS with Age: encrypted variables for Ansible.
 - ingress-nginx: public and private HTTP ingress.
 - MetalLB: LoadBalancer service addresses.
 - external-dns: DNS records from annotated ingresses and services.
@@ -40,13 +41,13 @@ Flux load order is `charts`, `config`, `crds`, `core`, then `apps`.
 Apps live under `cluster/apps/<namespace>/<app>/`.
 
 - Parent namespace kustomizations include each app `ks.yaml`.
-- `ks.yaml` points Flux at the app folder and injects `cluster-settings` plus `cluster-secrets`.
+- `ks.yaml` points Flux at the app folder and injects `cluster-settings` plus `cluster-vars`.
 - App folders usually contain `app/kustomization.yaml`, `app/helm-release.yaml`, and optional PVC, ConfigMap, certificate, dashboard, or non-secret config files.
 - Public ingress uses `className: nginx`; private ingress uses `className: nginx-intra`.
 
 ## Shared Configuration
 
-Non-secret substitutions live in `cluster/config/cluster-settings.yaml`; encrypted substitutions live in `cluster/config/cluster-secrets.sops.yaml`.
+Substitutions live in `cluster/config/cluster-settings.yaml`; domains, public IPs and e-mails come from Bitwarden through `cluster/config/cluster-vars.yaml`.
 
 Important current values:
 
@@ -84,9 +85,10 @@ Use `task cluster:reconcile` only when intentionally applying Git state to the c
 
 ## Secrets
 
-SOPS files are encrypted repo state. Do not commit decrypted files or generated `.decrypted~*` or `*.sops.tmp.*` files.
+Kubernetes secrets live in Bitwarden Secrets Manager; applications declare them as `ExternalSecret` objects.
+See the [catalog](docs/secrets.md), the [rotation plan](docs/secrets-rotation.md) and the [bootstrap](docs/flux.md#secrets-bootstrap).
 
-AI agents must not decrypt or edit encrypted SOPS files; if a secret change is required, they should print the cleartext snippet for the human operator to apply.
+SOPS files remain only for Ansible. Do not commit decrypted files or generated `.decrypted~*` or `*.sops.tmp.*` files.
 
 ## License
 

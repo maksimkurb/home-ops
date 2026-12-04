@@ -6,4 +6,4 @@ resources:
   - service-monitor.yaml
   - nfs-pvc.yaml
   - helm-release.yaml
-  - secret.sops.yaml
+  - external-secret.yaml

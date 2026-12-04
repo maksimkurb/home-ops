@@ -9,15 +9,18 @@ tasks:
     desc: Install Flux into your cluster
     cmds:
       - kubectl apply --kustomize {{.CLUSTER_DIR}}/bootstrap/
-      - cat {{.SOPS_AGE_KEY_FILE}} | kubectl -n flux-system create secret generic sops-age --from-file=age.agekey=/dev/stdin --save-config --dry-run=client -o yaml | kubectl apply -f -
+      - kubectl create namespace external-secrets --dry-run=client -o yaml | kubectl apply -f -
+      - task: bitwarden-token
       - kubectl apply --kustomize {{.CLUSTER_DIR}}/flux/flux-system/
       - task: reconcile
-    preconditions:
-      - sh: test -f {{.SOPS_AGE_KEY_FILE}}
-        msg: |
-          Age key file is not found. Did you forget to create it?
-    vars:
-      SOPS_AGE_KEY_FILE: ~/.config/sops/age/keys.txt
+  bitwarden-token:
+    desc: Create the Bitwarden Secrets Manager access token Secret (asks for the token)
+    interactive: true
+    cmds:
+      - |
+        bash -c 'read -rsp "Bitwarden Secrets Manager access token: " T && echo && printf %s "$T" |
+          kubectl -n external-secrets create secret generic bitwarden-access-token --from-file=token=/dev/stdin \
+            --save-config --dry-run=client -o yaml | kubectl apply -f -'
   reconcile:
     desc: Force update Flux to pull in changes from your Git repository
     cmds:

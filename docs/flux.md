@@ -11,20 +11,15 @@ After that, Flux reconciles the rest of `cluster/` from Git.
 
 ## Prerequisites
 
-Install the Flux CLI and make sure `kubectl` already points at the target cluster:
+Install the Flux CLI and make sure `kubectl` already points at the target cluster, which needs a working CNI:
 
 ```sh
 flux check --pre
 kubectl get nodes
 ```
 
-The install task also requires:
-
-- The local SOPS Age key.
-
-```sh
-test -f ~/.config/sops/age/keys.txt
-```
+You also need the access token of a Bitwarden Secrets Manager machine account with read access to the project
+(see [Secrets Bootstrap](#secrets-bootstrap)).
 
 ## Install From This Repo
 
@@ -39,13 +34,8 @@ That task expands to:
 ```sh
 kubectl apply --kustomize ./cluster/bootstrap/
 
-cat ~/.config/sops/age/keys.txt \
-  | kubectl -n flux-system create secret generic sops-age \
-      --from-file=age.agekey=/dev/stdin \
-      --save-config \
-      --dry-run=client \
-      -o yaml \
-  | kubectl apply -f -
+kubectl create namespace external-secrets --dry-run=client -o yaml | kubectl apply -f -
+task cluster:bitwarden-token
 
 kubectl apply --kustomize ./cluster/flux/flux-system/
 
@@ -91,13 +81,13 @@ There are two GitHub-related credentials, and they are used for notifications/we
 
 ### GitHub Notification Token
 
-`cluster/apps/flux-system/notifications/github/secret.sops.yaml` creates `Secret/github-token` in `flux-system`.
+`cluster/apps/flux-system/notifications/github/external-secret.yaml` creates `Secret/github-token` in `flux-system`.
 
 `cluster/apps/flux-system/notifications/github/notification.yaml` uses it for the Flux GitHub notification provider. This is for reporting events/statuses to GitHub, not for cloning the repo.
 
 ### GitHub Webhook Token
 
-`cluster/apps/flux-system/webhook/github/secret.sops.yaml` creates `Secret/github-webhook-token` in `flux-system`.
+`cluster/apps/flux-system/webhook/github/external-secret.yaml` creates `Secret/github-webhook-token` in `flux-system`.
 
 `cluster/apps/flux-system/webhook/github/receiver.yaml` uses it to validate GitHub webhook events for `GitRepository/flux-cluster` and the top-level Kustomizations.
 
@@ -108,40 +98,43 @@ The webhook ingress is `flux-webhook.${SECRET_PUBLIC_DOMAIN}/hook/`, defined in 
 The top-level Flux Kustomizations under `cluster/flux/` apply the cluster in this order:
 
 ```text
-charts -> config -> crds -> core -> apps
-charts -> crds -> secrets-cert-manager -> external-secrets -> bitwarden-store
+charts -> crds -> secrets-cert-manager -> external-secrets -> config -> core -> apps
+                                          external-secrets -> bitwarden-store
 ```
 
 - `charts` applies HelmRepository resources from `cluster/charts`.
-- `config` applies `cluster/config` and decrypts SOPS data with `sops-age`.
 - `crds` applies CRDs from `cluster/crds`.
-- `core` waits for `charts`, `config`, and `crds`, then applies `cluster/core`.
-- `apps` waits for `core`, then applies `cluster/apps`.
 - `secrets-cert-manager` waits for `charts`, `crds`, and `crds-kube-prometheus-stack`, then installs cert-manager from `cluster/secrets/cert-manager`.
 - `external-secrets` waits for `charts` and `secrets-cert-manager`, then installs External Secrets Operator and the Bitwarden bridge from `cluster/secrets/external-secrets`.
 - `bitwarden-store` waits for `external-secrets`, then applies the `ClusterSecretStore/bitwarden` from `cluster/secrets/bitwarden-store`. It is not ready until the access token exists.
+- `config` waits for `external-secrets`, then applies `cluster/config`: `cluster-settings` and the `ExternalSecret/cluster-vars`.
+- `core` waits for `charts`, `config`, and `crds`, then applies `cluster/core`.
+- `apps` waits for `core`, then applies `cluster/apps`.
 
 `core` and `apps` both use `postBuild.substituteFrom` with:
 
 - `ConfigMap/cluster-settings`
-- `Secret/cluster-secrets`
+- `Secret/cluster-vars`
 
 ## Secrets Bootstrap
 
-External Secrets Operator has to come up on a cluster that has no secrets yet. Keep everything under `cluster/secrets/` free of:
+Secrets live in Bitwarden Secrets Manager (see [secrets.md](secrets.md)). External Secrets Operator has to come up on a cluster
+that has no secrets yet. Keep everything under `cluster/secrets/` free of:
 
-- SOPS files and `decryption`;
-- `postBuild` substitution from `cluster-settings` or `cluster-secrets`;
+- `postBuild` substitution from `cluster-settings` or `cluster-vars`;
 - dependencies on `config`, `core`, or `apps`;
 - resources that need more than the CRDs from `crds` and what these two layers install. Network policies for `external-secrets` live in `cluster/apps/security/network-policies/`.
 
-The only secret created by hand is the Bitwarden Secrets Manager access token, once the `external-secrets` namespace exists:
+The only secret created by hand is the machine account access token:
 
 ```sh
-bash -c 'read -rsp "Token: " T && printf %s "$T" | kubectl -n external-secrets create secret generic bitwarden-access-token --from-file=token=/dev/stdin'
+task cluster:bitwarden-token
 ```
 
-A CNI is still a prerequisite: Flux pods cannot start without one, and Cilium is currently managed by `core`, which needs `cluster-secrets`.
+The CNI is a prerequisite: Flux pods cannot start without one. Cilium is later adopted by `core`.
+
+If Bitwarden is unreachable, the Kubernetes Secrets already in the cluster stay as they are and applications keep running;
+only changes and a new cluster need the service.
 
 ## Verify
 
@@ -200,4 +193,9 @@ task cluster:hr-restart
 
 Do not replace this flow with `flux bootstrap github`; this repo already stores the Flux install and Git source manifests.
 
-Do not decrypt or edit SOPS files while debugging Flux. If `sops-age` is missing, recreate it from `~/.config/sops/age/keys.txt` with the command above.
+When a Secret is missing or stale, look at its `ExternalSecret`:
+
+```sh
+kubectl get externalsecrets -A
+kubectl -n <namespace> describe externalsecret <name>
+```

@@ -10,7 +10,7 @@ spec:
       crowdsecMode: stream
       crowdsecLapiScheme: http
       crowdsecLapiHost: crowdsec-service.security.svc.cluster.local:8080
-      crowdsecLapiKey: ${SECRET_CROWDSEC_NGINX_BOUNCER_API_KEY}
+      crowdsecLapiKey: urn:k8s:secret:traefik-middleware-secrets:CROWDSEC_BOUNCER_API_KEY
       # Not 401/403: Bitwarden clients log the user out on those
       remediationStatusCode: 451
       # Fail open: never block all traffic when LAPI is unreachable (Gatus monitors the bouncer)
@@ -27,7 +27,7 @@ spec:
       forwardedHeadersTrustedIPs: ${CLOUDFLARE_PROXIED_NETWORKS}
       captchaProvider: turnstile
       captchaSiteKey: ${TURNSTILE_SITE}
-      captchaSecretKey: ${SECRET_TURNSTILE_SECRET}
+      captchaSecretKey: urn:k8s:secret:traefik-middleware-secrets:TURNSTILE_SECRET
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -77,7 +77,7 @@ metadata:
 spec:
   plugin:
     traefik-oidc-auth:
-      Secret: ${SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET}
+      Secret: urn:k8s:secret:traefik-middleware-secrets:OIDC_ENCRYPTION_SECRET
       Provider:
         Url: https://auth.${SECRET_PUBLIC_DOMAIN}
         ClientId: traefik
@@ -101,7 +101,7 @@ metadata:
 spec:
   plugin:
     traefik-oidc-auth:
-      Secret: ${SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET}
+      Secret: urn:k8s:secret:traefik-middleware-secrets:OIDC_ENCRYPTION_SECRET
       Provider:
         Url: https://auth.${SECRET_PUBLIC_DOMAIN}
         ClientId: traefik
@@ -126,7 +126,7 @@ metadata:
 spec:
   plugin:
     traefik-oidc-auth:
-      Secret: ${SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET}
+      Secret: urn:k8s:secret:traefik-middleware-secrets:OIDC_ENCRYPTION_SECRET
       Provider:
         Url: https://auth.${SECRET_PUBLIC_DOMAIN}
         ClientId: traefik
@@ -151,7 +151,7 @@ metadata:
 spec:
   plugin:
     traefik-oidc-auth:
-      Secret: ${SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET}
+      Secret: urn:k8s:secret:traefik-middleware-secrets:OIDC_ENCRYPTION_SECRET
       Provider:
         Url: https://auth.${SECRET_PUBLIC_DOMAIN}
         ClientId: traefik
@@ -176,7 +176,7 @@ metadata:
 spec:
   plugin:
     traefik-oidc-auth:
-      Secret: ${SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET}
+      Secret: urn:k8s:secret:traefik-middleware-secrets:OIDC_ENCRYPTION_SECRET
       Provider:
         Url: https://auth.${SECRET_PUBLIC_DOMAIN}
         ClientId: traefik
@@ -201,7 +201,7 @@ metadata:
 spec:
   plugin:
     traefik-oidc-auth:
-      Secret: ${SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET}
+      Secret: urn:k8s:secret:traefik-middleware-secrets:OIDC_ENCRYPTION_SECRET
       Provider:
         Url: https://auth.${SECRET_PUBLIC_DOMAIN}
         ClientId: traefik
@@ -226,7 +226,7 @@ metadata:
 spec:
   plugin:
     traefik-oidc-auth:
-      Secret: ${SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET}
+      Secret: urn:k8s:secret:traefik-middleware-secrets:OIDC_ENCRYPTION_SECRET
       Provider:
         Url: https://auth.${SECRET_PUBLIC_DOMAIN}
         ClientId: traefik

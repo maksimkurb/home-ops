@@ -19,7 +19,3 @@ spec:
   wait: false
   dependsOn:
     - name: victoria-metrics-k8s-stack
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age

@@ -1,19 +1,13 @@
 #!/usr/bin/env python3
-"""Keep credentials out of non-Secret Kubernetes objects.
-
-Flux postBuild substitution pastes `${SECRET_*}` values from cluster-secrets
-into whatever resource references them. When that resource is a HelmRelease,
-ConfigMap or Middleware, anyone who can read it sees the credential.
+"""Keep credentials out of the repository and out of non-Secret Kubernetes objects.
 
 Rules:
-  1. A credential `${SECRET_*}` may only appear inside a `kind: Secret`
-     document (rendered by Flux; readable only with Secret RBAC). Apps then
-     read it via secretKeyRef/envFrom/configSecret.
-  2. A Secret in a non-SOPS file may contain only `${...}` placeholders as
-     values, never literal secrets (this replaces sops-pre-commit's
-     forbid-secrets, which cannot tell placeholders from credentials).
-  3. Non-credential values (domains, public IPs, e-mails) in ALLOWED may still
-     be substituted anywhere.
+  1. Flux postBuild substitution pastes values into whatever references them, so
+     `${SECRET_*}` is limited to the non-credential values in ALLOWED (domains,
+     public IPs, e-mails), which `Secret/cluster-vars` reads from Bitwarden.
+  2. A `kind: Secret` document may contain only `${...}` placeholders as values,
+     never literal secrets: credentials come from ExternalSecrets.
+  3. No SOPS files under cluster/; SOPS is for Ansible only.
 """
 import os
 import re
@@ -40,12 +34,6 @@ ALLOWED = {
 
 # Known leftovers, tracked for a follow-up. Do not add new entries casually.
 BASELINE = {
-    # Traefik v3.7 cannot resolve urn:k8s:secret in plugin config (v3.8+).
-    "cluster/apps/networking/traefik/config/middlewares.yaml": {
-        "SECRET_CROWDSEC_NGINX_BOUNCER_API_KEY",
-        "SECRET_TURNSTILE_SECRET",
-        "SECRET_TRAEFIK_OIDC_ENCRYPTION_SECRET",
-    },
     # Not deployed (not referenced from cluster/apps/networking/kustomization.yaml).
     "cluster/apps/networking/ingress-nginx/app/helm-release.yaml": {
         "SECRET_CROWDSEC_NGINX_BOUNCER_API_KEY",
@@ -80,8 +68,8 @@ def secret_docs(path, text):
             for _, value in node.value:
                 if not (isinstance(value, yaml.ScalarNode) and "${" in value.value):
                     errors.append(
-                        f"{path}:{value.start_mark.line + 1}: literal value in rendered Secret; "
-                        "use a ${...} placeholder"
+                        f"{path}:{value.start_mark.line + 1}: literal value in a Secret; "
+                        "use an ExternalSecret"
                     )
     return lines, errors
 
@@ -90,7 +78,11 @@ def main(paths):
     errors = []
     for path in paths:
         norm = os.path.normpath(path)
-        if SOPS_RE.search(norm) or not norm.endswith(CHECKED_EXT):
+        if SOPS_RE.search(norm):
+            if norm.startswith("cluster/"):
+                errors.append(f"{norm}: SOPS file under cluster/; use an ExternalSecret")
+            continue
+        if not norm.endswith(CHECKED_EXT):
             continue
         try:
             text = open(norm, encoding="utf-8").read()
@@ -105,8 +97,8 @@ def main(paths):
             for var in VAR_RE.findall(line):
                 if var not in allowed_here:
                     errors.append(
-                        f"{norm}:{no}: ${{{var}}} inlines a credential; move it to a "
-                        "Secret and reference it (secretKeyRef/envFrom)"
+                        f"{norm}:{no}: ${{{var}}} is not a substitutable value; read the "
+                        "credential with an ExternalSecret"
                     )
     for e in errors:
         print(e)

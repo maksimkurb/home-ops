@@ -19,7 +19,8 @@ This will set up replication to have your backups sent to a [backblaze](https://
     b2 create-key --bucket $B2_BUCKET_NAME $B2_BUCKET_NAME listBuckets,readBuckets,listFiles,readFiles,writeFiles,readBucketEncryption,readBucketReplications,readBucketRetentions,readFileRetentions,writeFileRetentions,readFileLegalHolds
     ```
 
-3. Create `secret.sops.yaml` for Kopia to use for s3 replication with `repository.config` as the key
+3. Store the repository configuration for s3 replication as a secret in Bitwarden Secrets Manager and map it to the
+   `repository.config` key in `app/repository.external-secret.yaml`
 
     ```json
     {
