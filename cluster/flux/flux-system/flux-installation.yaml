@@ -1,60 +1,28 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: GitRepository
-metadata:
-  name: flux-installation
-  namespace: flux-system
-spec:
-  interval: 10m
-  ref:
-    # renovate: datasource=github-releases depName=fluxcd/flux2
-    tag: "v2.10.1"
-  url: https://github.com/fluxcd/flux2
-  ignore: |
-    # exclude all
-    /*
-    # path to manifests
-    !/manifests
----
+# Flux manages its own controllers from the manifests committed in this repository.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: flux-installation
   namespace: flux-system
 spec:
-  interval: 10m
-  path: ./manifests/install
-  prune: true
+  interval: 1h
+  retryInterval: 2m
+  timeout: 10m
+  path: ./cluster/base/flux-system
+  # A bad commit must never delete the controllers, or CRDs together with every object of them.
+  prune: false
   wait: true
   sourceRef:
     kind: GitRepository
-    name: flux-installation
+    name: flux-cluster
   patches:
-    - target:
-        kind: Deployment
-        labelSelector: control-plane=controller
-      patch: |-
-        apiVersion: apps/v1
-        kind: Deployment
-        metadata:
-          name: not-used
-        spec:
-          template:
-            spec:
-              containers:
-                - name: manager
-                  resources:
-                    requests:
-                      memory: 512Mi
-                    limits:
-                      memory: "2Gi"
-    - target:
-        group: networking.k8s.io
-        version: v1
-        kind: NetworkPolicy
-      patch: |-
+    # The Namespace belongs to cluster/apps/flux-system; two owners would keep overwriting its labels.
+    - patch: |-
         $patch: delete
-        apiVersion: networking.k8s.io/v1
-        kind: NetworkPolicy
+        apiVersion: v1
+        kind: Namespace
         metadata:
-          name: not-used
+          name: flux-system
+      target:
+        kind: Namespace

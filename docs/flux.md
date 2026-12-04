@@ -55,14 +55,33 @@ flux reconcile -n flux-system kustomization flux-cluster
 
 ## What Gets Installed
 
-`cluster/bootstrap/kustomization.yaml` installs Flux `v2.7.5` from `github.com/fluxcd/flux2/manifests/install` and patches out the built-in Flux NetworkPolicies.
+`cluster/bootstrap/kustomization.yaml` installs the controllers, CRDs and NetworkPolicies from `cluster/base/flux-system/gotk-components.yaml`.
 
 `cluster/flux/flux-system/flux-cluster.yaml` creates:
 
 - `GitRepository/flux-cluster`, pointing at the public `https://github.com/maksimkurb/home-ops` repo, branch `main`.
 - `Kustomization/flux-cluster`, pointing at `./cluster/flux`.
 
-`cluster/flux/flux-system/flux-installation.yaml` lets Flux manage its own controller install from Flux upstream after the initial bootstrap.
+`cluster/flux/flux-system/flux-installation.yaml` creates `Kustomization/flux-installation`, which applies `cluster/base/flux-system`,
+so Flux manages its own controllers. It has `prune: false`: remove obsolete Flux objects from the cluster by hand.
+
+## Upgrade Flux
+
+Merging a new `cluster/base/flux-system/gotk-components.yaml` upgrades the running controllers.
+
+Before merging a new minor version:
+
+1. Read the release notes of every minor version being crossed, including the controller changelogs.
+2. Run `flux migrate`. It writes to the cluster: `--dry-run` only applies together with `--path`.
+3. Check that the sources are reachable: restarted controllers fetch the repository and charts again.
+
+After merging, run `flux check`.
+
+If the controllers cannot reconcile themselves, revert the commit in Git and apply the working manifests by hand:
+
+```sh
+kubectl apply --server-side --force-conflicts -k cluster/base/flux-system
+```
 
 ## GitHub Tokens
 
