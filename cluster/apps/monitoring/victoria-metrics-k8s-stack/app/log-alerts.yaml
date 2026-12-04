@@ -1,0 +1,81 @@
+---
+# A second vmalert that evaluates LogsQL rules against VictoriaLogs.
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMAlert
+metadata:
+  name: logs
+  namespace: monitoring
+spec:
+  image:
+    tag: v1.157.0
+  ruleSelector:
+    matchLabels:
+      vmalert: logs
+  evaluationInterval: 1m
+  datasource:
+    url: http://victoria-logs-victoria-logs-single-server.monitoring.svc.cluster.local.:9428
+  notifiers:
+    - url: http://vmalertmanager-vm-k8s-stack-0.vmalertmanager-vm-k8s-stack.monitoring.svc.cluster.local.:9093
+  remoteWrite:
+    url: http://vmsingle-vm-k8s-stack.monitoring.svc.cluster.local.:8428
+  remoteRead:
+    url: http://vmsingle-vm-k8s-stack.monitoring.svc.cluster.local.:8428
+  podMetadata:
+    labels:
+      access.home/victoria-logs: "true"
+      access.home/vmsingle: "true"
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+---
+# Blocked traffic from private addresses: pods, the node and the LANs.
+# The flows come from the Hubble drop export of Cilium.
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: network-drops
+  namespace: monitoring
+  labels:
+    vmalert: logs
+spec:
+  groups:
+    - name: network.drops
+      type: vlogs
+      interval: 1m
+      rules:
+        - alert: NetworkPolicyDrops
+          expr: |
+            _time:15m "flow.verdict":DROPPED "flow.drop_reason_desc":=POLICY_DENIED
+            ("flow.IP.source":ipv4_range("10.0.0.0/8") or "flow.IP.source":ipv4_range("172.16.0.0/12") or "flow.IP.source":ipv4_range("192.168.0.0/16"))
+            -"flow.l4.ICMPv4.type":*
+            | stats by ("flow.source.namespace", "flow.source.pod_name", "flow.IP.source", "flow.destination.namespace", "flow.destination.pod_name", "flow.IP.destination", "flow.l4.TCP.destination_port", "flow.l4.UDP.destination_port") count() as packets
+            | rename "flow.source.namespace" as src_namespace, "flow.source.pod_name" as src_pod, "flow.IP.source" as src_ip, "flow.destination.namespace" as dst_namespace, "flow.destination.pod_name" as dst_pod, "flow.IP.destination" as dst_ip, "flow.l4.TCP.destination_port" as tcp_port, "flow.l4.UDP.destination_port" as udp_port
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Network policy blocks
+              {{ if $labels.src_pod }}{{ $labels.src_namespace }}/{{ $labels.src_pod }}{{ else }}{{ $labels.src_ip }}{{ end }}
+              -> {{ if $labels.dst_pod }}{{ $labels.dst_namespace }}/{{ $labels.dst_pod }}{{ else }}{{ $labels.dst_ip }}{{ end }}
+              {{ if $labels.tcp_port }}TCP {{ $labels.tcp_port }}{{ else }}UDP {{ $labels.udp_port }}{{ end }}
+              ({{ $value }} packets in 15m)
+        # A Service has no backend for the port: usually a missing port or protocol.
+        # The threshold skips the short gap while a pod restarts.
+        - alert: ServicePortUnreachable
+          expr: |
+            _time:15m "flow.verdict":DROPPED "flow.drop_reason_desc":=SERVICE_BACKEND_NOT_FOUND
+            ("flow.IP.source":ipv4_range("10.0.0.0/8") or "flow.IP.source":ipv4_range("172.16.0.0/12") or "flow.IP.source":ipv4_range("192.168.0.0/16"))
+            | stats by ("flow.source.namespace", "flow.source.pod_name", "flow.IP.source", "flow.IP.destination", "flow.l4.TCP.destination_port", "flow.l4.UDP.destination_port") count() as packets
+            | filter packets:>5
+            | rename "flow.source.namespace" as src_namespace, "flow.source.pod_name" as src_pod, "flow.IP.source" as src_ip, "flow.IP.destination" as dst_ip, "flow.l4.TCP.destination_port" as tcp_port, "flow.l4.UDP.destination_port" as udp_port
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Nothing listens on {{ $labels.dst_ip }}
+              {{ if $labels.tcp_port }}TCP {{ $labels.tcp_port }}{{ else }}UDP {{ $labels.udp_port }}{{ end }},
+              requested by {{ if $labels.src_pod }}{{ $labels.src_namespace }}/{{ $labels.src_pod }}{{ else }}{{ $labels.src_ip }}{{ end }}
