@@ -210,6 +210,10 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/monitoring/gatus/FLUX_WEBHOOK_SVC_URL` | config | Gatus: URL проверки webhook Flux внутри кластера | — |
 | `k8s/monitoring/gatus/FRIGATE_TKH2_CAMERA_NAME` | config | Gatus: имя камеры Frigate в проверке дома tkh2 | — |
 | `k8s/monitoring/gatus/N8N_WEBHOOK_INGRESS_URL` | config | Gatus: URL проверки webhook n8n через ingress | — |
+| `k8s/monitoring/gatus/SITE_H1` | config | Gatus: отображаемое имя площадки h1 | — |
+| `k8s/monitoring/gatus/SITE_H2` | config | Gatus: отображаемое имя площадки h-2 | — |
+| `k8s/monitoring/gatus/SITE_H_VAL` | config | Gatus: отображаемое имя площадки h-val | — |
+| `k8s/monitoring/gatus/SITE_TKH2` | config | Gatus: отображаемое имя площадки tkh2 | — |
 | `k8s/monitoring/gatus/TELEGRAM_CHAT_ID` | config | Gatus: ID чата Telegram для алертов | — |
 | `k8s/monitoring/gatus/TELEGRAM_OVERRIDE_CHAT_ID` | config | Gatus: ID чата Telegram для переопределения алертов | — |
 | `k8s/monitoring/gatus/TELEGRAM_TOKEN` | external | Gatus: токен Telegram-бота для алертов | — |

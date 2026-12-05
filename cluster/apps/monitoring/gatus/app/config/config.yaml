@@ -7,7 +7,7 @@ alerting:
     token: "$${GATUS_TELEGRAM_TOKEN}"
     id: "$${GATUS_TELEGRAM_CHAT_ID}"
     overrides:
-      - group: tkh2-cctv
+      - group: $${GATUS_SITE_TKH2}-cctv
         # tkh2 CCTV group
         id: "$${GATUS_TELEGRAM_OVERRIDE_CHAT_ID}"
 
@@ -1817,8 +1817,8 @@ endpoints:
 
   # --- tkh2-cctv ---
 
-  - name: icmp-router-tkh2-public
-    group: tkh2-cctv
+  - name: icmp-router-$${GATUS_SITE_TKH2}-public
+    group: $${GATUS_SITE_TKH2}-cctv
     url: "icmp://h-5.node.${SECRET_UNIBOT_DOMAIN}"
     interval: 1m
     conditions:
@@ -1827,8 +1827,8 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: icmp-router-tkh2-private
-    group: tkh2-cctv
+  - name: icmp-router-$${GATUS_SITE_TKH2}-private
+    group: $${GATUS_SITE_TKH2}-cctv
     url: "icmp://10.9.5.61"
     interval: 1m
     conditions:
@@ -1837,8 +1837,8 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: icmp-router-tkh2-routing
-    group: tkh2-cctv
+  - name: icmp-router-$${GATUS_SITE_TKH2}-routing
+    group: $${GATUS_SITE_TKH2}-cctv
     url: "icmp://192.168.62.1"
     interval: 1m
     conditions:
@@ -1847,8 +1847,8 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: icmp-camera-tkh2-private
-    group: tkh2-cctv
+  - name: icmp-camera-$${GATUS_SITE_TKH2}-private
+    group: $${GATUS_SITE_TKH2}-cctv
     url: "icmp://192.168.62.111"
     interval: 1m
     conditions:
@@ -1857,8 +1857,8 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: frigate-camera-tkh2
-    group: tkh2-cctv
+  - name: frigate-camera-$${GATUS_SITE_TKH2}
+    group: $${GATUS_SITE_TKH2}-cctv
     url: "http://frigate.home:5000/api/stats"
     interval: 1m
     conditions:
@@ -1920,7 +1920,7 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: icmp-site-a-router
+  - name: icmp-$${GATUS_SITE_H2}-router
     group: network-routing
     url: "icmp://192.168.100.1"
     interval: 60s
@@ -1930,7 +1930,7 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: icmp-site-a-server
+  - name: icmp-$${GATUS_SITE_H2}-server
     group: network-routing
     url: "icmp://192.168.100.1"
     interval: 60s
@@ -1940,7 +1940,7 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: icmp-site-b-router
+  - name: icmp-$${GATUS_SITE_H_VAL}-router
     group: network-routing
     url: "icmp://192.168.67.1"
     interval: 60s
@@ -1960,7 +1960,7 @@ endpoints:
   # login, so it is off until the Authorization header is filled in:
   #   printf 'user:password' | base64
   # then set enabled: true). Keep upstream_dns in sync with adguardhome.yaml on the router.
-  - name: adguard-upstreams-router-h1
+  - name: adguard-upstreams-router-$${GATUS_SITE_H1}
     group: network-dns
     enabled: false
     url: "http://192.168.40.1:3000/control/test_upstream_dns"
@@ -1986,7 +1986,7 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: dns-adguard-router-h1
+  - name: dns-adguard-router-$${GATUS_SITE_H1}
     group: network-dns
     url: "10.199.199.199:54"
     dns:
@@ -2000,7 +2000,7 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: dns-dnsmasq-router-h1
+  - name: dns-dnsmasq-router-$${GATUS_SITE_H1}
     group: network-dns
     url: "192.168.40.1:53"
     dns:
@@ -2014,7 +2014,7 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: dns-gosuslugi-router-h1
+  - name: dns-gosuslugi-router-$${GATUS_SITE_H1}
     group: network-dns
     url: "192.168.40.1:53"
     dns:
@@ -2028,7 +2028,7 @@ endpoints:
       - type: telegram
         send-on-resolved: true
 
-  - name: dns-youtube-router-h1
+  - name: dns-youtube-router-$${GATUS_SITE_H1}
     group: network-dns
     url: "192.168.40.1:53"
     dns:
