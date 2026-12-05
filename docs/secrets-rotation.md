@@ -1,8 +1,9 @@
 # Secret Rotation Plan
 
 Every ciphertext that ever was in the public Git history must be treated as readable in the future: SOPS used an age X25519 key,
-which a sufficiently large quantum computer would break, and the history cannot be recalled. Moving the values to Bitwarden does not change
-that. They have to be replaced.
+which a sufficiently large quantum computer would break. The old ciphertext can be removed from the Git history
+([sops-history-scrub.md](sops-history-scrub.md)), but the copies that already exist cannot be recalled, and moving the values to
+Bitwarden does not change that either. They have to be replaced.
 
 ## Rotation Classes
 
