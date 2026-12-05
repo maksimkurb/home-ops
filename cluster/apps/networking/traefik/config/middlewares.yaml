@@ -242,4 +242,4 @@ spec:
         CheckOnEveryRequest: true
         AssertClaims:
           - Name: groups
-            AnyOf: [frigate-admin, frigate-khoroshkina, frigate-tkh2, frigate-home]
+            AnyOf: [frigate-admin, frigate-tkh2, frigate-home]
