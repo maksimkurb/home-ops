@@ -144,7 +144,7 @@ The actual list of permissions is in `/usr/share/rpcd/acl.d/rpc-ro.json` on the 
     culprit. Look at `keen-pbr-dnsmasq`, `config-adguardhome`, `agh-stats`, `dnsmasq metrics` and `syslog-errors`.
   - **`NXDOMAIN` is an answer, not an outage.** If a resolver answers `NXDOMAIN` or no answers over UDP while TCP and the control name are fine (the verdict
     says "UDP/53 answers are rewritten or dropped on the path"), the provider's path is tampering with plain UDP DNS for that name. Resolver 8.8.8.8 does this
-    to `youtube.com` on routers behind the Saratov provider (router-3sad, router-tkh2), router-kaz is not affected. Do not raise an alert for it: alert on
+    to `youtube.com` on routers behind one of the providers (router-h1, router-tkh2), router-kaz is not affected. Do not raise an alert for it: alert on
     `no answer` over both UDP and TCP, on the router's own resolver failing, or on `delta`/`tunnel-path` showing real loss.
   - Several resolvers say `no answer` at once, including ones that go through a tunnel (the `routing` view shows which interface each target uses): check `tunnel-path` and `delta` for that tunnel.
   - In `conntrack`, `count` close to `max`: the table is full. Look at the top `dst` and `dport` and at `kernel` (`table full`).
@@ -184,7 +184,7 @@ If the view you need does not exist, tell the human. New views are added to the 
   if the script and the list disagree (`rpc-ro-view --list`). Do not add a view that prints secrets.
 - A view with arguments goes into `rpc_ro_views_with_args` and gets an ACL pattern (`<view> *`), so the script must validate every argument itself. Only `test-routing` does this today; copy its checks.
 - Some settings are per router and live in `inventory/host_vars/<host>/<host>.yaml`, not in the role defaults: `rpc_ro_tunnel_ifaces` (the AWG interfaces that
-  `tunnel-path` and `mtu` probe; a hub such as router-3sad lists only its client tunnel, otherwise it would probe every client endpoint) and
+  `tunnel-path` and `mtu` probe; a hub such as router-h1 lists only its client tunnel, otherwise it would probe every client endpoint) and
   `rpc_ro_mtu_inner_targets` (the far end of each tunnel, `{host, dev}`; it must answer `ping -I <dev> <host>` on that router). A router without them is probed
   on every AWG endpoint and has no in-tunnel DF test. All three routers are filled in; for a new one run `awg show all endpoints` and
   `ping -I <iface> <peer address>` on it first.
