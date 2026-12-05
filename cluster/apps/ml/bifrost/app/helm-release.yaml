@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: maximhq/bifrost
-              tag: v2.7.0@sha256:5d36913face05d0c55119846fd4bba12f1f7f973b8db40a9df8ff606aad01bfc
+              tag: v2.8.0@sha256:0aabbad1f76822d03071470fc1fdd05957392f5568080b74410f5a852123afc5
             env:
               BIFROST_ADMIN_USERNAME: admin
               BIFROST_ADMIN_PASSWORD:
