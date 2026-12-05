@@ -86,7 +86,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/default/minecraft-server/CURSEFORGE_API_KEY` | dead | Приложение не развёрнуто (default/minecraft-server) | `cluster/apps/default/minecraft-server/secret.sops.yaml` |
 | `k8s/default/minecraft-server/MINIO_ROOT_USER` | dead | Приложение не развёрнуто (default/minecraft-server) | `cluster/apps/default/minecraft-server/secret.sops.yaml` |
 | `k8s/default/minecraft-server/RCON_PASSWORD` | dead | Приложение не развёрнуто (default/minecraft-server) | `cluster/apps/default/minecraft-server/secret.sops.yaml` |
-| `k8s/default/orthanc-env/ORTHANC__REGISTERED_USERS__admin` | dead | Orthanc: пароль admin, не используется (вход закрыт OIDC и сетевой политикой) | default/orthanc-env `ORTHANC__REGISTERED_USERS__admin` |
 | `k8s/default/paperless/PAPERLESS_ADMIN_PASSWORD` | coord | Paperless: начальный пароль администратора | default/paperless `PAPERLESS_ADMIN_PASSWORD` |
 | `k8s/default/paperless/PAPERLESS_ADMIN_USER` | config | Paperless: логин администратора | default/paperless `PAPERLESS_ADMIN_USER` |
 | `k8s/default/paperless/PAPERLESS_SECRET_KEY` | auto | Paperless: Django secret key, смена разлогинит всех | default/paperless `PAPERLESS_SECRET_KEY` |
@@ -128,7 +127,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/home/frigate-secret/FRIGATE_CAMERA_HALLWAY_ONVIF_IP` | config | Камера в коридоре: IP для ONVIF | home/frigate-secret `FRIGATE_CAMERA_HALLWAY_ONVIF_IP` |
 | `k8s/home/frigate-secret/FRIGATE_CAMERA_HALLWAY_ONVIF_PASSWORD` | coord | Камера в коридоре: пароль ONVIF | home/frigate-secret `FRIGATE_CAMERA_HALLWAY_ONVIF_PASSWORD` |
 | `k8s/home/frigate-secret/FRIGATE_CAMERA_HALLWAY_ONVIF_USERNAME` | config | Камера в коридоре: пользователь ONVIF | home/frigate-secret `FRIGATE_CAMERA_HALLWAY_ONVIF_USERNAME` |
-| `k8s/home/frigate-secret/FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL` | dead | Заменяется на `..._TKH2_...`, удалить после перехода | home/frigate-secret |
 | `k8s/home/frigate-secret/FRIGATE_CAMERA_TKH2_HOUSE_CCTV1_RTSP_URL` | coord | Камера дома tkh2: RTSP URL с паролем | home/frigate-secret `FRIGATE_CAMERA_TKH2_HOUSE_CCTV1_RTSP_URL` |
 | `k8s/home/frigate-secret/FRIGATE_MQTT_PASSWORD` | coord | Frigate: пароль MQTT (должен совпадать с mosquitto) | home/frigate-secret `FRIGATE_MQTT_PASSWORD` |
 | `k8s/home/frigate-secret/FRIGATE_MQTT_USERNAME` | config | Frigate: пользователь MQTT | home/frigate-secret `FRIGATE_MQTT_USERNAME` |
@@ -217,11 +215,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/monitoring/gatus/TELEGRAM_CHAT_ID` | config | Gatus: ID чата Telegram для алертов | — |
 | `k8s/monitoring/gatus/TELEGRAM_OVERRIDE_CHAT_ID` | config | Gatus: ID чата Telegram для переопределения алертов | — |
 | `k8s/monitoring/gatus/TELEGRAM_TOKEN` | external | Gatus: токен Telegram-бота для алертов | — |
-| `k8s/monitoring/gatus-config/config.yaml.b64.0` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.1` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.2` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.3` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.4` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
 | `k8s/monitoring/grafana-admin-secret/admin-password` | coord | Grafana: пароль администратора | monitoring/grafana-admin-secret `admin-password` |
 | `k8s/monitoring/grafana-admin-secret/admin-user` | config | Grafana: логин администратора | monitoring/grafana-admin-secret `admin-user` |
 | `k8s/monitoring/keen-pbr-metrics-auth/password_55_1` | coord | Метрики keen-pbr роутера 192.168.55.1: пароль | monitoring/keen-pbr-metrics-auth `password_55_1` |
