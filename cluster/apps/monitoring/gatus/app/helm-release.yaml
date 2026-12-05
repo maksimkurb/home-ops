@@ -25,6 +25,9 @@ spec:
             image:
               repository: ghcr.io/twin/gatus
               tag: v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415
+            envFrom:
+              - secretRef:
+                  name: gatus-env
             resources:
               requests:
                 cpu: 50m
@@ -76,9 +79,8 @@ spec:
     persistence:
       config:
         enabled: true
-        type: secret
+        type: configMap
         name: gatus-config
-        defaultMode: 0555
         globalMounts:
           - path: /config/config.yaml
             subPath: config.yaml

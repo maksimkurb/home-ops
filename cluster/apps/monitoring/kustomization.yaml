@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - oidc.yaml
+  - postgres-reader.yaml
   # - generic-rules
   - ./gatus/ks.yaml
   - ./grafana/ks.yaml

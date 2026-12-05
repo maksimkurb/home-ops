@@ -1,0 +1,2139 @@
+---
+storage:
+  type: postgres
+  path: "postgres://gatus:$${GATUS_DB_PASSWORD}@homelab-pgsql.database.svc:5432/gatus?sslmode=disable"
+alerting:
+  telegram:
+    token: "$${GATUS_TELEGRAM_TOKEN}"
+    id: "$${GATUS_TELEGRAM_CHAT_ID}"
+    overrides:
+      - group: tkh2-cctv
+        # tkh2 CCTV group
+        id: "$${GATUS_TELEGRAM_OVERRIDE_CHAT_ID}"
+
+endpoints:
+  # --- ns-database ---
+
+  - name: tcp-postgresql
+    group: ns-database
+    url: "tcp://homelab-pgsql.database:5432"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-default ---
+
+  - name: router-dashboard-svc
+    group: ns-default
+    url: "http://ext-svc-router-dashboard.default/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: router-outbound-ingress
+    group: ns-default
+    url: "https://${SECRET_ROUTER_OUTBOUND_HOST}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: router-cloudflare-ingress
+    group: ns-default
+    url: "https://${SECRET_ROUTER_CLOUDFLARE_HOST}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: firefly-iii-svc
+    group: ns-default
+    url: "http://firefly-iii.default:8080/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: firefly-iii-ingress
+    group: ns-default
+    url: "https://firefly.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: grist-svc
+    group: ns-default
+    url: "http://grist-main.default/status"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: grist-ingress
+    group: ns-default
+    url: "https://grist.${SECRET_PUBLIC_DOMAIN}/status"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-grist-redis
+    group: ns-default
+    url: "tcp://grist-redis.default:6379"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: homepage-svc
+    group: ns-default
+    url: "http://homepage-app.default:3000/api/healthcheck"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: homepage-ingress
+    group: ns-default
+    url: "https://start.${SECRET_PUBLIC_DOMAIN}/api/healthcheck"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: homepage-icons-svc
+    group: ns-default
+    url: "http://homepage-icons.default:4050/home-assistant.svg"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: homepage-icons-ingress
+    group: ns-default
+    url: "https://start.${SECRET_PUBLIC_DOMAIN}/icons/home-assistant.svg"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: kopia-svc
+    group: ns-default
+    url: "http://kopia.default/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: kopia-ingress-private
+    group: ns-default
+    url: "https://kopia.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-rustdesk
+    group: ns-default
+    url: "tcp://rustdesk.default:21116"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: minio-api-svc
+    group: ns-default
+    url: "http://minio.default:9000/minio/health/live"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # This intentionally fails if the public s3 route is not actually wired to the MinIO API port.
+  - name: minio-api-ingress
+    group: ns-default
+    url: "https://s3.${SECRET_PUBLIC_DOMAIN}/minio/health/live"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: minio-console-svc
+    group: ns-default
+    url: "http://minio.default:9001/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: minio-console-ingress
+    group: ns-default
+    url: "https://s3-console.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: orthanc-svc
+    group: ns-default
+    url: "http://orthanc-main.default:8042/system"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+
+  - name: orthanc-ingress
+    group: ns-default
+    url: "https://orthanc.${SECRET_PUBLIC_DOMAIN}/system"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: paperless-svc
+    group: ns-default
+    url: "http://paperless-app.default:8000/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: paperless-ingress
+    group: ns-default
+    url: "https://paperless.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-paperless-redis
+    group: ns-default
+    url: "tcp://paperless-redis.default:6379"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: plik-svc
+    group: ns-default
+    url: "http://plik.default:8080/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+
+  - name: plik-ingress
+    group: ns-default
+    url: "https://plik.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: scanservjs-svc
+    group: ns-default
+    url: "http://scanservjs.default:8080/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: scanservjs-ingress
+    group: ns-default
+    url: "https://scanservjs.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: sftpgo-svc
+    group: ns-default
+    url: "http://sftpgo.default:13280/healthz"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: sftpgo-ingress
+    group: ns-default
+    url: "https://f.${SECRET_PUBLIC_DOMAIN}/healthz"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: sftpgo-dav-svc
+    group: ns-default
+    url: "http://sftpgo.default:13288/"
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: sftpgo-dav-ingress
+    group: ns-default
+    url: "https://f.${SECRET_PUBLIC_DOMAIN}/dav/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-sftpgo-sftp
+    group: ns-default
+    url: "tcp://sftpgo.default:13222"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: stirling-pdf-svc
+    group: ns-default
+    url: "http://stirling-pdf.default:8080/api/v1/info/status"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: stirling-pdf-ingress
+    group: ns-default
+    url: "https://stirling-pdf.${SECRET_PUBLIC_DOMAIN}/api/v1/info/status"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: syncthing-svc
+    group: ns-default
+    url: "http://syncthing-main.default:8384/rest/noauth/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: syncthing-ingress-private
+    group: ns-default
+    url: "https://syncthing.${SECRET_PRIVATE_DOMAIN}/rest/noauth/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: snapotter-svc
+    group: ns-default
+    url: "http://snapotter-main.default:1349/api/v1/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: snapotter-ingress
+    group: ns-default
+    url: "https://snapotter.${SECRET_PUBLIC_DOMAIN}/api/v1/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: frappe-svc
+    group: ns-default
+    url: "http://frappe-main.default:8080/api/method/ping"
+    client:
+      headers:
+        Host: "erp.${SECRET_PUBLIC_DOMAIN}"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: frappe-ingress
+    group: ns-default
+    url: "https://erp.${SECRET_PUBLIC_DOMAIN}/api/method/ping"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: openwrt-asu-svc
+    group: ns-default
+    url: "http://openwrt-asu.default:8000/"
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: openwrt-asu-ingress-private
+    group: ns-default
+    url: "https://asu.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-downloads ---
+
+  - name: seerr-svc
+    group: ns-downloads
+    url: "http://seerr.downloads/api/v1/status?checkUpdateAvailable=false"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: seerr-ingress
+    group: ns-downloads
+    url: "https://seerr.${SECRET_PUBLIC_DOMAIN}/api/v1/status?checkUpdateAvailable=false"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: jellyseerr-redirect-ingress
+    group: ns-downloads
+    url: "https://jellyseerr.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: prowlarr-svc
+    group: ns-downloads
+    url: "http://prowlarr.downloads/ping"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: prowlarr-ingress
+    group: ns-downloads
+    url: "https://prowlarr.${SECRET_PUBLIC_DOMAIN}/ping"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: qbittorrent-svc
+    group: ns-downloads
+    url: "http://qbittorrent.downloads:50400/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: qbittorrent-ingress-private
+    group: ns-downloads
+    url: "https://qbittorrent.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: radarr-svc
+    group: ns-downloads
+    url: "http://radarr.downloads/ping"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: radarr-ingress
+    group: ns-downloads
+    url: "https://radarr.${SECRET_PUBLIC_DOMAIN}/ping"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: sonarr-svc
+    group: ns-downloads
+    url: "http://sonarr.downloads/ping"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: sonarr-ingress
+    group: ns-downloads
+    url: "https://sonarr.${SECRET_PUBLIC_DOMAIN}/ping"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-flux-system ---
+
+  - name: capacitor-svc
+    group: ns-flux-system
+    url: "http://capacitor.flux-system:9000/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: capacitor-ingress-private
+    group: ns-flux-system
+    url: "https://capacitor.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # Flux receiver has no unauthenticated health URL; service-level check is TCP.
+  - name: flux-webhook-svc
+    group: ns-flux-system
+    url: "$${GATUS_FLUX_WEBHOOK_SVC_URL}"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # Receiver paths require a secret token, so this is TLS/hostname/backend reachability rather than an application 200 check.
+  - name: flux-webhook-ingress
+    group: ns-flux-system
+    url: "$${GATUS_FLUX_WEBHOOK_INGRESS_URL}"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-home ---
+
+  - name: frigate-svc
+    group: ns-home
+    url: "http://frigate.home:5000/api/version"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: frigate-ingress
+    group: ns-home
+    url: "https://frigate.${SECRET_PUBLIC_DOMAIN}/api/version"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-frigate-rtsp
+    group: ns-home
+    url: "tcp://frigate-streams.home:8554"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: home-assistant-svc
+    group: ns-home
+    url: "http://home-assistant.home:8123/manifest.json"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: home-assistant-ingress
+    group: ns-home
+    url: "https://hass.${SECRET_PUBLIC_DOMAIN}/manifest.json"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: home-assistant-code-server-svc
+    group: ns-home
+    url: "http://home-assistant-code-server.home:8080/healthz"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: home-assistant-code-server-ingress-private
+    group: ns-home
+    url: "https://hass-config.${SECRET_PRIVATE_DOMAIN}/healthz"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-mosquitto
+    group: ns-home
+    url: "tcp://mosquitto.home:1883"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: n8n-svc
+    group: ns-home
+    url: "http://n8n.home:8080/healthz/readiness"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: n8n-ingress-private
+    group: ns-home
+    url: "https://n8n.${SECRET_PRIVATE_DOMAIN}/healthz/readiness"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: n8n-webhook-ingress
+    group: ns-home
+    url: "$${GATUS_N8N_WEBHOOK_INGRESS_URL}"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: node-red-svc
+    group: ns-home
+    url: "http://node-red.home:1880/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: node-red-ingress-private
+    group: ns-home
+    url: "https://nodered.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: zigbee2mqtt-svc
+    group: ns-home
+    url: "http://zigbee2mqtt.home:8080/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: zigbee2mqtt-ingress-private
+    group: ns-home
+    url: "https://z2m.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-kube-system ---
+
+  - name: hubble-ui-svc
+    group: ns-kube-system
+    url: "http://hubble-ui.kube-system/"
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: hubble-ui-ingress-private
+    group: ns-kube-system
+    url: "https://hubble.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-messaging ---
+
+  - name: tcp-mumble
+    group: ns-messaging
+    url: "tcp://mumble.messaging:64738"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-teamspeak
+    group: ns-messaging
+    url: "tcp://teamspeak.messaging:30033"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: ntfy-svc
+    group: ns-messaging
+    url: "http://ntfy.messaging/v1/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: ntfy-ingress
+    group: ns-messaging
+    url: "https://unified-push.${SECRET_PUBLIC_DOMAIN}/v1/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-synapse-svc
+    group: ns-messaging
+    url: "http://ess-community-synapse.messaging:8008/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-synapse-ingress
+    group: ns-messaging
+    url: "https://synapse.matrix.${SECRET_PUBLIC_DOMAIN}/_matrix/client/versions"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-element-web-svc
+    group: ns-messaging
+    url: "http://ess-community-element-web.messaging/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-element-web-ingress
+    group: ns-messaging
+    url: "https://matrix.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-element-admin-svc
+    group: ns-messaging
+    url: "http://ess-community-element-admin.messaging:8080/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1500ms"
+
+  - name: matrix-element-admin-ingress
+    group: ns-messaging
+    url: "https://admin.matrix.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-auth-service-svc
+    group: ns-messaging
+    url: "tcp://ess-community-matrix-authentication-service.messaging:8080"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-auth-service-ingress
+    group: ns-messaging
+    url: "https://account.matrix.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-rtc-auth-svc
+    group: ns-messaging
+    url: "http://ess-community-matrix-rtc-authorisation.messaging:8080/healthz"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: matrix-rtc-auth-ingress
+    group: ns-messaging
+    url: "https://mrtc.matrix.${SECRET_PUBLIC_DOMAIN}/healthz"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-media ---
+
+  - name: immich-server-svc
+    group: ns-media
+    url: "http://immich-server.media:2283/api/server/ping"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: immich-server-ingress
+    group: ns-media
+    url: "https://photos.${SECRET_PUBLIC_DOMAIN}/api/server/ping"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: http-immich-ml
+    group: ns-media
+    url: "http://immich-machine-learning.media:3003/ping"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-immich-redis
+    group: ns-media
+    url: "tcp://immich-redis.media:6379"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: jellyfin-svc
+    group: ns-media
+    url: "http://jellyfin.media:8096/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: jellyfin-ingress
+    group: ns-media
+    url: "https://jellyfin.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: jellyfin-cf-ingress
+    group: ns-media
+    url: "https://jellyfin-cf.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-ml ---
+
+  - name: mcphub-svc
+    group: ns-ml
+    url: "http://mcphub.ml:3000/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: mcphub-ingress-private
+    group: ns-ml
+    url: "https://mcphub.${SECRET_PRIVATE_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: printguard-svc
+    group: ns-ml
+    url: "http://printguard.ml:8000/api/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: printguard-ingress-private
+    group: ns-ml
+    url: "https://printguard.${SECRET_PRIVATE_DOMAIN}/api/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-monitoring ---
+
+  - name: grafana-svc
+    group: ns-monitoring
+    url: "http://grafana.monitoring/api/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: grafana-ingress
+    group: ns-monitoring
+    url: "https://grafana.${SECRET_PUBLIC_DOMAIN}/api/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: scrutiny-svc
+    group: ns-monitoring
+    url: "http://scrutiny-web.monitoring:8080/api/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: scrutiny-ingress-private
+    group: ns-monitoring
+    url: "https://scrutiny.${SECRET_PRIVATE_DOMAIN}/api/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # The API route is protected with Traefik BasicAuth; 401 proves the route and auth middleware are active.
+  - name: scrutiny-api-ingress-private
+    group: ns-monitoring
+    url: "https://scrutiny-api.${SECRET_PRIVATE_DOMAIN}/api/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 401"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vmagent-svc
+    group: ns-monitoring
+    url: "http://vmagent-vm-k8s-stack.monitoring:8429/-/ready"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vmagent-ingress-private
+    group: ns-monitoring
+    url: "https://vmagent.${SECRET_PRIVATE_DOMAIN}/-/ready"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vmalert-svc
+    group: ns-monitoring
+    url: "http://vmalert-vm-k8s-stack.monitoring:8080/-/ready"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vmalert-ingress-private
+    group: ns-monitoring
+    url: "https://vmalert.${SECRET_PRIVATE_DOMAIN}/-/ready"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: alertmanager-svc
+    group: ns-monitoring
+    url: "http://vmalertmanager-vm-k8s-stack.monitoring:9093/-/ready"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: alertmanager-ingress-private
+    group: ns-monitoring
+    url: "https://alertmanager.${SECRET_PRIVATE_DOMAIN}/-/ready"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vmsingle-svc
+    group: ns-monitoring
+    url: "http://vmsingle-vm-k8s-stack.monitoring:8428/-/ready"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vmsingle-ingress-private
+    group: ns-monitoring
+    url: "https://vmsingle.${SECRET_PRIVATE_DOMAIN}/-/ready"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-networking ---
+
+  - name: CrowdSec AppSec canary
+    group: security
+    url: https://echo-server.${SECRET_PUBLIC_DOMAIN}/crowdsec-test-NtktlJHV4TfBSK3wvlhiOBnl
+    interval: 5m
+    conditions:
+      - "[STATUS] == 451"
+
+  - name: echo-server-svc
+    group: ns-networking
+    url: "http://echo-server.networking:8080/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: echo-server-ingress
+    group: ns-networking
+    url: "https://echo-server.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: echo-server-auth-ingress
+    group: ns-networking
+    url: "https://echo-server-auth.${SECRET_PUBLIC_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: echo-server-ingress-private
+    group: ns-networking
+    url: "https://echo-server.${SECRET_PRIVATE_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: echo-server-auth-ingress-private
+    group: ns-networking
+    url: "https://echo-server.${SECRET_PRIVATE_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: traefik-public-svc
+    group: ns-networking
+    url: "tcp://traefik-public.networking:443"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: traefik-private-svc
+    group: ns-networking
+    url: "tcp://traefik-private.networking:443"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: traefik-ingress
+    group: ns-networking
+    url: "https://traefik.${SECRET_PUBLIC_DOMAIN}/dashboard/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: traefik-ingress-private
+    group: ns-networking
+    url: "https://traefik.${SECRET_PRIVATE_DOMAIN}/dashboard/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: speedtest-svc
+    group: ns-networking
+    url: "http://speedtest.networking:8080/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: speedtest-ingress
+    group: ns-networking
+    url: "https://speedtest.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: speedtest-cf-ingress
+    group: ns-networking
+    url: "https://speedtest-cf.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: speedtest-direct-ingress
+    group: ns-networking
+    url: "https://speedtest-direct.${SECRET_PUBLIC_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: speedtest-ingress-private
+    group: ns-networking
+    url: "https://speedtest.${SECRET_PRIVATE_DOMAIN}/"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- ns-security ---
+
+  - name: authelia-svc
+    group: ns-security
+    url: "http://authelia.security:8000/api/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: authelia-ingress
+    group: ns-security
+    url: "https://auth.${SECRET_PUBLIC_DOMAIN}/api/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-authelia-redis
+    group: ns-security
+    url: "tcp://authelia-redis.security:6379"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: crowdsec-lapi-svc
+    group: ns-security
+    url: "http://crowdsec-service.security:8080/health"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: crowdsec-lapi-ingress-private
+    group: ns-security
+    url: "https://crowdsec-lapi.${SECRET_PRIVATE_DOMAIN}/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: crowdsec-web-ui-svc
+    group: ns-security
+    url: "http://crowdsec-web-ui.security:3000/api/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000ms"
+
+  - name: crowdsec-web-ui-ingress-private
+    group: ns-security
+    url: "https://crowdsec.${SECRET_PRIVATE_DOMAIN}/api/health"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: tcp-glauth
+    group: ns-security
+    url: "tcp://glauth.security:3893"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vaultwarden-svc
+    group: ns-security
+    url: "http://vaultwarden.security/alive"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 500ms"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vaultwarden-ingress
+    group: ns-security
+    url: "https://bitwarden.${SECRET_PUBLIC_DOMAIN}/alive"
+    client:
+      ignore-redirect: true
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- cctv ---
+
+  - name: frigate-camera-entrance
+    group: cctv
+    url: "http://frigate.home:5000/api/stats"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].cameras.frigate_entrance.camera_fps >= 1"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: frigate-camera-hallway
+    group: cctv
+    url: "http://frigate.home:5000/api/stats"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].cameras.frigate_hallway.camera_fps >= 1"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- tkh2-cctv ---
+
+  - name: icmp-router-tkh2-public
+    group: tkh2-cctv
+    url: "icmp://h-5.node.${SECRET_UNIBOT_DOMAIN}"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: icmp-router-tkh2-private
+    group: tkh2-cctv
+    url: "icmp://10.9.5.61"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: icmp-router-tkh2-routing
+    group: tkh2-cctv
+    url: "icmp://192.168.62.1"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: icmp-camera-tkh2-private
+    group: tkh2-cctv
+    url: "icmp://192.168.62.111"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: frigate-camera-tkh2
+    group: tkh2-cctv
+    url: "http://frigate.home:5000/api/stats"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].cameras.$${GATUS_FRIGATE_TKH2_CAMERA_NAME}.camera_fps >= 1"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- network-routing ---
+
+  - name: pbr-vpn-route
+    group: network-routing
+    url: "https://ifconfig.co/"
+    interval: 60s
+    client:
+      headers:
+        User-Agent: "curl/8.5.0"
+    conditions:
+      - "[STATUS] == 200"
+      # This passes only if the body does NOT contain the specific IP
+      - "[BODY] != pat(*${SECRET_ROUTER_OUTBOUND_IP}*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: pbr-clearnet-route
+    group: network-routing
+    url: "https://ipinfo.io/ip"
+    interval: 60s
+    client:
+      headers:
+        User-Agent: "curl/8.5.0"
+    conditions:
+      - "[STATUS] == 200"
+      # This passes only if the body contains the specific IP
+      - "[BODY] == pat(*${SECRET_ROUTER_OUTBOUND_IP}*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: vpn-charlie-443
+    group: network-routing
+    url: "tcp://charlie.node.${SECRET_UNIBOT_DOMAIN}:443"
+    interval: 60s
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: icmp-kaz-router
+    group: network-routing
+    url: "icmp://192.168.55.1"
+    interval: 60s
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: icmp-site-a-router
+    group: network-routing
+    url: "icmp://192.168.100.1"
+    interval: 60s
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: icmp-site-a-server
+    group: network-routing
+    url: "icmp://192.168.100.1"
+    interval: 60s
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: icmp-site-b-router
+    group: network-routing
+    url: "icmp://192.168.67.1"
+    interval: 60s
+    conditions:
+      - "[CONNECTED] == true"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+        failure-threshold: 30
+        success-threshold: 20
+
+  # --- network-dns ---
+
+  # Home router router-h1. dnsmasq :53 is what LAN clients use, AdGuardHome listens on
+  # 10.199.199.199:54 (dnsmasq forwards to it), its API is on :3000.
+  # Every upstream of AdGuardHome in one go: POST /control/test_upstream_dns (needs the web
+  # login, so it is off until the Authorization header is filled in:
+  #   printf 'user:password' | base64
+  # then set enabled: true). Keep upstream_dns in sync with adguardhome.yaml on the router.
+  - name: adguard-upstreams-router-h1
+    group: network-dns
+    enabled: false
+    url: "http://192.168.40.1:3000/control/test_upstream_dns"
+    method: POST
+    headers:
+      Content-Type: application/json
+      Authorization: "Basic $${GATUS_ADGUARD_ROUTER_H1_AUTH}"
+    body: '{"bootstrap_dns":["8.8.8.8","9.9.9.10","149.112.112.10"],"upstream_dns":["[/${SECRET_PUBLIC_DOMAIN}/]10.5.0.101","[/node.${SECRET_UNIBOT_DOMAIN}/]8.8.8.8","[/node.${SECRET_UNIBOT_DOMAIN}/]8.8.4.4","https://dns10.quad9.net/dns-query","https://dns11.quad9.net/dns-query"],"fallback_dns":[],"private_upstream":[]}'
+    interval: 5m
+    client:
+      timeout: 30s
+    conditions:
+      - "[STATUS] == 200"
+      # the body is {"<upstream>":"OK", ...}; a failing upstream carries its error text instead of OK
+      - "[BODY] == pat(*OK*)"
+      - "[BODY] != pat(*couldn't*)"
+      - "[BODY] != pat(*error*)"
+      - "[BODY] != pat(*timeout*)"
+      - "[BODY] != pat(*refused*)"
+      - "[BODY] != pat(*unreachable*)"
+      - "[BODY] != pat(*fail*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: dns-adguard-router-h1
+    group: network-dns
+    url: "10.199.199.199:54"
+    dns:
+      query-type: A
+      query-name: example.com
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == pat(*.*.*.*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: dns-dnsmasq-router-h1
+    group: network-dns
+    url: "192.168.40.1:53"
+    dns:
+      query-type: A
+      query-name: localhost
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == 127.0.0.1"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: dns-gosuslugi-router-h1
+    group: network-dns
+    url: "192.168.40.1:53"
+    dns:
+      query-type: A
+      query-name: gosuslugi.ru
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == pat(*.*.*.*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: dns-youtube-router-h1
+    group: network-dns
+    url: "192.168.40.1:53"
+    dns:
+      query-type: A
+      query-name: youtube.com
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == pat(*.*.*.*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # Second site router router-kaz (dnsmasq :53, AdGuardHome on the LAN address :54)
+  - name: dns-adguard-router-kaz
+    group: network-dns
+    url: "192.168.55.1:54"
+    dns:
+      query-type: A
+      query-name: example.com
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == pat(*.*.*.*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: dns-dnsmasq-router-kaz
+    group: network-dns
+    url: "192.168.55.1:53"
+    dns:
+      query-type: A
+      query-name: localhost
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == 127.0.0.1"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: dns-gosuslugi-router-kaz
+    group: network-dns
+    url: "192.168.55.1:53"
+    dns:
+      query-type: A
+      query-name: gosuslugi.ru
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == pat(*.*.*.*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: dns-youtube-router-kaz
+    group: network-dns
+    url: "192.168.55.1:53"
+    dns:
+      query-type: A
+      query-name: youtube.com
+    interval: 1m
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
+      - "[BODY] == pat(*.*.*.*)"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # HTTP from the cluster over the home router: gosuslugi goes direct, youtube through the VPN
+  - name: http-gosuslugi
+    group: network-dns
+    url: "https://gosuslugi.ru/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  - name: http-youtube
+    group: network-dns
+    url: "https://youtube.com/"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5s"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
+
+  # --- drives-smart ---
+
+  - name: scrutiny-SMART
+    group: drives-smart
+    url: "http://scrutiny-web.monitoring:8080/api/summary"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].data.summary.06bb6d7c-8720-5fd4-a0c6-a07a0ca7fe41.device.device_status == 0"
+      - "[BODY].data.summary.3b776918-7b21-51c1-93c0-ca042268c467.device.device_status == 0"
+      - "[BODY].data.summary.0fbd55b5-6694-597e-aaf1-acb932bfc1e7.device.device_status == 0"
+      - "[BODY].data.summary.195cae64-d2bf-5b2d-81aa-3237f945822d.device.device_status == 0"
+    alerts:
+      - type: telegram
+        send-on-resolved: true
