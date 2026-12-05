@@ -34,7 +34,7 @@ spec:
           server:
             image:
               repository: ghcr.io/maksimkurb/openwrt-asu
-              tag: latest@sha256:6860d7bedbe23eba691bbedb53c56c944a102a3523c6cd5568489771dcee5441
+              tag: latest@sha256:9c76192076dd9e28efe75def04d625bd61a401912d85b6dcbfd932e387b9004f
               pullPolicy: Always
             command:
               - uv
@@ -54,7 +54,7 @@ spec:
           worker:
             image:
               repository: ghcr.io/maksimkurb/openwrt-asu
-              tag: latest@sha256:6860d7bedbe23eba691bbedb53c56c944a102a3523c6cd5568489771dcee5441
+              tag: latest@sha256:9c76192076dd9e28efe75def04d625bd61a401912d85b6dcbfd932e387b9004f
               pullPolicy: Always
             command:
               - uv
