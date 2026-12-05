@@ -26,6 +26,8 @@ If the number of parts changes, change the items and the template in
 
 | Name | Rotation | Note | Formerly |
 |---|---|---|---|
+| `global/TIMEZONE` | config | Часовой пояс сервисов (имя из tz database) | cluster-settings `TIMEZONE` |
+| `global/TIMEZONE_FAILSAFE` | config | Часовой пояс для приложений, не принимающих основной (то же смещение UTC) | cluster-settings `TIMEZONE_FAILSAFE` |
 | `global/AUTHELIA_REDIS_PASSWORD` | auto | Пароль Redis для Authelia: задаётся Redis и используется Authelia | security/authelia-redis `REDIS_PASSWORD`, security/authelia `SECRET_REDIS_PASSWORD` |
 | `global/COTURN_KEY` | coord | Общий секрет TURN: coturn и Matrix (ESS) | cluster-secrets `SECRET_COTURN_KEY` |
 | `global/CROWDSEC_BOUNCER_API_KEY` | coord | API-ключ bouncer CrowdSec: Traefik и LAPI | cluster-secrets `SECRET_CROWDSEC_NGINX_BOUNCER_API_KEY` |
