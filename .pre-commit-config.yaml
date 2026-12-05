@@ -37,3 +37,9 @@ repos:
         language: python
         additional_dependencies: [pyyaml]
         files: ^(cluster|provision)/
+      - id: check-sops-pq
+        name: allow only post-quantum SOPS recipients
+        entry: python3 scripts/check-sops-pq.py
+        language: python
+        additional_dependencies: [pyyaml]
+        files: (^|/)\.sops\.yaml$|\.sops\.(ya?ml|json)$
