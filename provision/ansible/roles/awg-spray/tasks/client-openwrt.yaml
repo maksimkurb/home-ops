@@ -1,0 +1,213 @@
+---
+- name: Server-side values
+  ansible.builtin.set_fact:
+    _awg_spray_prefix: "{{ hostvars[awg_spray_server].awg_spray_prefix | default('') }}"
+    _awg_spray_server_port: "{{ hostvars[awg_spray_server].awg_spray_server_port | default(0) | int }}"
+  when: awg_spray_server in hostvars
+  tags: [awg-spray]
+
+- name: Check settings
+  ansible.builtin.assert:
+    that: "{{ item.that }}"
+    fail_msg: "{{ inventory_hostname }}: {{ item.msg }}"
+    quiet: true
+  loop:
+    - name: server
+      that: awg_spray_server in groups.get('awg-spray-server', [])
+      msg: "awg_spray_server must name a host of group awg-spray-server"
+    - name: prefix
+      that: _awg_spray_prefix | default('') | awg_spray_prefixlen in range(32, 65)
+      msg: "the server has no valid awg_spray_prefix"
+    - name: server_port
+      that: _awg_spray_server_port | default(0) | int > 0
+      msg: "the server has no awg_spray_server_port"
+    - name: iface
+      that: awg_spray_client_iface is match('^[A-Za-z0-9_]+$')
+      msg: "awg_spray_client_iface must name an amneziawg interface"
+    - name: listen_port
+      that: awg_spray_client_listen_port | int > 0 and awg_spray_client_listen_port | int < 65536
+      msg: "awg_spray_client_listen_port must be a UDP port"
+    - name: fallback
+      that: awg_spray_client_fallback_endpoint_host | length > 0 and awg_spray_client_fallback_endpoint_port | int > 0
+      msg: "awg_spray_client_fallback_endpoint_host/port are needed to switch back"
+  loop_control: {label: "{{ item.name }}"}
+  tags: [awg-spray]
+
+- name: Pools
+  ansible.builtin.set_fact:
+    _awg_spray_server_addr: "{{ hostvars[awg_spray_server].awg_spray_server_addr | default(_awg_spray_prefix | awg_spray_addr(1)) }}"
+    _awg_spray_addrs: >-
+      {{ _awg_spray_prefix | awg_spray_addr_pool(awg_spray_pool_size, awg_spray_pool_seed ~ '|' ~ inventory_hostname,
+         [hostvars[awg_spray_server].awg_spray_server_addr | default(_awg_spray_prefix | awg_spray_addr(1))]) }}
+    _awg_spray_ports: >-
+      {{ awg_spray_port_range | awg_spray_port_pool(awg_spray_port_pool_size, awg_spray_pool_seed ~ '|' ~ inventory_hostname) }}
+    _awg_spray_client_ports: >-
+      {{ awg_spray_port_range | awg_spray_port_pool(awg_spray_port_pool_size, awg_spray_pool_seed ~ '|' ~ inventory_hostname ~ '|src') }}
+  tags: [awg-spray]
+
+- name: The interface is an amneziawg interface with one peer
+  ansible.builtin.shell: |
+    set -eo pipefail
+    [ "$(uci -q get network.{{ awg_spray_client_iface }}.proto)" = amneziawg ]
+    [ "$(uci show network | grep -c '^network\.@amneziawg_{{ awg_spray_client_iface }}\[[0-9]*\]=')" = 1 ]
+  changed_when: false
+  check_mode: false
+  tags: [awg-spray]
+
+- name: Nftables table (included by fw4)
+  ansible.builtin.template:
+    src: client.nft.j2
+    dest: /etc/awg-spray.nft
+    mode: "0644"
+  notify: Reload firewall
+  tags: [awg-spray]
+
+- name: Check the table syntax
+  ansible.builtin.command: nft -c -f /etc/awg-spray.nft
+  changed_when: false
+  tags: [awg-spray]
+
+- name: Firewall include and inbound rule
+  ansible.builtin.shell: |
+    set -eo pipefail
+    before="$(uci -q show firewall.awg_spray; uci -q show firewall.awg_spray_in; true)"
+    uci -q delete firewall.awg_spray || true
+    uci set firewall.awg_spray=include
+    uci set firewall.awg_spray.type='nftables'
+    uci set firewall.awg_spray.path='/etc/awg-spray.nft'
+    uci set firewall.awg_spray.position='ruleset-post'
+    uci -q delete firewall.awg_spray_in || true
+    uci set firewall.awg_spray_in=rule
+    uci set firewall.awg_spray_in.name='Allow-AWG-Spray'
+    uci set firewall.awg_spray_in.src='wan'
+    uci set firewall.awg_spray_in.family='ipv6'
+    uci set firewall.awg_spray_in.proto='udp'
+    uci set firewall.awg_spray_in.dest_port='{{ awg_spray_client_listen_port }}'
+    uci set firewall.awg_spray_in.target='ACCEPT'
+    after="$(uci show firewall.awg_spray; uci show firewall.awg_spray_in)"
+    if [ "$before" = "$after" ]; then uci revert firewall; exit 0; fi
+    uci commit firewall
+    echo changed
+  register: awg_spray_fw
+  changed_when: "'changed' in awg_spray_fw.stdout"
+  notify: Reload firewall
+  tags: [awg-spray]
+
+- name: AWG interface from host vars
+  ansible.builtin.shell: |
+    set -eo pipefail
+    i={{ awg_spray_client_iface }}
+    p="network.@amneziawg_$i[0]"
+    peerdump() { uci -q show "$p" | sed 's/^network\.cfg[0-9a-f]*/peer/' || true; }
+    before="$(uci -q show network.$i || true; peerdump)"
+    # the switch task owns these
+    ep_host="$(uci -q get $p.endpoint_host || true)"; ep_port="$(uci -q get $p.endpoint_port || true)"
+    lport="$(uci -q get network.$i.listen_port || true)"; tl="$(uci -q get network.$i.tunlink || true)"
+    uci -q delete network.$i || true
+    while uci -q delete "$p"; do :; done
+    uci set network.$i=interface
+    uci set network.$i.proto='amneziawg'
+    uci set network.$i.private_key={{ awg_spray_client_awg.private_key | quote }}
+    {% for a in awg_spray_client_awg.addresses %}
+    uci add_list network.$i.addresses={{ a | quote }}
+    {% endfor %}
+    uci set network.$i.mtu='{{ awg_spray_client_awg.mtu | default(1280) | int }}'
+    {% for k, v in (awg_spray_client_awg.options | default({})) | dictsort %}
+    uci set network.$i.{{ k }}={{ v | string | quote }}
+    {% endfor %}
+    [ -n "$lport" ] && uci set network.$i.listen_port="$lport"
+    [ -n "$tl" ] && uci set network.$i.tunlink="$tl"
+    s=$(uci add network amneziawg_$i)
+    {% for k, v in awg_spray_client_awg.peer | dictsort %}
+    uci set network.$s.{{ k }}={{ v | string | quote }}
+    {% endfor %}
+    {% for a in awg_spray_client_awg.allowed_ips | default(['0.0.0.0/0', '::/0']) %}
+    uci add_list network.$s.allowed_ips={{ a | quote }}
+    {% endfor %}
+    [ -n "$ep_host" ] && uci set network.$s.endpoint_host="$ep_host"
+    [ -n "$ep_port" ] && uci set network.$s.endpoint_port="$ep_port"
+    after="$(uci show network.$i; peerdump)"
+    if [ "$before" = "$after" ]; then uci revert network; exit 0; fi
+    uci commit network
+    echo changed
+  register: awg_spray_awg
+  changed_when: "'changed' in awg_spray_awg.stdout"
+  when: awg_spray_client_awg | length > 0
+  no_log: true
+  notify: Reload network
+  tags: [awg-spray]
+
+- name: Interface is in firewall zone {{ awg_spray_client_zone }}
+  ansible.builtin.shell: |
+    set -eo pipefail
+    z=$(uci show firewall | sed -n "s/^firewall\.\(@zone\[[0-9]*\]\|[A-Za-z0-9_]*\)\.name='{{ awg_spray_client_zone }}'$/\1/p" | head -n1)
+    [ -n "$z" ] || { echo "no firewall zone {{ awg_spray_client_zone }}" >&2; exit 1; }
+    uci -q get firewall.$z.network | tr ' ' '\n' | grep -qx '{{ awg_spray_client_iface }}' && exit 0
+    uci add_list firewall.$z.network='{{ awg_spray_client_iface }}'
+    uci commit firewall
+    echo changed
+  register: awg_spray_zone
+  changed_when: "'changed' in awg_spray_zone.stdout"
+  when: awg_spray_client_zone | length > 0
+  notify: Reload firewall
+  tags: [awg-spray]
+
+- name: Point the interface at the sprayed endpoint, or back at the fallback
+  ansible.builtin.shell: |
+    set -eo pipefail
+    i={{ awg_spray_client_iface }}
+    p="network.@amneziawg_$i[0]"
+    before="$(uci -q show network.$i | grep -v -i -E 'key|psk'; uci -q get $p.endpoint_host; uci -q get $p.endpoint_port; true)"
+    {% if awg_spray_client_enabled | bool %}
+    uci set network.$i.listen_port='{{ awg_spray_client_listen_port }}'
+    uci set network.$i.tunlink='{{ awg_spray_client_tunlink }}'
+    uci set $p.endpoint_host='{{ _awg_spray_server_addr }}'
+    uci set $p.endpoint_port='{{ _awg_spray_server_port }}'
+    {% else %}
+    # only undo our own switch; leave any other endpoint alone
+    [ "$(uci -q get $p.endpoint_host)" = '{{ _awg_spray_server_addr }}' ] || exit 0
+    uci -q delete network.$i.listen_port || true
+    uci set network.$i.tunlink='{{ awg_spray_client_fallback_tunlink }}'
+    uci set $p.endpoint_host='{{ awg_spray_client_fallback_endpoint_host }}'
+    uci set $p.endpoint_port='{{ awg_spray_client_fallback_endpoint_port }}'
+    {% endif %}
+    after="$(uci show network.$i | grep -v -i -E 'key|psk'; uci get $p.endpoint_host; uci get $p.endpoint_port)"
+    if [ "$before" = "$after" ]; then uci revert network; exit 0; fi
+    uci commit network
+    echo changed
+  register: awg_spray_iface
+  changed_when: "'changed' in awg_spray_iface.stdout"
+  notify: Restart the AWG interface
+  tags: [awg-spray]
+
+- name: Apply changes
+  ansible.builtin.meta: flush_handlers
+  tags: [awg-spray]
+
+- name: Make sure the table is loaded
+  ansible.builtin.shell: |
+    set -eo pipefail
+    nft list table inet awg_spray >/dev/null 2>&1 && exit 0
+    /etc/init.d/firewall reload
+    nft list table inet awg_spray >/dev/null
+    echo changed
+  register: awg_spray_loaded
+  changed_when: "'changed' in awg_spray_loaded.stdout"
+  tags: [awg-spray]
+
+- name: Check the handshake through the sprayed endpoint
+  ansible.builtin.shell: |
+    set -eo pipefail
+    for n in $(seq 1 20); do
+      hs="$(awg show {{ awg_spray_client_iface }} latest-handshakes | awk '{print $2}')"
+      ep="$(awg show {{ awg_spray_client_iface }} endpoints | awk '{print $2}')"
+      if [ "$ep" = '[{{ _awg_spray_server_addr }}]:{{ _awg_spray_server_port }}' ] && [ -n "$hs" ] && [ $(( $(date +%s) - hs )) -lt 150 ]; then
+        exit 0
+      fi
+      sleep 3
+    done
+    echo "no fresh handshake with endpoint $ep (last $hs)" >&2
+    exit 1
+  changed_when: false
+  when: awg_spray_client_enabled | bool
+  tags: [awg-spray]

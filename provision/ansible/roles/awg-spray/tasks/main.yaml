@@ -1,0 +1,10 @@
+---
+- name: Server side (HE tunnel + nft)
+  ansible.builtin.include_tasks: server.yaml
+  when: inventory_hostname in groups.get('awg-spray-server', [])
+  tags: [awg-spray]
+
+- name: Client side (OpenWrt router)
+  ansible.builtin.include_tasks: client-openwrt.yaml
+  when: inventory_hostname in groups.get('awg-spray-client', [])
+  tags: [awg-spray]

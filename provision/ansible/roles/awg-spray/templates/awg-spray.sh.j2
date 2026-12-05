@@ -1,0 +1,41 @@
+#!/bin/sh
+# {{ ansible_managed }}
+# HE 6in4 tunnel, policy routing for its addresses, and the awg-spray nft table.
+set -eu
+
+TUN={{ awg_spray_tunnel_dev }}
+TABLE={{ awg_spray_route_table }}
+PREF={{ awg_spray_rule_priority }}
+
+rules_down() {
+    while ip -6 rule del pref "$PREF" 2>/dev/null; do :; done
+}
+
+up() {
+    if ip link show dev "$TUN" >/dev/null 2>&1; then
+        ip tunnel change "$TUN" mode sit remote {{ awg_spray_he_server_ipv4 }} local {{ awg_spray_he_local_ipv4 }} ttl 255
+    else
+        ip tunnel add "$TUN" mode sit remote {{ awg_spray_he_server_ipv4 }} local {{ awg_spray_he_local_ipv4 }} ttl 255
+    fi
+    ip link set dev "$TUN" mtu {{ awg_spray_tunnel_mtu }} up
+    ip -6 addr replace {{ awg_spray_he_client_ipv6 }}/64 dev "$TUN" nodad
+    ip -6 addr replace {{ awg_spray_server_addr }}/128 dev "$TUN" nodad
+    ip -6 route replace default via {{ awg_spray_he_server_ipv6 }} dev "$TUN" table "$TABLE"
+    rules_down
+    ip -6 rule add pref "$PREF" from {{ awg_spray_prefix }} lookup "$TABLE"
+    ip -6 rule add pref "$PREF" from {{ awg_spray_he_client_ipv6 }}/128 lookup "$TABLE"
+    nft -f /etc/awg-spray/awg-spray.nft
+}
+
+down() {
+    nft delete table inet awg_spray 2>/dev/null || true
+    rules_down
+    ip -6 route flush table "$TABLE" 2>/dev/null || true
+    ip link del "$TUN" 2>/dev/null || true
+}
+
+case "${1:-}" in
+    up) up ;;
+    down) down ;;
+    *) echo "usage: $0 up|down" >&2; exit 2 ;;
+esac

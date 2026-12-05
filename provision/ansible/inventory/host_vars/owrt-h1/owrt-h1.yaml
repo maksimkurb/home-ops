@@ -2,3 +2,10 @@
 # OpenWRT uses ash shell, not bash
 ansible_shell_type: sh
 ansible_shell_executable: /bin/sh
+
+# awg-spray client: vpn_alpha_he is a peer (10.200.0.5) of vps-a's awg5. Fallback endpoint is in owrt-h1-awg-spray.sops.yaml
+awg_spray_server: vps-a
+awg_spray_client_iface: vpn_alpha_he
+awg_spray_client_listen_port: 25654
+awg_spray_client_wan_dev: pppoe-wan
+awg_spray_client_enabled: true
