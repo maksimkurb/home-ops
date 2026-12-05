@@ -1,0 +1,36 @@
+#!/usr/sbin/nft -f
+# {{ ansible_managed }}
+# Stateless address/port spraying for AWG over {{ awg_spray_prefix }} (see role awg-spray).
+{% set n = _awg_spray_addrs | length %}
+{% set m = _awg_spray_ports | length %}
+table inet awg_spray
+delete table inet awg_spray
+table inet awg_spray {
+    map src_addrs {
+        typeof numgen random mod {{ n }} : ip6 saddr
+        elements = {
+{% for a in _awg_spray_addrs %}
+            {{ loop.index0 }} : {{ a }},
+{% endfor %}
+        }
+    }
+
+    map src_ports {
+        typeof numgen random mod {{ m }} : udp sport
+        elements = {
+{% for p in _awg_spray_ports %}
+            {{ loop.index0 }} : {{ p }},
+{% endfor %}
+        }
+    }
+
+    chain prerouting {
+        type filter hook prerouting priority raw; policy accept;
+        iifname "{{ awg_spray_tunnel_dev }}" ip6 daddr {{ awg_spray_prefix }} meta l4proto udp notrack ip6 daddr set {{ awg_spray_server_addr }} udp dport set {{ awg_spray_server_port }} counter comment "any address and port of the prefix -> AWG"
+    }
+
+    chain output {
+        type filter hook output priority raw; policy accept;
+        ip6 saddr {{ awg_spray_server_addr }} udp sport {{ awg_spray_server_port }} notrack ip6 flowlabel set 0 ip6 saddr set numgen random mod {{ n }} map @src_addrs udp sport set numgen random mod {{ m }} map @src_ports counter comment "AWG -> random address and port of the prefix"
+    }
+}

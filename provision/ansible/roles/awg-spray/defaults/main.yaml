@@ -1,0 +1,65 @@
+---
+# AmneziaWG over a Hurricane Electric routed prefix, sprayed over addresses and ports.
+#
+# Each side rewrites the packets of one AWG peer pair statelessly in nftables (raw
+# priority, notrack), so AWG itself only ever sees one fixed endpoint:
+#   client out: [awg_spray_server_addr]:server_port -> random pool address : random pool port
+#   server in:  any UDP to awg_spray_prefix on the HE tunnel -> [server_addr]:server_port
+#   server out: from [server_addr]:server_port -> random pool address : random pool port
+#   client in:  any UDP from awg_spray_prefix on the wan device -> [server_addr]:server_port
+# Every packet picks a new address and port, both directions.
+
+# ---- server (group awg-spray-server), values in host_vars sops ----
+# HE tunnelbroker "IPv6 Tunnel Endpoints"
+awg_spray_he_server_ipv4: "" # Server IPv4 Address
+awg_spray_he_server_ipv6: "" # Server IPv6 Address, no /64
+awg_spray_he_client_ipv6: "" # Client IPv6 Address, no /64
+awg_spray_he_local_ipv4: "" # Client IPv4 Address (this server's public IPv4)
+# Routed prefix the packets are sprayed over (the /48, or the routed /64)
+awg_spray_prefix: ""
+# UDP port the server's AWG listens on (the existing interface, e.g. awg5 of x-ui)
+awg_spray_server_port: 0
+# Canonical address AWG talks to; it is put on the tunnel interface
+awg_spray_server_addr: "{{ awg_spray_prefix | awg_spray_addr(1) }}"
+
+awg_spray_tunnel_dev: he-ipv6
+awg_spray_tunnel_mtu: 1480
+# Policy routing: replies from the HE addresses leave through the tunnel
+awg_spray_route_table: 4600
+awg_spray_rule_priority: 4600
+
+# ---- client (group awg-spray-client, OpenWrt) ----
+# inventory_hostname of the server this router talks to
+awg_spray_server: ""
+# Existing amneziawg interface whose peer is the server's AWG
+awg_spray_client_iface: ""
+# Fixed listen port for that interface (needed to map replies back to it)
+awg_spray_client_listen_port: 0
+# Device the IPv6 uplink packets arrive on
+awg_spray_client_wan_dev: pppoe-wan
+# netifd interface that carries IPv6 (endpoint host route)
+awg_spray_client_tunlink: wan6
+# Optional: the role writes the amneziawg interface itself (keep it in host_vars sops).
+# Endpoint, listen_port and tunlink are set by the switch below, not here.
+#   private_key: ...
+#   addresses: [10.200.0.5/32]
+#   mtu: 1280
+#   options: {awg_jc: 6, awg_s1: 67, awg_h1: 26140-92060, awg_i1: "<b 0x...>", awg_header_protection_key: ..., ...}
+#   peer: {public_key: ..., preshared_key: ..., persistent_keepalive: 15-25, description: ...}
+awg_spray_client_awg: {}
+# Firewall zone the interface joins (masquerade towards the tunnel)
+awg_spray_client_zone: vpn_out
+# true: point the interface's peer at the sprayed endpoint.
+# false: nft rules and firewall stay installed but idle; if the peer currently points at
+# the sprayed endpoint, it is moved back to the fallback endpoint below.
+awg_spray_client_enabled: false
+awg_spray_client_fallback_endpoint_host: ""
+awg_spray_client_fallback_endpoint_port: 0
+awg_spray_client_fallback_tunlink: wan
+
+# ---- pools (both sides; client reads the server's values through hostvars) ----
+awg_spray_pool_size: 1024
+awg_spray_port_range: [1024, 65535]
+awg_spray_port_pool_size: 1024
+# Changing the seed reshuffles both pools
+awg_spray_pool_seed: awg-spray

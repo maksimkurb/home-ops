@@ -1,0 +1,15 @@
+# {{ ansible_managed }}
+[Unit]
+Description=HE 6in4 tunnel and AWG address/port spraying
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/awg-spray up
+ExecReload=/usr/local/sbin/awg-spray up
+ExecStop=/usr/local/sbin/awg-spray down
+
+[Install]
+WantedBy=multi-user.target

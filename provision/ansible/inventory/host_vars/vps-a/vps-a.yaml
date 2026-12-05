@@ -1,2 +1,4 @@
 ---
 ubuntu_enable_unattended_upgrades: false
+# awg-spray server: ListenPort of awg5 (managed by x-ui). HE tunnel values are in vps-a-awg-spray.sops.yaml
+awg_spray_server_port: 57482

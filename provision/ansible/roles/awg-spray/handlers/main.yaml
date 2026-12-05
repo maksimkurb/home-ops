@@ -1,0 +1,19 @@
+---
+- name: Restart awg-spray
+  ansible.builtin.systemd_service:
+    name: awg-spray
+    state: restarted
+    daemon_reload: true
+- name: Reload awg-spray
+  ansible.builtin.systemd_service:
+    name: awg-spray
+    state: reloaded
+- name: Reload firewall
+  ansible.builtin.command: /etc/init.d/firewall reload
+  changed_when: true
+- name: Reload network
+  ansible.builtin.command: /etc/init.d/network reload
+  changed_when: true
+- name: Restart the AWG interface
+  ansible.builtin.command: ifup {{ awg_spray_client_iface }}
+  changed_when: true

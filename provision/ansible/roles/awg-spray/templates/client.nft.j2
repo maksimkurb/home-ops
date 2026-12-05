@@ -1,0 +1,47 @@
+# {{ ansible_managed }}
+# Included by fw4 (firewall.awg_spray, position ruleset-post).
+# Stateless address/port spraying for AWG interface {{ awg_spray_client_iface }} (see role awg-spray).
+{% set n = _awg_spray_addrs | length %}
+{% set m = _awg_spray_ports | length %}
+{% set k = _awg_spray_client_ports | length %}
+table inet awg_spray
+delete table inet awg_spray
+table inet awg_spray {
+    map dst_addrs {
+        typeof numgen random mod {{ n }} : ip6 daddr
+        elements = {
+{% for a in _awg_spray_addrs %}
+            {{ loop.index0 }} : {{ a }},
+{% endfor %}
+        }
+    }
+
+    map dst_ports {
+        typeof numgen random mod {{ m }} : udp dport
+        elements = {
+{% for p in _awg_spray_ports %}
+            {{ loop.index0 }} : {{ p }},
+{% endfor %}
+        }
+    }
+
+    map src_ports {
+        typeof numgen random mod {{ k }} : udp sport
+        elements = {
+{% for p in _awg_spray_client_ports %}
+            {{ loop.index0 }} : {{ p }},
+{% endfor %}
+        }
+    }
+
+    # type filter, not route: the route to {{ _awg_spray_server_addr }} is kept for every rewritten address
+    chain output {
+        type filter hook output priority raw; policy accept;
+        ip6 daddr {{ _awg_spray_server_addr }} udp sport {{ awg_spray_client_listen_port }} udp dport {{ _awg_spray_server_port }} notrack ip6 flowlabel set 0 ip6 daddr set numgen random mod {{ n }} map @dst_addrs udp dport set numgen random mod {{ m }} map @dst_ports udp sport set numgen random mod {{ k }} map @src_ports counter comment "AWG -> random address and port of the prefix"
+    }
+
+    chain prerouting {
+        type filter hook prerouting priority raw; policy accept;
+        iifname "{{ awg_spray_client_wan_dev }}" ip6 saddr {{ _awg_spray_prefix }} meta l4proto udp notrack ip6 saddr set {{ _awg_spray_server_addr }} udp sport set {{ _awg_spray_server_port }} udp dport set {{ awg_spray_client_listen_port }} counter comment "any address and port of the prefix -> AWG"
+    }
+}

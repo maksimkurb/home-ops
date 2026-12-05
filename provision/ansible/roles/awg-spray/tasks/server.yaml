@@ -1,0 +1,99 @@
+---
+- name: Check settings
+  ansible.builtin.assert:
+    that: "{{ item.that }}"
+    fail_msg: "{{ inventory_hostname }}: {{ item.msg }}"
+    quiet: true
+  loop:
+    - name: he_server_ipv4
+      that: awg_spray_he_server_ipv4 | awg_spray_ipver == 4
+      msg: "awg_spray_he_server_ipv4 must be the HE tunnel server IPv4"
+    - name: he_local_ipv4
+      that: awg_spray_he_local_ipv4 | awg_spray_ipver == 4
+      msg: "awg_spray_he_local_ipv4 must be this server's public IPv4"
+    - name: he_server_ipv6
+      that: awg_spray_he_server_ipv6 | awg_spray_ipver == 6
+      msg: "awg_spray_he_server_ipv6 must be an address without /64"
+    - name: he_client_ipv6
+      that: awg_spray_he_client_ipv6 | awg_spray_ipver == 6
+      msg: "awg_spray_he_client_ipv6 must be an address without /64"
+    - name: prefix
+      that: awg_spray_prefix | awg_spray_prefixlen in range(32, 65)
+      msg: "awg_spray_prefix must be the routed IPv6 prefix (/32../64, host bits zero)"
+    - name: server_port
+      that: awg_spray_server_port | int > 0 and awg_spray_server_port | int < 65536
+      msg: "awg_spray_server_port must be the UDP port the server's AWG listens on"
+  loop_control: {label: "{{ item.name }}"}
+  tags: [awg-spray]
+
+- name: Pools
+  ansible.builtin.set_fact:
+    _awg_spray_addrs: >-
+      {{ awg_spray_prefix | awg_spray_addr_pool(awg_spray_pool_size, awg_spray_pool_seed ~ '|server', [awg_spray_server_addr]) }}
+    _awg_spray_ports: >-
+      {{ awg_spray_port_range | awg_spray_port_pool(awg_spray_port_pool_size, awg_spray_pool_seed ~ '|server') }}
+  tags: [awg-spray]
+
+- name: AWG listens on the port
+  ansible.builtin.shell: |
+    set -eo pipefail
+    awg show all listen-port | awk '$2 == {{ awg_spray_server_port | int }} { found = 1 } END { exit !found }'
+  args: {executable: /bin/bash}
+  changed_when: false
+  check_mode: false
+  tags: [awg-spray]
+
+- name: Config directory
+  ansible.builtin.file:
+    path: /etc/awg-spray
+    state: directory
+    mode: "0755"
+  tags: [awg-spray]
+
+- name: Nftables table
+  ansible.builtin.template:
+    src: server.nft.j2
+    dest: /etc/awg-spray/awg-spray.nft
+    mode: "0644"
+    validate: nft -c -f %s
+  notify: Reload awg-spray
+  tags: [awg-spray]
+
+- name: Up/down script
+  ansible.builtin.template:
+    src: awg-spray.sh.j2
+    dest: /usr/local/sbin/awg-spray
+    mode: "0755"
+  notify: Reload awg-spray
+  tags: [awg-spray]
+
+- name: Systemd unit
+  ansible.builtin.template:
+    src: awg-spray.service.j2
+    dest: /etc/systemd/system/awg-spray.service
+    mode: "0644"
+  notify: Restart awg-spray
+  tags: [awg-spray]
+
+- name: Enable and start
+  ansible.builtin.systemd_service:
+    name: awg-spray
+    enabled: true
+    state: started
+    daemon_reload: true
+  ignore_errors: "{{ ansible_check_mode }}" # the unit does not exist yet in a first --check
+  tags: [awg-spray]
+
+- name: Apply changes
+  ansible.builtin.meta: flush_handlers
+  tags: [awg-spray]
+
+- name: Check the HE tunnel answers
+  ansible.builtin.command: ping -6 -c 3 -W 3 -I {{ awg_spray_he_client_ipv6 }} {{ awg_spray_he_server_ipv6 }}
+  changed_when: false
+  tags: [awg-spray]
+
+- name: Check IPv6 through the tunnel from the sprayed prefix
+  ansible.builtin.command: ping -6 -c 3 -W 3 -I {{ awg_spray_server_addr }} 2606:4700:4700::1111
+  changed_when: false
+  tags: [awg-spray]

@@ -68,3 +68,14 @@ openwrt-rpc-ro:
     owrt-h1: {}
     owrt-h3: {}
     owrt-tkh2: {}
+
+# awg-spray: AWG from OpenWrt to a server over its Hurricane Electric prefix,
+# every packet to a random address and port (role awg-spray)
+awg-spray:
+  children:
+    awg-spray-server:
+      hosts:
+        vps-a: {}
+    awg-spray-client:
+      hosts:
+        owrt-h1: {}
