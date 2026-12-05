@@ -1,1 +1,157 @@
-u8nayekLICpEEdpdHgxQ49Pj5OUUDyvHtmTBH12g1xqznaptiKfkQL5TxjOIACvAVODfOcRpUVM3UGSwIrn7/lb7j3CO8/HnyULA3ZbdPyph7x5BzA0EMod0d7hTkg9FHr39OGoNoLECPdqwQO9IvNLFjWLvZBLJlIeErKHu3KP8bBeHCwDG8PK7QYdYC/BU9Y8LgFYsOTNGGUWCphqe2LQinNjTNpPyO40FVXda8n/nplcvP73h3L1RIsUTfBAQBEYvtJaq+hJfITYSw2byVmA94AgQu4L4cx8i5KjDq8P92i0RGEuL+xaJxZqEXUOGcjADRtc6rr3MDfSU89f/42Wsxj2PIdU/CFtWHDXVShXL0i6AeCr7weR/c+e2UqUmLo997TN5X8hvkBmfHskAD77+Q0sQmDb/6d6joLqZguPeioRR4vMUdqqU+AxGGogGsc2NFucowO7c36CiXnqtCHf6uxN73weeNyGpm/YF6GHi7H42D1zAN8iEzObruBk3oXGIjD+HolIhiD8dncBWGJwBtoANRXLqAbNW+eyzPRnqjXX3Lkhy45lmtry1OMbNrMz7s48YgxvPd9sFMXOgLsrGglxEhfbMxIyxcCWH8OAJdaALqLWZfkbbpCV6e6+pkskKDP7Zhn9+vLOZZgUvVzCAjmbu05ok7p5maTv6lP9ZhqFxohbpbmwpm02YOhhAVg0GKFvcmCw8xrA4jb3kP52Oj+0sgcBNARm0aA2vzj8nLRpNAD2hXxINbwOS1UryzseimHwcGHmHj0lv9CKpDEH+12c0pwBCLFsLNCMVlXwWC8PEl1cy7dC+EBwzUpSYJybb/DqrJ2gQoPZlOxDhdInroGThqi6W/+I6sLaG4sCqN6FKGWMamPmjAsk4Hg48ud3l5KnKmNDU+LOpaR2QCps6xMjhM3I8QDGSIy8hMJL1le4Nxj/hGs5ItnUt/sCNHV1/j8kFUtc60qs463bShE+VB0tYESM80zaOcCyQ4lEr9NTRlJbMjDPiQgjYr3djOZ+Pw4r9MOxuxqcxZuaVddp+TnSwRwT3pFkg7FoEKMnqFtvCrw8KwNLSoUChxUJvYyGEMft5qLyQfTahYmKnFa7AC/67Vs4piLysr0pxZm3q/grbS8jb2Ghq5AHNeYx1PtwRUYv9Ba1ON/CiRz0QdteVROcoZZ9n8iTWc6GS+bLlc1JhHhptzZ8qKeY+w9DHATgUTT4tEprLDkaYH1GzuMHFljHtr88cIQZe9io1Tik0WqiEZi8/HeSLsJ/GdSBuxF8GXBA/wetnN2SYv1gDf01lLkiEVrJwQb26phqpxmz5ZphEUkWqJ0aWd9Wr3AXcAz8JY+8K95jec4ghHkEywt4SG1a161rW2K4YGg1Sseziirtu2JVzHtbIck8fTcpPeiDV5gQ+QmFy47T79EnzNUdoW/yAXpPcHnRF4tqQNewdtnAF0LZPY/r9/ekWK6VkGIMzhUuZH9LZwaBF2aSZyoSXoZNDgmSQfY6UcxPKn/8ZfjBeInFkhn1XtWws0ioziyqFD3qPPNYyF4Y8bD1m6vD3wLCUxIzc+BkRXB549JcjFX5HgCnuSFety6IfgOyIIsTvOUuijciHBLJtcgVQRKgqd8MrYqw7yZkqslQGiKPbJF2V0LFuWfcI2UsJ/BSKOKx0jpE8hi92smuZswd+tfU/LS95/LWIYPsoEDoZ5um7n00Qu6xlWTaeD2xnoXccP02uPZ9xY4WbHymFPk0If8h65Gt0Tz6TQebtoSo9b3zEGkZ1ePotkH30zpPNu2EbX2xkE9bdxTEO/JReGJjAQeol+q60oWKhGVeiffR3tGBL35cT9RknBOyShT4fs2z8LKACfJ24iM6Db0PKrsVX7/GSokTmLeLkvl7bK53N9V4yRK+i+2g2sSTtS7Sp7p0XgYO6ZBaHWqzFuUwAa7KPgSaU8l69Bd8cpMyoTwF6rqpMuuTYdaDJzO+pNUrBY16kvTznlqvCKVYvIRoq/qTqhktoLhU4jCwNXnLBUbLsvf6OMq+TbLdX2LMccPh1Sw7ChdT+ZrP3/fBj+xE0LaQSjTgF03KbLRer03Guy0KwCwSPOyEPzqk+DEhya2qLwGnGNwoGYA5Ch16HbC/iS5bMMWOLxs63tj9kwgcR3G59bsICOV0LCI9QJwzksJjQizH+Mcc6pz+NN4R67Odv75RjOlAQQevudnkMegxFSoCF7UH7KMzN3na54zfyh7nosYVjUyDPlEt8x+tL2XryiPUJiYOn6xUUD9q9cUMNwSdwi6yZRDaaZiaxP6OoIE6nQl6B5IbsaVUZS0Uvy3BxPa9X/qrUE+3T5g5Lx5ofzNzYm+4+ghg2Ju65rqfwZNwKOqCQT3jJzbevCktLC1AyfEGw3tWL8jP5GEkZvoROdI0sW/HQhkM8lvCJjGQC4bsdTOGYvDN23MoMPkcxZRhGPEOs6QvrmQZ+PFFbP0hDIaDvCTQPHCG+ruV15KuQmtvx1iFa0CNNT9cvCfvDp2F56Ee1xob1kCqPBKoiZOEaigirZBE/CleqxUDGYZC/+kAQ/6n1jcHueP0QTaKoIW7M5ygJvsC9992e69UcUdnlQrPjB6Xa945qGI8EtrcSgF8F+6p89T4toXNTy6Cqq1qMKqsbM9Li+aKojl7GtVgyhgSeLSsvgbZ5hmCc+CSThelRhSH/kCL9rHGxfLwzTZMnKDVXnThjDSGjuU1hXn4pc6WcLU2kveypHXrllV5YDQtfKa2QcucPNsYZsK6i7lP5xoaUYyjdjRWXZVV6X7YjQFKrmvs4D7lK2i7qw/6m+NsMpTV1iwj21CdzZehMpNyNwCiOsg1YSJSCBpBkL7QrzRHGwO3FbDI1AyUpqdJ4yJkANeZVpu1mEtiD/UYTskcLrBMXjU1v0zfrAfvL3WElmVzRtnmC4BC4kmmjCI9gQHyCHTSPhbPqWclHtkfYm59yjtb06J5Xyxmdk01RQ4fMkkAEp3vVqFfk64YB4/O8/T/W65IKqd/GpkHCUhPfBKgaKN6RxFlAJsh8t5+mA9QRHgFImwgD8xIq8fDi0uTHqGY/WoV4qIwbT+kiiHJvTLUYlNZMlIbwSSjkxXPLZwkDjU7nFW/ZxfXeNymV06VNnzECoFZUUluiWBzAhtkIFT8ww+qi7hKRL0LQgMb5I4+AAvLmyu8R7KDKqC6zBnaouMzzGkQSCOKTx9Z0mygQOt9dG8Rf91PomtLSdueLA13GcRFfbIfsYWrpf6wks2vFao5WtP22h9TvBDIucRWfbrHvVfLOmn+q3KfJk+WfLnpHwM3JPNaDtMIx1Ssj7mpkAW5y20VVWK0ErNtqGdFvDw37lwM8Eh0XBc2Otjr3ZCJwz1Nh9y1lZzQhw6cXHx/P4qg2RR0mCLmZAaOwWWi/PR86q6fuMOk1QWsTrpKGwX9NpbDwZvYNb11Kn4X8exM5puDT6+zvtHCDDl2MKYgL6rfFWi4vP0e7gA8scD1I+kbeZPSxejET0PZQBBmeq+0pPcLuBDRyAQbGN4RqH/I5ZbfzbHpcZFATGQQiTeEUfUWXJdnbOsINlE4PqnDHqd1IY9yTi7XtWRnWtcK7bnj9dhuhOQT86sO8HSafdUPRu6RIKsYbWafC84925TDFgqJy/xCUL0Tn42U9O/HYrs4KYV1pjKg6M7w5azGzQqbtIEyGuw8+IoC3qrxmmk07mVukBSRHtKOIcJ0uAC2a/dio70f1GSJXRwkKYq0/QWYjY1bL6Mfoz8KvNQhDInrTil25N33Sr918zSpnx4YlfffOdWLx1t7oHCBoPvtQtcDXl/qb+6B0BNQ3pdq1L8ZcO3XX2iH6rrTxz50ssfmp0OviKKuPM2jtVa+PgnlljlrCJZPZkLcTf3hiK4yEpAwzV9Pk2tStHCPtmDe8newSC4JbFz5AygmZRK/GWT2ugWhlFp9V5PLZFATUngJRERaxHZ3WMkLb83hLqY9ivxnI0QqLhJ/HHNnYZjAptSLWqwS/K129KJLTqrGd9JJ+llKauCp6vf6qY9s9QwDUo9h18GaoOm12hHhxdPX+ysTaQz9eZLkQ4/kVFCjerVihXmjWRRYMsrhMsEdNcH4GhrCtFuAt+aJ2WbG1qXHgbNPWZPP2qo6EdCkXVWJAxrV0tLEkapngzoX8/p5QqL0FqDGZ5m4LbVNUn5GVxByyrAAjE/T8PqUub4qjuufHHFC/v+O782C3y4kAlCttwVT81zz9XqwKic7AkgCIaZuCnJ0Ew4Aws/7CR8tskAa/V5De+ptaI0MfC+/a12VEMkOtFEZ8dwa4sdfd+tCJY+E4tY/cICmMXKyrk58oOPcxCQv88/qj5lP1ZpPf2GTizDU22QkZZ+TqZnxKY8LepQQArT3SwH7bLO8cWp12FdRwM7wa8u4Eev+13o8Lz1QD8czoFDBKRt/ny9EvlOxfuZZ8iFe6Z7aYbSs6IcuIg94u5abADxhQ3f7mca5DUA08Ixmru4XmRivXV3UlrlWwo9bBQiHWN7H6dFBrO8N31nMLTt/RiEkBYMAsMxpjlhxqAZTA6S0t1LrpxN3SocTN69bBT1jaxHV+hrq1q3CgQj6t2NL89VFfHMuHTV06XQDwv3puMo0qk3FRvd35z9qwZAAhYrz7JEDbwUuGOCzFDkJodu8DWaKlZ1UkY3PATAqwNDOof2Y3D06CUd1XimK+MqrmaZ/JFMHTftNH2GpK2m8wAR8K9xCv3/0McouJ1XsVxKGNrBmsIv6OU8Ud3mDrNVTIKYbau3ryOZAswg9mzYq38tD0o6Y+BUMDg5t7zc2ENLnLMU9FvRw/ooCFFq2JRD+qUWwT1ZDpd5MVK139+HIS8PNW4R/LTS5NahAyyeDPrn10AChNe/0PYlsRCiHEJB+nX8ieEWlk3dqZCT18ALwFMEOJLMB7Qx+yS/yoSytMEmMpl3yAY1TwZk+rgRHAvINS0/cIDY53DhhD38iv9ESartB6KeKqUnHtJvOkazQ0H6+2Rpwyl9EmwzsZawHA+Yb7MSa1cHcrXaGGnPvRLMLrpkuNxKMP+8jqxaPZS0XSwmh5E3SYTS9FpRQ1o7zL2jYU3krBd5qA8pH9Y10uGr38W5SWUDf3UjtOnEgY7I3JJfHBu+IgQhN9RuoyYww/14FPNZm+IgZ1o5g5Hh7rxN3W6e2F6QeQKqSuDLO+Ie2NXAqjZmnSV1eX5td5ZKcIFiUJhVz9gjwd5KWpnq+ru4XiB/RE+DGiMpLjnx+bjeEEVjHejesVij6+tZSb9FgjKQcKj+8+F9WEjB9DEUxAbMorHkWCYBUXyItc64jBCs9W7bAZn2b9E5vBxykgHz2sURhMzhHxukAcBxsR0X2dsvV1lcRw5TV5BspIi53sEnVpZOSyVoZsRJUwbLkKtMXzyVwJrZ+q47QqzHJa+FHh6jJaVEml/sglEMQbC6lw3TXZ7HEQ3w7JRyUvUCBT7On8fGp1yFfBiljdLuAN5CvTcC/YdGZnfMR1Qr4EI+pzzD3joQ2/xy2cIOoksPOIX5SwpE4mYIb9dFc0Z48HvPq3BbmCjDPZ85wzomTUtKShmppvGWVWf06S38L+YhDDLn6q1tV3DvTKKLrFGWNPcxEbjqZTh6e5lg+8cwSHlACImFK1+gsXqOVQJYUY7cAdhR0VvDAldX69om4aq3CSz1JZp8oBCe07ezQdEMc5FTEeBEbR5UuRpcMVBDMIm4fQ28FlTrR1EVuAap7LggqZXVFIzCmu+D6tAsNk0B0b28Yx3jOptVPXazFyawzpPyWhcP+NIfRchLF1sIP5cexwn8TvVZhkDlSACRzI9mee7PQW6i0Qni6wju7PG5p+D6N9UWDdss0EeuVA6oYIYxlzvYyJjP4rlYibi1viaa7iC8ctROXLkQByBVNbzHuil939qkH1iu6ZsZlr+qD/ZSsfg612ul6os2fNcFfXm7UB0m+F4PyBbV4BQtmr3JyKGZ9R4av5owJmhF6SiS7kpQ2ElVQ6J+qrC5Y35pouwJUY3a24k2ZGSAGGYCSWsc12tttBrLHVoKPtvCoX+mZbvTY1xiaSaF2HYibZGhhYYk70nN+zHJc+OqtUT5esv+KXx600a1pxh7tO4PcXD10OyEgubqIGnUWILii9KugzB0OaJl0NJAdYvWGZJQ0bDk47iyF5nBpMIiR9NOesMgeOC66fG2+v6afQgZJHpF4ycKVSNOVV3p5cD3LH8rmSmghDhGHHziRU+B/DnLZaWNXiCHFf7cJAvxstnlOUD931cEcuobGpFfU374O27viPNojF/4SIqVawbgtFSdv9c7dqCYrZX8qyFEPBbLiKt9Xy4hSbnTn/WAds7xjxB67G0yvBBHVaFAMKM0T502f44n3jzd2c8Xd1WI07qqgAaNQjOQlSobL/lXDndv/OCjV1byGzxTy0+QaAyIr5fFgg+ZakDoYVUyBr4HANjsiqMD1HLKfngYmUedVxrbV9+sJ+UzfsDsP2gKZUpupvPIwxUzMoF4MKaLvHPQIdqSZPjWTUL4HIpl+y9p8gSauV1gI8O3CAeLkQJc7NTzLR7NDhmytD3t4Td5TnstkNyOnZI3ibwhCzXjGIexUtg/yvuKg/nySIXpannSijaw4nu/xs1TDKuY+q2blImb+hhJJYI204dGhf9Do3Tr6/hrBozuCb
+#!/usr/bin/env python3
+"""Replace every SOPS file in the git history that is not post-quantum with a random stub.
+
+  scrub-sops-history.py scan      list the blobs and paths that would be replaced
+  scrub-sops-history.py rewrite   rewrite all refs of a fresh mirror clone (git filter-repo)
+  scrub-sops-history.py verify    fail if any reachable blob still holds a non-post-quantum SOPS file
+
+Run it inside the repository to process (a fresh mirror clone for `rewrite`).
+A blob is kept when every age recipient in it is `age1pq1...` and it has no PGP block, or
+when it is already a stub. Otherwise every `ENC[...]` value and every armored age block is
+overwritten with random characters of the same length, so the file keeps its shape (keys,
+comments, metadata layout) but nothing in it can be decrypted, with any key. PGP, KMS and
+Vault files become random bytes of the same length.
+Files named `*.decrypted~*` or `*.sops.tmp.*` are dropped. Nothing is decrypted and no value
+is printed. See docs/sops-history-scrub.md.
+"""
+import subprocess
+import sys
+
+# Shared with git filter-repo, which runs it as the body of its blob callback
+STUB = r'''
+import base64 as _b64, os as _os, re as _re
+
+# Markers are written in two parts: this file must never contain one whole, or the rewrite would
+# mistake its own source for an old SOPS file (the self-test samples quote them)
+_ENC = b"ENC[" b"AES256_GCM,"
+_MAC = b"sops_" b"mac="
+_AGE_HEADER = b"YWdlLWVu" b"Y3J5cHRpb24ub3JnL3Yx"
+_PGP = b"BEGIN " b"PGP"
+_OTHER_KEYS = rb"(?:^|[\s{,])(?:fp|arn|resource_id|vault_address|vaultUrl|vault_url)[=:]"
+
+def _random(length):
+    return _b64.b64encode(_os.urandom(length)).decode()[:length].encode() if length else b""
+
+def _is_sops(data):
+    return _ENC in data or _MAC in data
+
+def _is_post_quantum(data):
+    recipients = _re.findall(rb"age1[0-9a-z]{20,}", data)
+    return bool(recipients) and all(r.startswith(b"age1pq1") for r in recipients) and _PGP not in data
+
+def _is_stub(data):
+    # A real SOPS file encrypted to age keys carries the age header (base64 of
+    # "age-encryption.org/v1") in every recipient stanza; a stub has random bytes there
+    return _AGE_HEADER not in data and _PGP not in data and not _re.search(_OTHER_KEYS, data, _re.M)
+
+def _needs_stub(data):
+    return _is_sops(data) and not _is_post_quantum(data) and not _is_stub(data)
+
+def _stub(data):
+    if _PGP in data or _re.search(_OTHER_KEYS, data, _re.M):
+        # PGP, KMS and Vault files have no single shape to keep: random bytes of the same length
+        return _random(len(data))
+    data = _re.sub(
+        rb"ENC\[AES256_GCM,data:([^,\]]*),iv:([^,\]]*),tag:([^,\]]*),type:([a-z]+)\]",
+        lambda m: _ENC + b"data:%s,iv:%s,tag:%s,type:%s]" % (
+            _random(len(m[1])), _random(len(m[2])), _random(len(m[3])), m[4]),
+        data)
+    def armored(m):
+        # Base64 runs after a newline, an escaped "\n" (JSON, dotenv) or indentation
+        body = _re.sub(rb"(?:(?<=\n)|(?<=\\n)|(?<= ))[A-Za-z0-9+/=]{8,}", lambda r: _random(len(r[0])), m[2])
+        return m[1] + body + m[3]
+    return _re.sub(
+        rb"(-----BEGIN (?:AGE ENCRYPTED FILE|PGP MESSAGE)-----)(.*?)(-----END (?:AGE ENCRYPTED FILE|PGP MESSAGE)-----)",
+        armored, data, flags=_re.S)
+'''
+
+BLOB_CALLBACK = STUB + r'''
+if _needs_stub(blob.data):
+    blob.data = _stub(blob.data)
+'''
+
+FILENAME_CALLBACK = r'''
+name = filename.rsplit(b"/", 1)[-1]
+return None if b".decrypted~" in name or b".sops.tmp." in name else filename
+'''
+
+helpers = {}
+exec(STUB, helpers)
+
+
+def git(*args, **kwargs):
+    return subprocess.run(["git", *args], check=True, capture_output=True, **kwargs).stdout
+
+
+def offending():
+    """(blob, paths) for every reachable blob that still needs a stub."""
+    paths = {}
+    for line in git("rev-list", "--all", "--objects").decode(errors="replace").splitlines():
+        sha, _, path = line.partition(" ")
+        paths.setdefault(sha, set()).add(path)
+    found, bad_names = [], []
+    # Every object is requested in one go; stdin stays closed, so the pipe cannot jam
+    proc = subprocess.Popen(["git", "cat-file", "--batch", "--buffer", "--batch-all-objects"], stdout=subprocess.PIPE)
+    for line in proc.stdout:
+        sha, kind, size = line.split()
+        data = proc.stdout.read(int(size) + 1)[:-1]
+        if kind != b"blob" or sha.decode() not in paths:
+            continue
+        if helpers["_needs_stub"](data):
+            found.append((sha.decode(), sorted(paths[sha.decode()])))
+        for p in paths[sha.decode()]:
+            name = p.rsplit("/", 1)[-1]
+            if ".decrypted~" in name or ".sops.tmp." in name:
+                bad_names.append(p)
+    proc.wait()
+    return found, sorted(set(bad_names))
+
+
+def scan():
+    found, bad_names = offending()
+    for sha, paths in found:
+        print(sha[:12], ", ".join(paths))
+    for path in bad_names:
+        print("decrypted leftover:", path)
+    print(f"{len(found)} SOPS blobs to stub, {len(bad_names)} decrypted leftovers to drop")
+    return found or bad_names
+
+
+def self_test():
+    h = helpers
+    enc, header = h["_ENC"], h["_AGE_HEADER"]
+    sample = (b"a: " + enc + b"data:QUJD,iv:aXZpdml2aXY=,tag:dGFndGFn,type:str]\n"
+              b"sops:\n  age:\n    - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4\n"
+              b"      enc: |\n        -----BEGIN AGE ENCRYPTED FILE-----\n        " + header + b"\n"
+              b"        -----END AGE ENCRYPTED FILE-----\n  mac: " + enc + b"data:bWFjbWFj,iv:aXY=,tag:dA==,type:str]\n")
+    stubbed = h["_stub"](sample)
+    assert h["_needs_stub"](sample) and len(stubbed) == len(sample)
+    for token in (b"QUJD", b"aXZpdml2aXY=", header, b"bWFjbWFj"):
+        assert token not in stubbed, token
+    escaped = b'sops_age__list_0__map_enc=-----BEGIN AGE ENCRYPTED FILE-----\\n' + header[:22] + b'\\n-----END AGE ENCRYPTED FILE-----\\n'
+    out = h["_stub"](escaped)
+    assert header[:22] not in out and out.count(b"\\n") == 3
+    assert not h["_needs_stub"](sample.replace(b"age1vxx", b"age1pq1vxx"))
+    # A stub must not be picked up again: the rewrite and the verification stay repeatable
+    assert not h["_needs_stub"](stubbed) and not h["_needs_stub"](out)
+    assert not h["_needs_stub"](h["_stub"](b"a: " + enc + b"data:QUJD,iv:aXY=,tag:dA==,type:str]\nsops:\n  kms:\n    - arn: arn:aws:kms:eu:1\n"))
+    # The rewrite would otherwise replace this script in the history with a stub
+    with open(__file__, "rb") as source:
+        assert not h["_is_sops"](source.read()), "the script source contains a SOPS marker"
+
+
+def main(command):
+    self_test()
+    if command == "scan":
+        scan()
+    elif command == "verify":
+        sys.exit(1 if scan() else 0)
+    elif command == "rewrite":
+        subprocess.run(["git", "filter-repo", "--blob-callback", BLOB_CALLBACK,
+                        "--filename-callback", FILENAME_CALLBACK], check=True)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) == 2 else "")
