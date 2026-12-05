@@ -98,7 +98,7 @@ If the number of parts changes, change the items and the template in
 | `k8s/default/minecraft-server/CURSEFORGE_API_KEY` | dead | Приложение не развёрнуто (default/minecraft-server) | `cluster/apps/default/minecraft-server/secret.sops.yaml` |
 | `k8s/default/minecraft-server/MINIO_ROOT_USER` | dead | Приложение не развёрнуто (default/minecraft-server) | `cluster/apps/default/minecraft-server/secret.sops.yaml` |
 | `k8s/default/minecraft-server/RCON_PASSWORD` | dead | Приложение не развёрнуто (default/minecraft-server) | `cluster/apps/default/minecraft-server/secret.sops.yaml` |
-| `k8s/default/orthanc-env/ORTHANC__REGISTERED_USERS__admin` | coord | Orthanc: пароль пользователя admin | default/orthanc-env `ORTHANC__REGISTERED_USERS__admin` |
+| `k8s/default/orthanc-env/ORTHANC__REGISTERED_USERS__admin` | dead | Orthanc: пароль admin, не используется (вход закрыт OIDC и сетевой политикой) | default/orthanc-env `ORTHANC__REGISTERED_USERS__admin` |
 | `k8s/default/paperless/PAPERLESS_ADMIN_PASSWORD` | coord | Paperless: начальный пароль администратора | default/paperless `PAPERLESS_ADMIN_PASSWORD` |
 | `k8s/default/paperless/PAPERLESS_ADMIN_USER` | config | Paperless: логин администратора | default/paperless `PAPERLESS_ADMIN_USER` |
 | `k8s/default/paperless/PAPERLESS_SECRET_KEY` | auto | Paperless: Django secret key, смена разлогинит всех | default/paperless `PAPERLESS_SECRET_KEY` |
