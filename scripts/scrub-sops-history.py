@@ -21,32 +21,39 @@ import sys
 STUB = r'''
 import base64 as _b64, os as _os, re as _re
 
+# Markers are written in two parts: this file must never contain one whole, or the rewrite would
+# mistake its own source for an old SOPS file (the self-test samples quote them)
+_ENC = b"ENC[" b"AES256_GCM,"
+_MAC = b"sops_" b"mac="
+_AGE_HEADER = b"YWdlLWVu" b"Y3J5cHRpb24ub3JnL3Yx"
+_PGP = b"BEGIN " b"PGP"
+_OTHER_KEYS = rb"(?:^|[\s{,])(?:fp|arn|resource_id|vault_address|vaultUrl|vault_url)[=:]"
+
 def _random(length):
     return _b64.b64encode(_os.urandom(length)).decode()[:length].encode() if length else b""
 
 def _is_sops(data):
-    return b"ENC[AES256_GCM" in data or b"sops_mac=" in data
+    return _ENC in data or _MAC in data
 
 def _is_post_quantum(data):
     recipients = _re.findall(rb"age1[0-9a-z]{20,}", data)
-    return bool(recipients) and all(r.startswith(b"age1pq1") for r in recipients) and b"BEGIN PGP" not in data
+    return bool(recipients) and all(r.startswith(b"age1pq1") for r in recipients) and _PGP not in data
 
 def _is_stub(data):
     # A real SOPS file encrypted to age keys carries the age header (base64 of
     # "age-encryption.org/v1") in every recipient stanza; a stub has random bytes there
-    return (b"YWdlLWVuY3J5cHRpb24ub3JnL3Yx" not in data and b"BEGIN PGP" not in data
-            and not _re.search(rb"(?:^|[\s{,])(?:fp|arn|resource_id|vault_address|vaultUrl|vault_url)[=:]", data, _re.M))
+    return _AGE_HEADER not in data and _PGP not in data and not _re.search(_OTHER_KEYS, data, _re.M)
 
 def _needs_stub(data):
     return _is_sops(data) and not _is_post_quantum(data) and not _is_stub(data)
 
 def _stub(data):
-    if b"BEGIN PGP" in data or _re.search(rb"(?:^|[\s{,])(?:fp|arn|resource_id|vault_address|vaultUrl|vault_url)[=:]", data, _re.M):
+    if _PGP in data or _re.search(_OTHER_KEYS, data, _re.M):
         # PGP, KMS and Vault files have no single shape to keep: random bytes of the same length
         return _random(len(data))
     data = _re.sub(
         rb"ENC\[AES256_GCM,data:([^,\]]*),iv:([^,\]]*),tag:([^,\]]*),type:([a-z]+)\]",
-        lambda m: b"ENC[AES256_GCM,data:%s,iv:%s,tag:%s,type:%s]" % (
+        lambda m: _ENC + b"data:%s,iv:%s,tag:%s,type:%s]" % (
             _random(len(m[1])), _random(len(m[2])), _random(len(m[3])), m[4]),
         data)
     def armored(m):
@@ -111,21 +118,26 @@ def scan():
 
 
 def self_test():
-    sample = (b"a: ENC[AES256_GCM,data:QUJD,iv:aXZpdml2aXY=,tag:dGFndGFn,type:str]\n"
+    h = helpers
+    enc, header = h["_ENC"], h["_AGE_HEADER"]
+    sample = (b"a: " + enc + b"data:QUJD,iv:aXZpdml2aXY=,tag:dGFndGFn,type:str]\n"
               b"sops:\n  age:\n    - recipient: age1vxxfmwathgflpvu4wgqpugtjj6tg9f3f3jyp42vfqv0her6hm3js9ny8f4\n"
-              b"      enc: |\n        -----BEGIN AGE ENCRYPTED FILE-----\n        YWdlLWVuY3J5cHRpb24ub3JnL3Yx\n"
-              b"        -----END AGE ENCRYPTED FILE-----\n  mac: ENC[AES256_GCM,data:bWFjbWFj,iv:aXY=,tag:dA==,type:str]\n")
-    stubbed = helpers["_stub"](sample)
-    assert helpers["_needs_stub"](sample) and len(stubbed) == len(sample)
-    for token in (b"QUJD", b"aXZpdml2aXY=", b"YWdlLWVuY3J5cHRpb24ub3JnL3Yx", b"bWFjbWFj"):
+              b"      enc: |\n        -----BEGIN AGE ENCRYPTED FILE-----\n        " + header + b"\n"
+              b"        -----END AGE ENCRYPTED FILE-----\n  mac: " + enc + b"data:bWFjbWFj,iv:aXY=,tag:dA==,type:str]\n")
+    stubbed = h["_stub"](sample)
+    assert h["_needs_stub"](sample) and len(stubbed) == len(sample)
+    for token in (b"QUJD", b"aXZpdml2aXY=", header, b"bWFjbWFj"):
         assert token not in stubbed, token
-    escaped = b'sops_age__list_0__map_enc=-----BEGIN AGE ENCRYPTED FILE-----\\nYWdlLWVuY3J5cHRpb24ub3Jn\\n-----END AGE ENCRYPTED FILE-----\\n'
-    out = helpers["_stub"](escaped)
-    assert b"YWdlLWVuY3J5cHRpb24ub3Jn" not in out and out.count(b"\\n") == 3
-    assert not helpers["_needs_stub"](sample.replace(b"age1vxx", b"age1pq1vxx"))
+    escaped = b'sops_age__list_0__map_enc=-----BEGIN AGE ENCRYPTED FILE-----\\n' + header[:22] + b'\\n-----END AGE ENCRYPTED FILE-----\\n'
+    out = h["_stub"](escaped)
+    assert header[:22] not in out and out.count(b"\\n") == 3
+    assert not h["_needs_stub"](sample.replace(b"age1vxx", b"age1pq1vxx"))
     # A stub must not be picked up again: the rewrite and the verification stay repeatable
-    assert not helpers["_needs_stub"](stubbed) and not helpers["_needs_stub"](out)
-    assert not helpers["_needs_stub"](helpers["_stub"](b"a: ENC[AES256_GCM,data:QUJD,iv:aXY=,tag:dA==,type:str]\nsops:\n  kms:\n    - arn: arn:aws:kms:eu:1\n"))
+    assert not h["_needs_stub"](stubbed) and not h["_needs_stub"](out)
+    assert not h["_needs_stub"](h["_stub"](b"a: " + enc + b"data:QUJD,iv:aXY=,tag:dA==,type:str]\nsops:\n  kms:\n    - arn: arn:aws:kms:eu:1\n"))
+    # The rewrite would otherwise replace this script in the history with a stub
+    with open(__file__, "rb") as source:
+        assert not h["_is_sops"](source.read()), "the script source contains a SOPS marker"
 
 
 def main(command):
