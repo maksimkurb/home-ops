@@ -21,7 +21,7 @@ access_control:
       policy: one_factor
       subject:
         - "group:frigate-admin"
-        - "group:frigate-khoroshkina"
+        - "group:frigate-tkh2"
         - "group:frigate-home"
     - domain: "frigate.${SECRET_PUBLIC_DOMAIN}"
       policy: deny
