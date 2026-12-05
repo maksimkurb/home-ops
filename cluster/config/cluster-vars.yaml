@@ -1,4 +1,4 @@
-# Non-credential values (domains, public IPs, e-mails) that Flux substitutes into manifests.
+# Non-credential values (domains, public IPs, e-mails, time zones) that Flux substitutes into manifests.
 ---
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
@@ -15,6 +15,12 @@ spec:
     creationPolicy: Owner
     deletionPolicy: Retain
   data:
+    - secretKey: TIMEZONE
+      remoteRef:
+        key: global/TIMEZONE
+    - secretKey: TIMEZONE_FAILSAFE
+      remoteRef:
+        key: global/TIMEZONE_FAILSAFE
     - secretKey: INGRESS_DIRECT
       remoteRef:
         key: global/INGRESS_DIRECT
