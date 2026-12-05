@@ -8,20 +8,6 @@ Rotation classes are explained in [secrets-rotation.md](secrets-rotation.md). Th
 
 To add a secret: create the entry in Bitwarden with a note, add it to this catalog, and list it in the application's `ExternalSecret`.
 
-## Editing the Gatus Configuration
-
-Gatus's `config.yaml` is larger than one Bitwarden value, so it is stored base64-encoded in five entries
-(`k8s/monitoring/gatus-config/config.yaml.b64.0` to `.4`) that the `ExternalSecret` joins. To change it, take the current file,
-edit it outside the repository, and produce the new values:
-
-```sh
-base64 -w0 config.yaml | split -b 15000 -d -a 1 - part.
-```
-
-Paste `part.0` onwards into the entries with the same number, then delete the working files.
-If the number of parts changes, change the items and the template in
-`cluster/apps/monitoring/gatus/app/external-secret.yaml` too, and create entries for any new part.
-
 ## Global
 
 | Name | Rotation | Note | Formerly |
@@ -219,11 +205,19 @@ If the number of parts changes, change the items and the template in
 | `k8s/ml/mcphub/MCPHUB_CREDENTIAL_ENCRYPTION_KEY` | data | MCPHub: ключ шифрования сохранённых credentials | ml/mcphub `MCPHUB_CREDENTIAL_ENCRYPTION_KEY` |
 | `k8s/monitoring/alertmanager-secret/ALERTMANAGER_HEARTBEAT_URL` | external | Alertmanager: URL внешнего heartbeat-мониторинга | monitoring/alertmanager-secret `ALERTMANAGER_HEARTBEAT_URL` |
 | `k8s/monitoring/alertmanager-secret/DISCORD_WEBHOOK_URL` | external | Alertmanager: Discord webhook для алертов | monitoring/alertmanager-secret `DISCORD_WEBHOOK_URL` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.0` | external | Gatus: config.yaml с токенами, часть 1 из 5 | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.1` | external | Gatus: config.yaml с токенами, часть 2 из 5 | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.2` | external | Gatus: config.yaml с токенами, часть 3 из 5 | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.3` | external | Gatus: config.yaml с токенами, часть 4 из 5 | monitoring/gatus-config `config.yaml` |
-| `k8s/monitoring/gatus-config/config.yaml.b64.4` | external | Gatus: config.yaml с токенами, часть 5 из 5 | monitoring/gatus-config `config.yaml` |
+| `k8s/monitoring/gatus/ADGUARD_ROUTER_H1_AUTH` | external | Gatus: авторизация в AdGuard на router-h1 | — |
+| `k8s/monitoring/gatus/FLUX_WEBHOOK_INGRESS_URL` | config | Gatus: URL проверки webhook Flux через ingress | — |
+| `k8s/monitoring/gatus/FLUX_WEBHOOK_SVC_URL` | config | Gatus: URL проверки webhook Flux внутри кластера | — |
+| `k8s/monitoring/gatus/FRIGATE_TKH2_CAMERA_NAME` | config | Gatus: имя камеры Frigate в проверке дома tkh2 | — |
+| `k8s/monitoring/gatus/N8N_WEBHOOK_INGRESS_URL` | config | Gatus: URL проверки webhook n8n через ingress | — |
+| `k8s/monitoring/gatus/TELEGRAM_CHAT_ID` | config | Gatus: ID чата Telegram для алертов | — |
+| `k8s/monitoring/gatus/TELEGRAM_OVERRIDE_CHAT_ID` | config | Gatus: ID чата Telegram для переопределения алертов | — |
+| `k8s/monitoring/gatus/TELEGRAM_TOKEN` | external | Gatus: токен Telegram-бота для алертов | — |
+| `k8s/monitoring/gatus-config/config.yaml.b64.0` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
+| `k8s/monitoring/gatus-config/config.yaml.b64.1` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
+| `k8s/monitoring/gatus-config/config.yaml.b64.2` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
+| `k8s/monitoring/gatus-config/config.yaml.b64.3` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
+| `k8s/monitoring/gatus-config/config.yaml.b64.4` | dead | Gatus: прежний конфиг по частям, заменён файлом в репозитории | monitoring/gatus-config `config.yaml` |
 | `k8s/monitoring/grafana-admin-secret/admin-password` | coord | Grafana: пароль администратора | monitoring/grafana-admin-secret `admin-password` |
 | `k8s/monitoring/grafana-admin-secret/admin-user` | config | Grafana: логин администратора | monitoring/grafana-admin-secret `admin-user` |
 | `k8s/monitoring/keen-pbr-metrics-auth/password_55_1` | coord | Метрики keen-pbr роутера 192.168.55.1: пароль | monitoring/keen-pbr-metrics-auth `password_55_1` |
