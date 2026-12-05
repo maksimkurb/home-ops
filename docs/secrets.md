@@ -142,7 +142,8 @@ If the number of parts changes, change the items and the template in
 | `k8s/home/frigate-secret/FRIGATE_CAMERA_HALLWAY_ONVIF_IP` | config | Камера в коридоре: IP для ONVIF | home/frigate-secret `FRIGATE_CAMERA_HALLWAY_ONVIF_IP` |
 | `k8s/home/frigate-secret/FRIGATE_CAMERA_HALLWAY_ONVIF_PASSWORD` | coord | Камера в коридоре: пароль ONVIF | home/frigate-secret `FRIGATE_CAMERA_HALLWAY_ONVIF_PASSWORD` |
 | `k8s/home/frigate-secret/FRIGATE_CAMERA_HALLWAY_ONVIF_USERNAME` | config | Камера в коридоре: пользователь ONVIF | home/frigate-secret `FRIGATE_CAMERA_HALLWAY_ONVIF_USERNAME` |
-| `k8s/home/frigate-secret/FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL` | coord | Камера дома Хорошкиных: RTSP URL с паролем | home/frigate-secret `FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL` |
+| `k8s/home/frigate-secret/FRIGATE_CAMERA_KHOROSHKINA_HOUSE_CCTV1_RTSP_URL` | dead | Заменяется на `..._TKH2_...`, удалить после перехода | home/frigate-secret |
+| `k8s/home/frigate-secret/FRIGATE_CAMERA_TKH2_HOUSE_CCTV1_RTSP_URL` | coord | Камера дома tkh2: RTSP URL с паролем | home/frigate-secret `FRIGATE_CAMERA_TKH2_HOUSE_CCTV1_RTSP_URL` |
 | `k8s/home/frigate-secret/FRIGATE_MQTT_PASSWORD` | coord | Frigate: пароль MQTT (должен совпадать с mosquitto) | home/frigate-secret `FRIGATE_MQTT_PASSWORD` |
 | `k8s/home/frigate-secret/FRIGATE_MQTT_USERNAME` | config | Frigate: пользователь MQTT | home/frigate-secret `FRIGATE_MQTT_USERNAME` |
 | `k8s/home/homarr-secret/SECRET_ENCRYPTION_KEY` | data | Homarr: ключ шифрования сохранённых интеграций | home/homarr-secret `SECRET_ENCRYPTION_KEY` |
