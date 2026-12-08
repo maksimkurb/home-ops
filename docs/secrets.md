@@ -66,6 +66,8 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/database/zalando-s3/AWS_SECRET_ACCESS_KEY` | coord | MinIO: secret key для WAL-архивов PostgreSQL | database/zalando-s3 `AWS_SECRET_ACCESS_KEY` |
 | `k8s/database/zalando/MINIO_ACCESS_KEY` | coord | MinIO: access key для логических бэкапов PostgreSQL | cluster-secrets `SECRET_MINIO_ACCESS_KEY` |
 | `k8s/database/zalando/MINIO_SECRET_KEY` | coord | MinIO: secret key для логических бэкапов PostgreSQL | cluster-secrets `SECRET_MINIO_SECRET_KEY` |
+| `k8s/default/cublyverse-secret/MATRIX_PASSWORD` | coord | Cublyverse: пароль Matrix-бота `@cublyverse` в MAS (ESS). Смена: `mas-cli manage set-password`, затем запись | default/cublyverse-secret `MATRIX_PASSWORD` |
+| `k8s/default/cublyverse-secret/MATRIX_PICKLE_KEY` | data | Cublyverse: ключ шифрования криптосостояния Matrix (`/data/matrix-crypto.db`). Смена делает бота новым устройством | default/cublyverse-secret `MATRIX_PICKLE_KEY` |
 | `k8s/default/cublyverse-secret/TELEGRAM_BOT_TOKEN` | external | Cublyverse: токен Telegram-бота (BotFather) | default/cublyverse-secret `TELEGRAM_BOT_TOKEN` |
 | `k8s/default/firefly-iii-cron/STATIC_CRON_TOKEN` | auto | Firefly III: токен для запуска cron по HTTP | default/firefly-iii-cron `STATIC_CRON_TOKEN` |
 | `k8s/default/firefly-iii-env/APP_KEY` | data | Firefly III: APP_KEY, ключ шифрования данных. Смена ломает зашифрованные данные | default/firefly-iii-env `APP_KEY` |

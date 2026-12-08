@@ -35,6 +35,10 @@ spec:
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
+        pod:
+          securityContext:
+            fsGroup: 10001
+            fsGroupChangePolicy: OnRootMismatch
         containers:
           main:
             image:
@@ -71,6 +75,13 @@ spec:
                     name: cublyverse-secret
                     key: SECRET_CUBLYVERSE_OAUTH_CLIENT_SECRET
               OIDC_REDIRECT_URL: https://verse.${SECRET_PUBLIC_DOMAIN}/auth/callback
+              # Matrix bot of the ESS homeserver (messaging/ess-community). The
+              # client API is on the synapse host; MAS serves password login
+              # there. MATRIX_PASSWORD and MATRIX_PICKLE_KEY come from
+              # cublyverse-secret.
+              MATRIX_HOMESERVER: https://synapse.matrix.${SECRET_PUBLIC_DOMAIN}
+              MATRIX_USERNAME: cublyverse
+              MATRIX_CRYPTO_DB: /data/matrix-crypto.db
               PGUSER:
                 valueFrom:
                   secretKeyRef:
@@ -123,6 +134,11 @@ spec:
               runAsUser: 10001
               runAsGroup: 10001
               allowPrivilegeEscalation: false
+    persistence:
+      data:
+        existingClaim: ${APP}-data
+        globalMounts:
+          - path: /data
     service:
       main:
         controller: main

@@ -1,0 +1,14 @@
+---
+# Matrix end-to-end encryption state (MATRIX_CRYPTO_DB). Losing it makes the bot
+# a new device: old encrypted rooms stop decrypting.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ${APP}-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: local-path
