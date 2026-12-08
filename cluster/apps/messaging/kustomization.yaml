@@ -5,6 +5,7 @@ resources:
   - namespace.yaml
   - postgres-reader.yaml
   - ./ess-community/ks.yaml
+  - ./ketesa/ks.yaml
   - ./coturn/ks.yaml
   - ./mumble/ks.yaml
   - ./teamspeak/ks.yaml

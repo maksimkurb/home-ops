@@ -1092,15 +1092,15 @@ endpoints:
       - type: ntfy
         send-on-resolved: true
 
-  - name: "Element Admin · сервис"
+  - name: "Ketesa (Matrix Admin) · сервис"
     group: "Связь и мессенджеры"
-    url: "http://ess-community-element-admin.messaging:8080/health"
+    url: "http://ketesa.messaging:8080/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1500ms"
 
-  - name: "Element Admin · HTTP Route (публичный)"
+  - name: "Ketesa (Matrix Admin) · HTTP Route (публичный)"
     group: "Связь и мессенджеры"
     url: "https://admin.matrix.${SECRET_PUBLIC_DOMAIN}/health"
     client:
