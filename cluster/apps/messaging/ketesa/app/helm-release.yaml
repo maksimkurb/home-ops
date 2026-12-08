@@ -60,6 +60,9 @@ spec:
               limits:
                 memory: 64Mi
             securityContext:
+              # The image runs as USER sws (1000:1000); runAsNonRoot needs a numeric id
+              runAsUser: 1000
+              runAsGroup: 1000
               runAsNonRoot: true
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
