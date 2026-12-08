@@ -40,7 +40,7 @@ spec:
   values:
     victoria-metrics-operator:
       podLabels:
-        access.home/vmsingle: 'true'
+        access.home/vmsingle: "true"
       operator:
         enable_converter_ownership: true
     defaultRules:
@@ -118,8 +118,8 @@ spec:
       spec:
         podMetadata:
           labels:
-            access.home/victoria-logs: 'true'
-            access.home/vmsingle: 'true'
+            access.home/victoria-logs: "true"
+            access.home/vmsingle: "true"
         externalLabels:
           cluster: cluster-name
         scrapeInterval: 60s
@@ -194,8 +194,8 @@ spec:
             - {key: vmalert, operator: NotIn, values: [logs]}
         podMetadata:
           labels:
-            access.home/victoria-logs: 'true'
-            access.home/vmsingle: 'true'
+            access.home/victoria-logs: "true"
+            access.home/vmsingle: "true"
         resources:
           requests:
             memory: 64Mi

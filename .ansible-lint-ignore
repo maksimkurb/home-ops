@@ -1,4 +1,5 @@
 # Renaming these roles would mean updating every playbook and task that uses them.
+provision/ansible/roles/awg-spray role-name skip
 provision/ansible/roles/frigate-cctv role-name skip
 provision/ansible/roles/iperf3-stats role-name skip
 provision/ansible/roles/openwrt-rpc-ro role-name skip

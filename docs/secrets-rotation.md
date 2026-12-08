@@ -10,7 +10,7 @@ Bitwarden does not change that either. They have to be replaced.
 The class of each secret is listed in [secrets.md](secrets.md).
 
 | Class | Meaning | How to rotate |
-|---|---|---|
+| --- | --- | --- |
 | `external` | Issued by a third party: API tokens, webhooks, bot tokens | Issue a new one at the provider, put it in Bitwarden, revoke the old one |
 | `auto` | A random value only one deployment relies on: session and signing secrets | Generate with `openssl rand -base64 48`, put it in Bitwarden; sessions are reset |
 | `coord` | Both sides must agree: passwords, OIDC client secrets, API keys | Change it where it is issued and in Bitwarden in the same sitting |
@@ -23,7 +23,7 @@ The class of each secret is listed in [secrets.md](secrets.md).
 Do the waves in order; within a wave one secret at a time, checking the application after each.
 
 | Wave | Deadline | What |
-|---|---|---|
+| --- | --- | --- |
 | 0 | immediately | `dead` entries: revoke tokens that still work (Tailscale OAuth, Cloudflare tunnel, CurseForge, old bot tokens), then delete them |
 | 1 | 1 week | Keys that open the infrastructure: Cloudflare tokens, GitHub tokens and webhook secret, `frappe-ghcr`, MinIO root, SMTP password, `global/CROWDSEC_BOUNCER_API_KEY`, Authelia signing keys and `HMAC_SECRET`, headplane and glauth |
 | 2 | 1 month | Everything reachable from the internet: OIDC client secrets, Vaultwarden `ADMIN_TOKEN`, bot and webhook tokens, TURN secret, application admin passwords |
@@ -36,7 +36,7 @@ rotation); the operator issues a new password and applications pick it up throug
 ## Recurring Schedule
 
 | What | How often |
-|---|---|
+| --- | --- |
 | Bitwarden machine account token used by External Secrets | yearly: issue a new token, replace `external-secrets/bitwarden-access-token`, revoke the old one |
 | `external` and `coord` secrets of internet-facing services | yearly |
 | Internal `coord` and `auto` secrets | every two years, and after any suspected leak |

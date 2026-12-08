@@ -34,7 +34,8 @@ That task expands to:
 ```sh
 kubectl apply --kustomize ./cluster/bootstrap/
 
-kubectl create namespace external-secrets --dry-run=client -o yaml | kubectl apply -f -
+kubectl create namespace external-secrets --dry-run=client -o yaml \
+  | kubectl apply -f -
 task cluster:bitwarden-token
 
 kubectl apply --kustomize ./cluster/flux/flux-system/
@@ -98,8 +99,9 @@ The webhook ingress is `flux-webhook.${SECRET_PUBLIC_DOMAIN}/hook/`, defined in 
 The top-level Flux Kustomizations under `cluster/flux/` apply the cluster in this order:
 
 ```text
-charts -> crds -> secrets-cert-manager -> external-secrets -> config -> core -> apps
-                                          external-secrets -> bitwarden-store
+charts -> crds -> secrets-cert-manager -> external-secrets
+  -> config -> core -> apps
+external-secrets -> bitwarden-store
 ```
 
 - `charts` applies HelmRepository resources from `cluster/charts`.

@@ -10,8 +10,8 @@ MD013:
   code_block_line_length: 80
   # Include code blocks
   code_blocks: true
-  # Include tables
-  tables: true
+  # Include tables (generated tables have rows that cannot be wrapped)
+  tables: false
   # Include headings
   headings: true
   # Include headings

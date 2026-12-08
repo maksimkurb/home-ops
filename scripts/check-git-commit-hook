@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Claude Code PreToolUse hook: keep `git commit` going through pre-commit.
+
+Blocks (exit 2) a Bash command that commits while skipping the repository's
+pre-commit hook: `--no-verify`/`-n`, an overridden `core.hooksPath`, or a
+checkout where `core.hooksPath` does not point at `.githooks` yet.
+"""
+
+import json
+import re
+import shlex
+import subprocess
+import sys
+
+try:
+    payload = json.load(sys.stdin)
+except ValueError:
+    sys.exit(0)
+
+command = (payload.get("tool_input") or {}).get("command") or ""
+if not re.search(r"\bgit\b.*\bcommit\b", command, re.S):
+    sys.exit(0)
+
+
+def block(reason: str) -> None:
+    print(f"Blocked: {reason}", file=sys.stderr)
+    sys.exit(2)
+
+
+for segment in re.split(r"&&|\|\||;|\||\n", command):
+    try:
+        words = shlex.split(segment)
+    except ValueError:
+        words = segment.split()
+    if "git" not in words or "commit" not in words:
+        continue
+    args = words[words.index("commit") + 1 :]
+    if "--no-verify" in args or any(re.fullmatch(r"-[a-zA-Z]*n[a-zA-Z]*", a) for a in args):
+        block("do not skip the pre-commit hook (--no-verify / -n). Fix what it reports instead.")
+    if "core.hooksPath" in segment or "SKIP=" in segment:
+        block("do not override core.hooksPath or SKIP pre-commit hooks.")
+
+cwd = payload.get("cwd") or None
+hooks_path = subprocess.run(
+    ["git", "config", "--get", "core.hooksPath"],
+    capture_output=True, text=True, cwd=cwd, check=False,
+).stdout.strip()
+# Relative (as `task precommit:init` sets it) or absolute, as long as it is .githooks.
+if hooks_path.rstrip("/").rsplit("/", 1)[-1] != ".githooks":
+    block("the pre-commit hook is not installed in this checkout. Run `task precommit:init` first.")

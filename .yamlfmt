@@ -1,5 +1,6 @@
 exclude:
   - cluster/apps/security/authelia/config/configuration.yml
+  - "**/gotk-components.yaml"
   - "**/*.sops.yaml"
   - "**/*.sops.yml"
 

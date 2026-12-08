@@ -28,6 +28,7 @@ The rewrite changes every commit SHA, so do it in one sitting and follow the ste
 3. If branch protection forbids force pushes to `main`, allow them for the duration of the rewrite.
 4. Optional: keep a rescue copy until you are sure. It holds the old ciphertext, so delete it when the
    rotation in [secrets-rotation.md](secrets-rotation.md) is done.
+
    ```bash
    git clone --mirror https://github.com/maksimkurb/home-ops.git /path/offline/home-ops-before-scrub.git
    ```
@@ -47,7 +48,8 @@ git for-each-ref --format='delete %(refname)' refs/pull | git update-ref --stdin
 
 python3 ../scrub-sops-history.py scan      # lists the blobs that will be replaced
 python3 ../scrub-sops-history.py rewrite
-python3 ../scrub-sops-history.py verify    # must print "0 SOPS blobs to stub, 0 decrypted leftovers to drop"
+# must print "0 SOPS blobs to stub, 0 decrypted leftovers to drop"
+python3 ../scrub-sops-history.py verify
 
 git remote add origin https://github.com/maksimkurb/home-ops.git
 git push --force origin 'refs/heads/*:refs/heads/*'

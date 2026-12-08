@@ -89,7 +89,7 @@ spec:
       retries: 3
   values:
     podLabels:
-      access.home/victoria-logs: 'true'
+      access.home/victoria-logs: "true"
     remoteWrite:
       - url: http://victoria-logs-victoria-logs-single-server.monitoring.svc.cluster.local:9428
     resources:

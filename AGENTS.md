@@ -105,4 +105,6 @@ There are no SOPS files under `cluster/`, and secret values never go into this r
 
 - Run `task cluster:reconcile` only when intentionally applying changes.
 - Run `task precommit:run` before handing off broader YAML changes.
+- The pre-commit hook (`task precommit:init` installs it) runs the same linters as the MegaLinter CI job: yamllint, prettier, markdownlint, actionlint and ansible-lint.
+  Never skip it (`--no-verify`, `SKIP=`, another `core.hooksPath`); fix what it reports. Claude Code blocks such commits with `scripts/check-git-commit-hook`.
 - Use `kubectl kustomize cluster/apps/<namespace>` for focused render checks.
