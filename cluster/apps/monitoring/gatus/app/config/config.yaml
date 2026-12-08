@@ -94,31 +94,31 @@ endpoints:
       - type: ntfy
         send-on-resolved: true
 
-  - name: "Firefly III · сервис"
-    group: "Сервисы"
-    url: "http://firefly-iii.default:8080/health"
-    interval: 1m
-    conditions:
-      - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 500ms"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
+  # - name: "Firefly III · сервис"
+  #   group: "Сервисы"
+  #   url: "http://firefly-iii.default:8080/health"
+  #   interval: 1m
+  #   conditions:
+  #     - "[STATUS] == 200"
+  #     - "[RESPONSE_TIME] < 500ms"
+  #   alerts:
+  #     - type: ntfy
+  #       send-on-resolved: true
 
-  - name: "Firefly III · HTTP Route (публичный)"
-    group: "Сервисы"
-    url: "https://firefly.${SECRET_PUBLIC_DOMAIN}/health"
-    client:
-      ignore-redirect: true
-    interval: 1m
-    conditions:
-      - "[STATUS] >= 200"
-      - "[STATUS] < 500"
-      - "[STATUS] != 404"
-      - "[RESPONSE_TIME] < 5s"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
+  # - name: "Firefly III · HTTP Route (публичный)"
+  #   group: "Сервисы"
+  #   url: "https://firefly.${SECRET_PUBLIC_DOMAIN}/health"
+  #   client:
+  #     ignore-redirect: true
+  #   interval: 1m
+  #   conditions:
+  #     - "[STATUS] >= 200"
+  #     - "[STATUS] < 500"
+  #     - "[STATUS] != 404"
+  #     - "[RESPONSE_TIME] < 5s"
+  #   alerts:
+  #     - type: ntfy
+  #       send-on-resolved: true
 
   - name: "Grist · сервис"
     group: "Сервисы"
@@ -746,32 +746,6 @@ endpoints:
         send-on-resolved: true
 
   # --- ns-flux-system ---
-
-  - name: "Capacitor · сервис"
-    group: "GitOps (Flux)"
-    url: "http://capacitor.flux-system:9000/"
-    interval: 1m
-    conditions:
-      - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 500ms"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Capacitor · HTTP Route (приватный)"
-    group: "GitOps (Flux)"
-    url: "https://capacitor.${SECRET_PRIVATE_DOMAIN}/"
-    client:
-      ignore-redirect: true
-    interval: 1m
-    conditions:
-      - "[STATUS] >= 200"
-      - "[STATUS] < 500"
-      - "[STATUS] != 404"
-      - "[RESPONSE_TIME] < 5s"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
 
   # Flux receiver has no unauthenticated health URL; service-level check is TCP.
   - name: "Flux webhook · сервис"
