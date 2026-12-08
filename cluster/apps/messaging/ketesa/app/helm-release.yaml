@@ -1,0 +1,108 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/app-template-5.1.0/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+# Ketesa (formerly etke.cc Synapse Admin): admin panel for the ESS homeserver.
+# It replaces Element Admin on the same host. Sign-in goes through MAS
+# (account.matrix.*); only accounts MAS lets request the admin scope can manage
+# the server. The MAS admin API (`adminapi` resource) is already exposed by ESS.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app ketesa
+  namespace: messaging
+spec:
+  interval: 30m
+  releaseName: *app
+  chart:
+    spec:
+      chart: app-template
+      version: 5.3.0
+      interval: 30m
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s-charts
+        namespace: flux-system
+  install:
+    timeout: 15m
+    remediation:
+      retries: 3
+  upgrade:
+    timeout: 15m
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    global:
+      nameOverride: *app
+    controllers:
+      main:
+        replicas: 1
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          main:
+            image:
+              repository: ghcr.io/etkecc/ketesa
+              tag: v1.5.2@sha256:1b9c40be1dcc3c7a4913c5231fa06a08e38ac0ab547ccb3858ad004151e04b1c
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  periodSeconds: 30
+              readiness: *probe
+            resources:
+              requests:
+                cpu: 5m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+            securityContext:
+              runAsNonRoot: true
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: [ALL]
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 8080
+    persistence:
+      config:
+        type: configMap
+        name: ketesa-config
+        globalMounts:
+          - path: /var/public/config.json
+            subPath: config.json
+            readOnly: true
+    route:
+      main:
+        enabled: true
+        kind: HTTPRoute
+        parentRefs:
+          - name: public
+            sectionName: websecure-public
+            namespace: networking
+        hostnames:
+          - admin.matrix.${SECRET_PUBLIC_DOMAIN}
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - identifier: main
+                port: 8080
+        annotations:
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
+          external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Messaging
+          gethomepage.dev/icon: mdi-shield-account
+          gethomepage.dev/name: Matrix Admin
+          gethomepage.dev/href: https://admin.matrix.${SECRET_PUBLIC_DOMAIN}

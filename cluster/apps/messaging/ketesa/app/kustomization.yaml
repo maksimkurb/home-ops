@@ -1,0 +1,12 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: messaging
+resources:
+  - helm-release.yaml
+configMapGenerator:
+  - name: ketesa-config
+    files:
+      - config.json
+generatorOptions:
+  disableNameSuffixHash: true

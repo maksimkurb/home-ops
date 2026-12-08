@@ -50,9 +50,9 @@ spec:
           {"features":{"feature_login_with_qr":true}}
       ingress:
         host: matrix.${SECRET_PUBLIC_DOMAIN}
+    # Replaced by Ketesa (../../ketesa) on the same host.
     elementAdmin:
-      ingress:
-        host: admin.matrix.${SECRET_PUBLIC_DOMAIN}
+      enabled: false
     matrixAuthenticationService:
       ingress:
         host: account.matrix.${SECRET_PUBLIC_DOMAIN}

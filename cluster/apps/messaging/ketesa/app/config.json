@@ -1,0 +1,5 @@
+{
+  "restrictBaseUrl": "https://synapse.matrix.${SECRET_PUBLIC_DOMAIN}",
+  "externalAuthProvider": true,
+  "asManagedUsers": ["^@cublyverse:matrix[.]${SECRET_PUBLIC_DOMAIN}$"]
+}
