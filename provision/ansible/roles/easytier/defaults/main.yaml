@@ -22,7 +22,7 @@ easytier_config_dir: ""
 easytier_machine_id: ""
 # Device name shown in the panel
 easytier_hostname: "{{ inventory_hostname }}"
-# warn | info | debug | trace | off (OpenWrt LuCI log level)
+# warn | info | debug | trace | off (OpenWrt: console log level; the wrapper sends it to syslog, `logread -e easytier`)
 easytier_log_level: warn
 
 easytier_enable_ip_forward: false # Debian
