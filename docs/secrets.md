@@ -208,6 +208,8 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/monitoring/gatus/FLUX_WEBHOOK_SVC_URL` | config | Gatus: URL проверки webhook Flux внутри кластера | — |
 | `k8s/monitoring/gatus/FRIGATE_TKH2_CAMERA_NAME` | config | Gatus: имя камеры Frigate в проверке дома tkh2 | — |
 | `k8s/monitoring/gatus/N8N_WEBHOOK_INGRESS_URL` | config | Gatus: URL проверки webhook n8n через ingress | — |
+| `k8s/monitoring/gatus/NTFY_TOPIC_HOMELAB` | coord | Gatus: топик ntfy для алертов сервисов (ntfy без авторизации, имя топика и есть секрет; подписчики меняют его вместе с Bitwarden) | — |
+| `k8s/monitoring/gatus/NTFY_TOPIC_VPN` | coord | Gatus: топик ntfy для алертов VPN, маршрутизации и DNS (высокий приоритет) | — |
 | `k8s/monitoring/gatus/SITE_H1` | config | Gatus: отображаемое имя площадки h1 | — |
 | `k8s/monitoring/gatus/SITE_H2` | config | Gatus: отображаемое имя площадки h-2 | — |
 | `k8s/monitoring/gatus/SITE_H_VAL` | config | Gatus: отображаемое имя площадки h-val | — |

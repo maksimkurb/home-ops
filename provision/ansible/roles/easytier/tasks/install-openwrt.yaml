@@ -36,6 +36,8 @@
 - name: Install easytier-core wrapper that adds the config dir
   ansible.builtin.template: {src: easytier-core.wrapper.j2, dest: /etc/easytier/easytier-core, mode: "0755"}
   notify: Restart easytier
+- name: Link easytier-cli next to the wrapper, where LuCI looks for it
+  ansible.builtin.file: {src: /usr/bin/easytier-cli, dest: /etc/easytier/easytier-cli, state: link, force: true}
 - name: Machine id (the LuCI init script passes it as --machine-id)
   ansible.builtin.copy:
     content: "{{ easytier_machine_id }}\n"

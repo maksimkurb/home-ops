@@ -14,6 +14,19 @@
           }
         fi
       changed_when: false
+    - name: Free /tmp/easytier.log that easytier-core still holds after the LuCI init script deleted it
+      # The LuCI "rotation" (tail + mv) unlinks the file while the core keeps writing to it,
+      # until /tmp is full and Ansible cannot copy anything. raw: no file transfer needed.
+      ansible.builtin.raw: |
+        [ -f /etc/openwrt_release ] || exit 0
+        for pid in $(pidof easytier-core); do
+          for f in /proc/$pid/fd/*; do
+            [ "$(readlink "$f")" = "/tmp/easytier.log (deleted)" ] && : >"$f" && echo "truncated $f"
+          done
+        done
+        exit 0
+      register: easytier_freed_log
+      changed_when: "'truncated' in easytier_freed_log.stdout"
     - name: Gather facts
       ansible.builtin.setup:
   roles:

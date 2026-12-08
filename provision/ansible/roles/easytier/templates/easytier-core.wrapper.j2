@@ -4,4 +4,25 @@
 # and start from them while the panel is unreachable.
 mkdir -p {{ easytier_config_dir_r }}
 export ET_CONFIG_DIR={{ easytier_config_dir_r }}
+export NO_COLOR=1
+
+# The init script checks the binary with `easytier-core -h | wc -l` and
+# downloads a release over this wrapper when it sees fewer than 3 lines, and
+# reads the version from `-V`: answer those on stdout.
+case "$1" in
+    -h | --help | -V | --version) exec /usr/bin/easytier-core "$@" ;;
+esac
+
+# Log to syslog only. The init script appends the core's output to
+# /tmp/easytier.log and "rotates" it with tail + mv, which leaves the core
+# writing to the deleted file until /tmp (RAM) is full. Point stdout/stderr at
+# logger through a FIFO instead and exec the core, so the init script's PID and
+# kill logic still reach it; logger exits when the core closes the FIFO.
+fifo="/tmp/easytier-log.$$"
+rm -f "$fifo"
+if mkfifo -m 600 "$fifo"; then
+    logger -t easytier <"$fifo" &
+    exec >"$fifo" 2>&1
+    rm -f "$fifo"
+fi
 exec /usr/bin/easytier-core "$@"
