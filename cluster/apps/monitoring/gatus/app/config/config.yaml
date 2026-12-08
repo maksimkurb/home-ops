@@ -7,38 +7,65 @@ alerting:
     token: "$${GATUS_TELEGRAM_TOKEN}"
     id: "$${GATUS_TELEGRAM_CHAT_ID}"
     overrides:
-      - group: $${GATUS_SITE_TKH2}-cctv
+      - group: "Камеры $${GATUS_SITE_TKH2}"
         # tkh2 CCTV group
         id: "$${GATUS_TELEGRAM_OVERRIDE_CHAT_ID}"
+  # ntfy is open (no auth), so the topic names are the secret. Two topics:
+  # VPN/routing/DNS at high priority, everything else in the homelab topic at
+  # default (core services) or low priority.
+  ntfy:
+    url: http://ntfy.messaging.svc.cluster.local
+    topic: "$${GATUS_NTFY_TOPIC_HOMELAB}"
+    priority: 2
+    click: https://gatus.${SECRET_PUBLIC_DOMAIN}
+    overrides:
+      - group: "VPN и маршрутизация"
+        topic: "$${GATUS_NTFY_TOPIC_VPN}"
+        priority: 4
+      - group: "DNS"
+        topic: "$${GATUS_NTFY_TOPIC_VPN}"
+        priority: 4
+      - group: "База данных"
+        topic: "$${GATUS_NTFY_TOPIC_HOMELAB}"
+        priority: 3
+      - group: "Сеть и ingress"
+        topic: "$${GATUS_NTFY_TOPIC_HOMELAB}"
+        priority: 3
+      - group: "Безопасность и вход"
+        topic: "$${GATUS_NTFY_TOPIC_HOMELAB}"
+        priority: 3
+      - group: "GitOps (Flux)"
+        topic: "$${GATUS_NTFY_TOPIC_HOMELAB}"
+        priority: 3
 
 endpoints:
   # --- ns-database ---
 
-  - name: tcp-postgresql
-    group: ns-database
+  - name: "PostgreSQL · TCP 5432"
+    group: "База данных"
     url: "tcp://homelab-pgsql.database:5432"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-default ---
 
-  - name: router-dashboard-svc
-    group: ns-default
+  - name: "Панель роутера · сервис"
+    group: "Сервисы"
     url: "http://ext-svc-router-dashboard.default/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: router-outbound-ingress
-    group: ns-default
+  - name: "Панель роутера · HTTP Route (по исходящему адресу)"
+    group: "Сервисы"
     url: "https://${SECRET_ROUTER_OUTBOUND_HOST}/"
     client:
       ignore-redirect: true
@@ -49,11 +76,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: router-cloudflare-ingress
-    group: ns-default
+  - name: "Панель роутера · HTTP Route (через Cloudflare)"
+    group: "Сервисы"
     url: "https://${SECRET_ROUTER_CLOUDFLARE_HOST}/"
     client:
       ignore-redirect: true
@@ -64,22 +91,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: firefly-iii-svc
-    group: ns-default
+  - name: "Firefly III · сервис"
+    group: "Сервисы"
     url: "http://firefly-iii.default:8080/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: firefly-iii-ingress
-    group: ns-default
+  - name: "Firefly III · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://firefly.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -90,22 +117,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: grist-svc
-    group: ns-default
+  - name: "Grist · сервис"
+    group: "Сервисы"
     url: "http://grist-main.default/status"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: grist-ingress
-    group: ns-default
+  - name: "Grist · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://grist.${SECRET_PUBLIC_DOMAIN}/status"
     client:
       ignore-redirect: true
@@ -116,32 +143,32 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-grist-redis
-    group: ns-default
+  - name: "Grist · Redis (TCP 6379)"
+    group: "Сервисы"
     url: "tcp://grist-redis.default:6379"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: homepage-svc
-    group: ns-default
+  - name: "Homepage · сервис"
+    group: "Сервисы"
     url: "http://homepage-app.default:3000/api/healthcheck"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: homepage-ingress
-    group: ns-default
+  - name: "Homepage · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://start.${SECRET_PUBLIC_DOMAIN}/api/healthcheck"
     client:
       ignore-redirect: true
@@ -152,22 +179,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: homepage-icons-svc
-    group: ns-default
+  - name: "Homepage Icons · сервис"
+    group: "Сервисы"
     url: "http://homepage-icons.default:4050/home-assistant.svg"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: homepage-icons-ingress
-    group: ns-default
+  - name: "Homepage Icons · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://start.${SECRET_PUBLIC_DOMAIN}/icons/home-assistant.svg"
     client:
       ignore-redirect: true
@@ -176,22 +203,22 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: kopia-svc
-    group: ns-default
+  - name: "Kopia · сервис"
+    group: "Сервисы"
     url: "http://kopia.default/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: kopia-ingress-private
-    group: ns-default
+  - name: "Kopia · HTTP Route (приватный)"
+    group: "Сервисы"
     url: "https://kopia.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -202,33 +229,33 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-rustdesk
-    group: ns-default
+  - name: "RustDesk · TCP 21116"
+    group: "Сервисы"
     url: "tcp://rustdesk.default:21116"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: minio-api-svc
-    group: ns-default
+  - name: "MinIO API · сервис"
+    group: "Сервисы"
     url: "http://minio.default:9000/minio/health/live"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # This intentionally fails if the public s3 route is not actually wired to the MinIO API port.
-  - name: minio-api-ingress
-    group: ns-default
+  - name: "MinIO API · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://s3.${SECRET_PUBLIC_DOMAIN}/minio/health/live"
     client:
       ignore-redirect: true
@@ -237,22 +264,22 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: minio-console-svc
-    group: ns-default
+  - name: "MinIO Console · сервис"
+    group: "Сервисы"
     url: "http://minio.default:9001/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: minio-console-ingress
-    group: ns-default
+  - name: "MinIO Console · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://s3-console.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -263,19 +290,19 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: orthanc-svc
-    group: ns-default
+  - name: "Orthanc · сервис"
+    group: "Сервисы"
     url: "http://orthanc-main.default:8042/system"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
 
-  - name: orthanc-ingress
-    group: ns-default
+  - name: "Orthanc · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://orthanc.${SECRET_PUBLIC_DOMAIN}/system"
     client:
       ignore-redirect: true
@@ -286,22 +313,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: paperless-svc
-    group: ns-default
+  - name: "Paperless · сервис"
+    group: "Сервисы"
     url: "http://paperless-app.default:8000/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: paperless-ingress
-    group: ns-default
+  - name: "Paperless · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://paperless.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -312,29 +339,29 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-paperless-redis
-    group: ns-default
+  - name: "Paperless · Redis (TCP 6379)"
+    group: "Сервисы"
     url: "tcp://paperless-redis.default:6379"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: plik-svc
-    group: ns-default
+  - name: "Plik · сервис"
+    group: "Сервисы"
     url: "http://plik.default:8080/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
 
-  - name: plik-ingress
-    group: ns-default
+  - name: "Plik · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://plik.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -345,22 +372,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: scanservjs-svc
-    group: ns-default
+  - name: "scanservjs · сервис"
+    group: "Сервисы"
     url: "http://scanservjs.default:8080/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: scanservjs-ingress
-    group: ns-default
+  - name: "scanservjs · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://scanservjs.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -371,22 +398,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: sftpgo-svc
-    group: ns-default
+  - name: "SFTPGo · сервис"
+    group: "Сервисы"
     url: "http://sftpgo.default:13280/healthz"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: sftpgo-ingress
-    group: ns-default
+  - name: "SFTPGo · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://f.${SECRET_PUBLIC_DOMAIN}/healthz"
     client:
       ignore-redirect: true
@@ -397,11 +424,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: sftpgo-dav-svc
-    group: ns-default
+  - name: "SFTPGo WebDAV · сервис"
+    group: "Сервисы"
     url: "http://sftpgo.default:13288/"
     interval: 1m
     conditions:
@@ -409,11 +436,11 @@ endpoints:
       - "[STATUS] < 500"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: sftpgo-dav-ingress
-    group: ns-default
+  - name: "SFTPGo WebDAV · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://f.${SECRET_PUBLIC_DOMAIN}/dav/"
     client:
       ignore-redirect: true
@@ -423,32 +450,32 @@ endpoints:
       - "[STATUS] < 500"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-sftpgo-sftp
-    group: ns-default
+  - name: "SFTPGo · SFTP (TCP 13222)"
+    group: "Сервисы"
     url: "tcp://sftpgo.default:13222"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: stirling-pdf-svc
-    group: ns-default
+  - name: "Stirling PDF · сервис"
+    group: "Сервисы"
     url: "http://stirling-pdf.default:8080/api/v1/info/status"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: stirling-pdf-ingress
-    group: ns-default
+  - name: "Stirling PDF · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://stirling-pdf.${SECRET_PUBLIC_DOMAIN}/api/v1/info/status"
     client:
       ignore-redirect: true
@@ -459,22 +486,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: syncthing-svc
-    group: ns-default
+  - name: "Syncthing · сервис"
+    group: "Сервисы"
     url: "http://syncthing-main.default:8384/rest/noauth/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: syncthing-ingress-private
-    group: ns-default
+  - name: "Syncthing · HTTP Route (приватный)"
+    group: "Сервисы"
     url: "https://syncthing.${SECRET_PRIVATE_DOMAIN}/rest/noauth/health"
     client:
       ignore-redirect: true
@@ -485,22 +512,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: snapotter-svc
-    group: ns-default
+  - name: "Snapotter · сервис"
+    group: "Сервисы"
     url: "http://snapotter-main.default:1349/api/v1/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: snapotter-ingress
-    group: ns-default
+  - name: "Snapotter · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://snapotter.${SECRET_PUBLIC_DOMAIN}/api/v1/health"
     client:
       ignore-redirect: true
@@ -511,11 +538,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: frappe-svc
-    group: ns-default
+  - name: "Frappe · сервис"
+    group: "Сервисы"
     url: "http://frappe-main.default:8080/api/method/ping"
     client:
       headers:
@@ -525,11 +552,11 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: frappe-ingress
-    group: ns-default
+  - name: "Frappe · HTTP Route (публичный)"
+    group: "Сервисы"
     url: "https://erp.${SECRET_PUBLIC_DOMAIN}/api/method/ping"
     client:
       ignore-redirect: true
@@ -540,11 +567,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: openwrt-asu-svc
-    group: ns-default
+  - name: "OpenWrt ASU · сервис"
+    group: "Сервисы"
     url: "http://openwrt-asu.default:8000/"
     interval: 1m
     conditions:
@@ -553,11 +580,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: openwrt-asu-ingress-private
-    group: ns-default
+  - name: "OpenWrt ASU · HTTP Route (приватный)"
+    group: "Сервисы"
     url: "https://asu.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -568,24 +595,24 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-downloads ---
 
-  - name: seerr-svc
-    group: ns-downloads
+  - name: "Seerr · сервис"
+    group: "Загрузки и медиатека"
     url: "http://seerr.downloads/api/v1/status?checkUpdateAvailable=false"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: seerr-ingress
-    group: ns-downloads
+  - name: "Seerr · HTTP Route (публичный)"
+    group: "Загрузки и медиатека"
     url: "https://seerr.${SECRET_PUBLIC_DOMAIN}/api/v1/status?checkUpdateAvailable=false"
     client:
       ignore-redirect: true
@@ -596,11 +623,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: jellyseerr-redirect-ingress
-    group: ns-downloads
+  - name: "Jellyseerr · редирект на Seerr"
+    group: "Загрузки и медиатека"
     url: "https://jellyseerr.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -611,22 +638,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: prowlarr-svc
-    group: ns-downloads
+  - name: "Prowlarr · сервис"
+    group: "Загрузки и медиатека"
     url: "http://prowlarr.downloads/ping"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: prowlarr-ingress
-    group: ns-downloads
+  - name: "Prowlarr · HTTP Route (публичный)"
+    group: "Загрузки и медиатека"
     url: "https://prowlarr.${SECRET_PUBLIC_DOMAIN}/ping"
     client:
       ignore-redirect: true
@@ -637,22 +664,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: qbittorrent-svc
-    group: ns-downloads
+  - name: "qBittorrent · сервис"
+    group: "Загрузки и медиатека"
     url: "http://qbittorrent.downloads:50400/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: qbittorrent-ingress-private
-    group: ns-downloads
+  - name: "qBittorrent · HTTP Route (приватный)"
+    group: "Загрузки и медиатека"
     url: "https://qbittorrent.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -663,22 +690,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: radarr-svc
-    group: ns-downloads
+  - name: "Radarr · сервис"
+    group: "Загрузки и медиатека"
     url: "http://radarr.downloads/ping"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: radarr-ingress
-    group: ns-downloads
+  - name: "Radarr · HTTP Route (публичный)"
+    group: "Загрузки и медиатека"
     url: "https://radarr.${SECRET_PUBLIC_DOMAIN}/ping"
     client:
       ignore-redirect: true
@@ -689,22 +716,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: sonarr-svc
-    group: ns-downloads
+  - name: "Sonarr · сервис"
+    group: "Загрузки и медиатека"
     url: "http://sonarr.downloads/ping"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: sonarr-ingress
-    group: ns-downloads
+  - name: "Sonarr · HTTP Route (публичный)"
+    group: "Загрузки и медиатека"
     url: "https://sonarr.${SECRET_PUBLIC_DOMAIN}/ping"
     client:
       ignore-redirect: true
@@ -715,24 +742,24 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-flux-system ---
 
-  - name: capacitor-svc
-    group: ns-flux-system
+  - name: "Capacitor · сервис"
+    group: "GitOps (Flux)"
     url: "http://capacitor.flux-system:9000/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: capacitor-ingress-private
-    group: ns-flux-system
+  - name: "Capacitor · HTTP Route (приватный)"
+    group: "GitOps (Flux)"
     url: "https://capacitor.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -743,23 +770,23 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # Flux receiver has no unauthenticated health URL; service-level check is TCP.
-  - name: flux-webhook-svc
-    group: ns-flux-system
+  - name: "Flux webhook · сервис"
+    group: "GitOps (Flux)"
     url: "$${GATUS_FLUX_WEBHOOK_SVC_URL}"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # Receiver paths require a secret token, so this is TLS/hostname/backend reachability rather than an application 200 check.
-  - name: flux-webhook-ingress
-    group: ns-flux-system
+  - name: "Flux webhook · HTTP Route (публичный)"
+    group: "GitOps (Flux)"
     url: "$${GATUS_FLUX_WEBHOOK_INGRESS_URL}"
     client:
       ignore-redirect: true
@@ -769,24 +796,24 @@ endpoints:
       - "[STATUS] < 500"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-home ---
 
-  - name: frigate-svc
-    group: ns-home
+  - name: "Frigate · сервис"
+    group: "Умный дом"
     url: "http://frigate.home:5000/api/version"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: frigate-ingress
-    group: ns-home
+  - name: "Frigate · HTTP Route (публичный)"
+    group: "Умный дом"
     url: "https://frigate.${SECRET_PUBLIC_DOMAIN}/api/version"
     client:
       ignore-redirect: true
@@ -797,32 +824,32 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-frigate-rtsp
-    group: ns-home
+  - name: "Frigate · RTSP (TCP 8554)"
+    group: "Умный дом"
     url: "tcp://frigate-streams.home:8554"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: home-assistant-svc
-    group: ns-home
+  - name: "Home Assistant · сервис"
+    group: "Умный дом"
     url: "http://home-assistant.home:8123/manifest.json"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: home-assistant-ingress
-    group: ns-home
+  - name: "Home Assistant · HTTP Route (публичный)"
+    group: "Умный дом"
     url: "https://hass.${SECRET_PUBLIC_DOMAIN}/manifest.json"
     client:
       ignore-redirect: true
@@ -833,22 +860,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: home-assistant-code-server-svc
-    group: ns-home
+  - name: "Home Assistant Code Server · сервис"
+    group: "Умный дом"
     url: "http://home-assistant-code-server.home:8080/healthz"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: home-assistant-code-server-ingress-private
-    group: ns-home
+  - name: "Home Assistant Code Server · HTTP Route (приватный)"
+    group: "Умный дом"
     url: "https://hass-config.${SECRET_PRIVATE_DOMAIN}/healthz"
     client:
       ignore-redirect: true
@@ -859,32 +886,32 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-mosquitto
-    group: ns-home
+  - name: "Mosquitto · MQTT (TCP 1883)"
+    group: "Умный дом"
     url: "tcp://mosquitto.home:1883"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: n8n-svc
-    group: ns-home
+  - name: "n8n · сервис"
+    group: "Умный дом"
     url: "http://n8n.home:8080/healthz/readiness"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: n8n-ingress-private
-    group: ns-home
+  - name: "n8n · HTTP Route (приватный)"
+    group: "Умный дом"
     url: "https://n8n.${SECRET_PRIVATE_DOMAIN}/healthz/readiness"
     client:
       ignore-redirect: true
@@ -893,11 +920,11 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: n8n-webhook-ingress
-    group: ns-home
+  - name: "n8n webhook · HTTP Route (публичный)"
+    group: "Умный дом"
     url: "$${GATUS_N8N_WEBHOOK_INGRESS_URL}"
     client:
       ignore-redirect: true
@@ -908,22 +935,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: node-red-svc
-    group: ns-home
+  - name: "Node-RED · сервис"
+    group: "Умный дом"
     url: "http://node-red.home:1880/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: node-red-ingress-private
-    group: ns-home
+  - name: "Node-RED · HTTP Route (приватный)"
+    group: "Умный дом"
     url: "https://nodered.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -934,22 +961,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: zigbee2mqtt-svc
-    group: ns-home
+  - name: "Zigbee2MQTT · сервис"
+    group: "Умный дом"
     url: "http://zigbee2mqtt.home:8080/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: zigbee2mqtt-ingress-private
-    group: ns-home
+  - name: "Zigbee2MQTT · HTTP Route (приватный)"
+    group: "Умный дом"
     url: "https://z2m.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -960,13 +987,13 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-kube-system ---
 
-  - name: hubble-ui-svc
-    group: ns-kube-system
+  - name: "Hubble UI · сервис"
+    group: "Kubernetes"
     url: "http://hubble-ui.kube-system/"
     interval: 1m
     conditions:
@@ -975,11 +1002,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: hubble-ui-ingress-private
-    group: ns-kube-system
+  - name: "Hubble UI · HTTP Route (приватный)"
+    group: "Kubernetes"
     url: "https://hubble.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -990,44 +1017,44 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-messaging ---
 
-  - name: tcp-mumble
-    group: ns-messaging
+  - name: "Mumble · TCP 64738"
+    group: "Связь и мессенджеры"
     url: "tcp://mumble.messaging:64738"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-teamspeak
-    group: ns-messaging
+  - name: "TeamSpeak · TCP 30033"
+    group: "Связь и мессенджеры"
     url: "tcp://teamspeak.messaging:30033"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: ntfy-svc
-    group: ns-messaging
+  - name: "ntfy · сервис"
+    group: "Связь и мессенджеры"
     url: "http://ntfy.messaging/v1/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: ntfy-ingress
-    group: ns-messaging
+  - name: "ntfy · HTTP Route (публичный)"
+    group: "Связь и мессенджеры"
     url: "https://unified-push.${SECRET_PUBLIC_DOMAIN}/v1/health"
     client:
       ignore-redirect: true
@@ -1038,22 +1065,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-synapse-svc
-    group: ns-messaging
+  - name: "Matrix Synapse · сервис"
+    group: "Связь и мессенджеры"
     url: "http://ess-community-synapse.messaging:8008/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-synapse-ingress
-    group: ns-messaging
+  - name: "Matrix Synapse · HTTP Route (публичный)"
+    group: "Связь и мессенджеры"
     url: "https://synapse.matrix.${SECRET_PUBLIC_DOMAIN}/_matrix/client/versions"
     client:
       ignore-redirect: true
@@ -1062,22 +1089,22 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-element-web-svc
-    group: ns-messaging
+  - name: "Element Web · сервис"
+    group: "Связь и мессенджеры"
     url: "http://ess-community-element-web.messaging/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-element-web-ingress
-    group: ns-messaging
+  - name: "Element Web · HTTP Route (публичный)"
+    group: "Связь и мессенджеры"
     url: "https://matrix.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1088,19 +1115,19 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-element-admin-svc
-    group: ns-messaging
+  - name: "Element Admin · сервис"
+    group: "Связь и мессенджеры"
     url: "http://ess-community-element-admin.messaging:8080/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1500ms"
 
-  - name: matrix-element-admin-ingress
-    group: ns-messaging
+  - name: "Element Admin · HTTP Route (публичный)"
+    group: "Связь и мессенджеры"
     url: "https://admin.matrix.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1111,21 +1138,21 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-auth-service-svc
-    group: ns-messaging
+  - name: "Matrix Auth · сервис (TCP 8080)"
+    group: "Связь и мессенджеры"
     url: "tcp://ess-community-matrix-authentication-service.messaging:8080"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-auth-service-ingress
-    group: ns-messaging
+  - name: "Matrix Auth · HTTP Route (публичный)"
+    group: "Связь и мессенджеры"
     url: "https://account.matrix.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -1136,22 +1163,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-rtc-auth-svc
-    group: ns-messaging
+  - name: "Matrix RTC Auth · сервис"
+    group: "Связь и мессенджеры"
     url: "http://ess-community-matrix-rtc-authorisation.messaging:8080/healthz"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: matrix-rtc-auth-ingress
-    group: ns-messaging
+  - name: "Matrix RTC Auth · HTTP Route (публичный)"
+    group: "Связь и мессенджеры"
     url: "https://mrtc.matrix.${SECRET_PUBLIC_DOMAIN}/healthz"
     client:
       ignore-redirect: true
@@ -1161,24 +1188,24 @@ endpoints:
       - "[STATUS] < 500"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-media ---
 
-  - name: immich-server-svc
-    group: ns-media
+  - name: "Immich · сервис"
+    group: "Медиа"
     url: "http://immich-server.media:2283/api/server/ping"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: immich-server-ingress
-    group: ns-media
+  - name: "Immich · HTTP Route (публичный)"
+    group: "Медиа"
     url: "https://photos.${SECRET_PUBLIC_DOMAIN}/api/server/ping"
     client:
       ignore-redirect: true
@@ -1187,43 +1214,43 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: http-immich-ml
-    group: ns-media
+  - name: "Immich ML · сервис"
+    group: "Медиа"
     url: "http://immich-machine-learning.media:3003/ping"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-immich-redis
-    group: ns-media
+  - name: "Immich · Redis (TCP 6379)"
+    group: "Медиа"
     url: "tcp://immich-redis.media:6379"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: jellyfin-svc
-    group: ns-media
+  - name: "Jellyfin · сервис"
+    group: "Медиа"
     url: "http://jellyfin.media:8096/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: jellyfin-ingress
-    group: ns-media
+  - name: "Jellyfin · HTTP Route (публичный)"
+    group: "Медиа"
     url: "https://jellyfin.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1234,11 +1261,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: jellyfin-cf-ingress
-    group: ns-media
+  - name: "Jellyfin · HTTP Route (через Cloudflare)"
+    group: "Медиа"
     url: "https://jellyfin-cf.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1249,24 +1276,24 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-ml ---
 
-  - name: mcphub-svc
-    group: ns-ml
+  - name: "MCPHub · сервис"
+    group: "ML"
     url: "http://mcphub.ml:3000/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: mcphub-ingress-private
-    group: ns-ml
+  - name: "MCPHub · HTTP Route (приватный)"
+    group: "ML"
     url: "https://mcphub.${SECRET_PRIVATE_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1275,22 +1302,22 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: printguard-svc
-    group: ns-ml
+  - name: "PrintGuard · сервис"
+    group: "ML"
     url: "http://printguard.ml:8000/api/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: printguard-ingress-private
-    group: ns-ml
+  - name: "PrintGuard · HTTP Route (приватный)"
+    group: "ML"
     url: "https://printguard.${SECRET_PRIVATE_DOMAIN}/api/health"
     client:
       ignore-redirect: true
@@ -1301,24 +1328,24 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-monitoring ---
 
-  - name: grafana-svc
-    group: ns-monitoring
+  - name: "Grafana · сервис"
+    group: "Мониторинг"
     url: "http://grafana.monitoring/api/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: grafana-ingress
-    group: ns-monitoring
+  - name: "Grafana · HTTP Route (публичный)"
+    group: "Мониторинг"
     url: "https://grafana.${SECRET_PUBLIC_DOMAIN}/api/health"
     client:
       ignore-redirect: true
@@ -1329,21 +1356,21 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: scrutiny-svc
-    group: ns-monitoring
+  - name: "Scrutiny · сервис"
+    group: "Мониторинг"
     url: "http://scrutiny-web.monitoring:8080/api/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: scrutiny-ingress-private
-    group: ns-monitoring
+  - name: "Scrutiny · HTTP Route (приватный)"
+    group: "Мониторинг"
     url: "https://scrutiny.${SECRET_PRIVATE_DOMAIN}/api/health"
     client:
       ignore-redirect: true
@@ -1354,12 +1381,12 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # The API route is protected with Traefik BasicAuth; 401 proves the route and auth middleware are active.
-  - name: scrutiny-api-ingress-private
-    group: ns-monitoring
+  - name: "Scrutiny API · HTTP Route (приватный)"
+    group: "Мониторинг"
     url: "https://scrutiny-api.${SECRET_PRIVATE_DOMAIN}/api/health"
     client:
       ignore-redirect: true
@@ -1368,22 +1395,22 @@ endpoints:
       - "[STATUS] == 401"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vmagent-svc
-    group: ns-monitoring
+  - name: "vmagent · сервис"
+    group: "Мониторинг"
     url: "http://vmagent-vm-k8s-stack.monitoring:8429/-/ready"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vmagent-ingress-private
-    group: ns-monitoring
+  - name: "vmagent · HTTP Route (приватный)"
+    group: "Мониторинг"
     url: "https://vmagent.${SECRET_PRIVATE_DOMAIN}/-/ready"
     client:
       ignore-redirect: true
@@ -1394,22 +1421,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vmalert-svc
-    group: ns-monitoring
+  - name: "vmalert · сервис"
+    group: "Мониторинг"
     url: "http://vmalert-vm-k8s-stack.monitoring:8080/-/ready"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vmalert-ingress-private
-    group: ns-monitoring
+  - name: "vmalert · HTTP Route (приватный)"
+    group: "Мониторинг"
     url: "https://vmalert.${SECRET_PRIVATE_DOMAIN}/-/ready"
     client:
       ignore-redirect: true
@@ -1420,22 +1447,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: alertmanager-svc
-    group: ns-monitoring
+  - name: "Alertmanager · сервис"
+    group: "Мониторинг"
     url: "http://vmalertmanager-vm-k8s-stack.monitoring:9093/-/ready"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: alertmanager-ingress-private
-    group: ns-monitoring
+  - name: "Alertmanager · HTTP Route (приватный)"
+    group: "Мониторинг"
     url: "https://alertmanager.${SECRET_PRIVATE_DOMAIN}/-/ready"
     client:
       ignore-redirect: true
@@ -1446,22 +1473,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vmsingle-svc
-    group: ns-monitoring
+  - name: "VictoriaMetrics · сервис"
+    group: "Мониторинг"
     url: "http://vmsingle-vm-k8s-stack.monitoring:8428/-/ready"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vmsingle-ingress-private
-    group: ns-monitoring
+  - name: "VictoriaMetrics · HTTP Route (приватный)"
+    group: "Мониторинг"
     url: "https://vmsingle.${SECRET_PRIVATE_DOMAIN}/-/ready"
     client:
       ignore-redirect: true
@@ -1472,31 +1499,31 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-networking ---
 
-  - name: CrowdSec AppSec canary
-    group: security
+  - name: "CrowdSec AppSec · блокирует тестовую атаку"
+    group: "Безопасность и вход"
     url: https://echo-server.${SECRET_PUBLIC_DOMAIN}/crowdsec-test-NtktlJHV4TfBSK3wvlhiOBnl
     interval: 5m
     conditions:
       - "[STATUS] == 451"
 
-  - name: echo-server-svc
-    group: ns-networking
+  - name: "Echo · сервис"
+    group: "Сеть и ingress"
     url: "http://echo-server.networking:8080/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: echo-server-ingress
-    group: ns-networking
+  - name: "Echo · HTTP Route (публичный)"
+    group: "Сеть и ingress"
     url: "https://echo-server.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1505,11 +1532,11 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: echo-server-auth-ingress
-    group: ns-networking
+  - name: "Echo · HTTP Route (публичный, за Authelia)"
+    group: "Сеть и ingress"
     url: "https://echo-server-auth.${SECRET_PUBLIC_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1520,11 +1547,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: echo-server-ingress-private
-    group: ns-networking
+  - name: "Echo · HTTP Route (приватный)"
+    group: "Сеть и ingress"
     url: "https://echo-server.${SECRET_PRIVATE_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1533,46 +1560,48 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: echo-server-auth-ingress-private
-    group: ns-networking
-    url: "https://echo-server.${SECRET_PRIVATE_DOMAIN}/health"
+  - name: "Echo · HTTP Route (приватный, за Authelia)"
+    group: "Сеть и ingress"
+    url: "https://echo-server-auth.${SECRET_PRIVATE_DOMAIN}/health"
     client:
       ignore-redirect: true
     interval: 1m
     conditions:
-      - "[STATUS] == 200"
+      - "[STATUS] >= 200"
+      - "[STATUS] < 500"
+      - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: traefik-public-svc
-    group: ns-networking
+  - name: "Traefik публичный · сервис"
+    group: "Сеть и ingress"
     url: "tcp://traefik-public.networking:443"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: traefik-private-svc
-    group: ns-networking
+  - name: "Traefik приватный · сервис"
+    group: "Сеть и ingress"
     url: "tcp://traefik-private.networking:443"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: traefik-ingress
-    group: ns-networking
+  - name: "Traefik · HTTP Route (публичный)"
+    group: "Сеть и ingress"
     url: "https://traefik.${SECRET_PUBLIC_DOMAIN}/dashboard/"
     client:
       ignore-redirect: true
@@ -1583,11 +1612,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: traefik-ingress-private
-    group: ns-networking
+  - name: "Traefik · HTTP Route (приватный)"
+    group: "Сеть и ingress"
     url: "https://traefik.${SECRET_PRIVATE_DOMAIN}/dashboard/"
     client:
       ignore-redirect: true
@@ -1598,22 +1627,22 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: speedtest-svc
-    group: ns-networking
+  - name: "Speedtest · сервис"
+    group: "Сеть и ingress"
     url: "http://speedtest.networking:8080/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: speedtest-ingress
-    group: ns-networking
+  - name: "Speedtest · HTTP Route (публичный)"
+    group: "Сеть и ingress"
     url: "https://speedtest.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -1624,11 +1653,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: speedtest-cf-ingress
-    group: ns-networking
+  - name: "Speedtest · HTTP Route (через Cloudflare)"
+    group: "Сеть и ingress"
     url: "https://speedtest-cf.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -1639,11 +1668,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: speedtest-direct-ingress
-    group: ns-networking
+  - name: "Speedtest · HTTP Route (напрямую)"
+    group: "Сеть и ingress"
     url: "https://speedtest-direct.${SECRET_PUBLIC_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -1654,11 +1683,11 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: speedtest-ingress-private
-    group: ns-networking
+  - name: "Speedtest · HTTP Route (приватный)"
+    group: "Сеть и ingress"
     url: "https://speedtest.${SECRET_PRIVATE_DOMAIN}/"
     client:
       ignore-redirect: true
@@ -1669,24 +1698,24 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- ns-security ---
 
-  - name: authelia-svc
-    group: ns-security
+  - name: "Authelia · сервис"
+    group: "Безопасность и вход"
     url: "http://authelia.security:8000/api/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: authelia-ingress
-    group: ns-security
+  - name: "Authelia · HTTP Route (публичный)"
+    group: "Безопасность и вход"
     url: "https://auth.${SECRET_PUBLIC_DOMAIN}/api/health"
     client:
       ignore-redirect: true
@@ -1695,32 +1724,32 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-authelia-redis
-    group: ns-security
+  - name: "Authelia · Redis (TCP 6379)"
+    group: "Безопасность и вход"
     url: "tcp://authelia-redis.security:6379"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: crowdsec-lapi-svc
-    group: ns-security
+  - name: "CrowdSec LAPI · сервис"
+    group: "Безопасность и вход"
     url: "http://crowdsec-service.security:8080/health"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: crowdsec-lapi-ingress-private
-    group: ns-security
+  - name: "CrowdSec LAPI · HTTP Route (приватный)"
+    group: "Безопасность и вход"
     url: "https://crowdsec-lapi.${SECRET_PRIVATE_DOMAIN}/health"
     client:
       ignore-redirect: true
@@ -1729,11 +1758,11 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: crowdsec-web-ui-svc
-    group: ns-security
+  - name: "CrowdSec Web UI · сервис"
+    group: "Безопасность и вход"
     url: "http://crowdsec-web-ui.security:3000/api/health"
     client:
       ignore-redirect: true
@@ -1742,8 +1771,8 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 1000ms"
 
-  - name: crowdsec-web-ui-ingress-private
-    group: ns-security
+  - name: "CrowdSec Web UI · HTTP Route (приватный)"
+    group: "Безопасность и вход"
     url: "https://crowdsec.${SECRET_PRIVATE_DOMAIN}/api/health"
     client:
       ignore-redirect: true
@@ -1754,32 +1783,32 @@ endpoints:
       - "[STATUS] != 404"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: tcp-glauth
-    group: ns-security
+  - name: "GLAuth · LDAP (TCP 3893)"
+    group: "Безопасность и вход"
     url: "tcp://glauth.security:3893"
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vaultwarden-svc
-    group: ns-security
+  - name: "Vaultwarden · сервис"
+    group: "Безопасность и вход"
     url: "http://vaultwarden.security/alive"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 500ms"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vaultwarden-ingress
-    group: ns-security
+  - name: "Vaultwarden · HTTP Route (публичный)"
+    group: "Безопасность и вход"
     url: "https://bitwarden.${SECRET_PUBLIC_DOMAIN}/alive"
     client:
       ignore-redirect: true
@@ -1788,57 +1817,37 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- cctv ---
 
-  - name: frigate-camera-entrance
-    group: cctv
+  - name: "Камера у входа · запись во Frigate"
+    group: "Камеры дома"
     url: "http://frigate.home:5000/api/stats"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[BODY].cameras.frigate_entrance.camera_fps >= 1"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: frigate-camera-hallway
-    group: cctv
+  - name: "Камера в коридоре · запись во Frigate"
+    group: "Камеры дома"
     url: "http://frigate.home:5000/api/stats"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[BODY].cameras.frigate_hallway.camera_fps >= 1"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- tkh2-cctv ---
 
-  - name: icmp-router-$${GATUS_SITE_TKH2}-public
-    group: $${GATUS_SITE_TKH2}-cctv
-    url: "icmp://h-5.node.${SECRET_UNIBOT_DOMAIN}"
-    interval: 1m
-    conditions:
-      - "[CONNECTED] == true"
-    alerts:
-      - type: telegram
-        send-on-resolved: true
-
-  - name: icmp-router-$${GATUS_SITE_TKH2}-private
-    group: $${GATUS_SITE_TKH2}-cctv
-    url: "icmp://10.9.5.61"
-    interval: 1m
-    conditions:
-      - "[CONNECTED] == true"
-    alerts:
-      - type: telegram
-        send-on-resolved: true
-
-  - name: icmp-router-$${GATUS_SITE_TKH2}-routing
-    group: $${GATUS_SITE_TKH2}-cctv
+  - name: "Роутер $${GATUS_SITE_TKH2} · ping LAN 192.168.62.1 (через туннель)"
+    group: "Камеры $${GATUS_SITE_TKH2}"
     url: "icmp://192.168.62.1"
     interval: 1m
     conditions:
@@ -1846,9 +1855,11 @@ endpoints:
     alerts:
       - type: telegram
         send-on-resolved: true
+      - type: ntfy
+        send-on-resolved: true
 
-  - name: icmp-camera-$${GATUS_SITE_TKH2}-private
-    group: $${GATUS_SITE_TKH2}-cctv
+  - name: "Камера $${GATUS_SITE_TKH2} · сетевая доступность"
+    group: "Камеры $${GATUS_SITE_TKH2}"
     url: "icmp://192.168.62.111"
     interval: 1m
     conditions:
@@ -1856,9 +1867,11 @@ endpoints:
     alerts:
       - type: telegram
         send-on-resolved: true
+      - type: ntfy
+        send-on-resolved: true
 
-  - name: frigate-camera-$${GATUS_SITE_TKH2}
-    group: $${GATUS_SITE_TKH2}-cctv
+  - name: "Камера $${GATUS_SITE_TKH2} · запись во Frigate"
+    group: "Камеры $${GATUS_SITE_TKH2}"
     url: "http://frigate.home:5000/api/stats"
     interval: 1m
     conditions:
@@ -1867,11 +1880,13 @@ endpoints:
     alerts:
       - type: telegram
         send-on-resolved: true
+      - type: ntfy
+        send-on-resolved: true
 
   # --- network-routing ---
 
-  - name: pbr-vpn-route
-    group: network-routing
+  - name: "PBR · ifconfig.co должен идти через VPN"
+    group: "VPN и маршрутизация"
     url: "https://ifconfig.co/"
     interval: 60s
     client:
@@ -1882,11 +1897,11 @@ endpoints:
       # This passes only if the body does NOT contain the specific IP
       - "[BODY] != pat(*${SECRET_ROUTER_OUTBOUND_IP}*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: pbr-clearnet-route
-    group: network-routing
+  - name: "PBR · ipinfo.io должен идти напрямую"
+    group: "VPN и маршрутизация"
     url: "https://ipinfo.io/ip"
     interval: 60s
     client:
@@ -1897,57 +1912,57 @@ endpoints:
       # This passes only if the body contains the specific IP
       - "[BODY] == pat(*${SECRET_ROUTER_OUTBOUND_IP}*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: vpn-charlie-443
-    group: network-routing
+  - name: "charlie · TCP 443"
+    group: "VPN и маршрутизация"
     url: "tcp://charlie.node.${SECRET_UNIBOT_DOMAIN}:443"
     interval: 60s
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: icmp-kaz-router
-    group: network-routing
+  - name: "router-kaz · ping"
+    group: "VPN и маршрутизация"
     url: "icmp://192.168.55.1"
     interval: 60s
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: icmp-$${GATUS_SITE_H2}-router
-    group: network-routing
+  - name: "Роутер $${GATUS_SITE_H2} · ping"
+    group: "VPN и маршрутизация"
     url: "icmp://192.168.100.1"
     interval: 60s
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: icmp-$${GATUS_SITE_H2}-server
-    group: network-routing
-    url: "icmp://192.168.100.1"
+  - name: "Сервер $${GATUS_SITE_H2} · ping"
+    group: "VPN и маршрутизация"
+    url: "icmp://192.168.100.102"
     interval: 60s
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: icmp-$${GATUS_SITE_H_VAL}-router
-    group: network-routing
+  - name: "Роутер $${GATUS_SITE_H_VAL} · ping"
+    group: "VPN и маршрутизация"
     url: "icmp://192.168.67.1"
     interval: 60s
     conditions:
       - "[CONNECTED] == true"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
         failure-threshold: 30
         success-threshold: 20
@@ -1960,8 +1975,8 @@ endpoints:
   # login, so it is off until the Authorization header is filled in:
   #   printf 'user:password' | base64
   # then set enabled: true). Keep upstream_dns in sync with adguardhome.yaml on the router.
-  - name: adguard-upstreams-router-$${GATUS_SITE_H1}
-    group: network-dns
+  - name: "AdGuard $${GATUS_SITE_H1} · все вышестоящие DNS отвечают"
+    group: "DNS"
     enabled: false
     url: "http://192.168.40.1:3000/control/test_upstream_dns"
     method: POST
@@ -1983,11 +1998,11 @@ endpoints:
       - "[BODY] != pat(*unreachable*)"
       - "[BODY] != pat(*fail*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: dns-adguard-router-$${GATUS_SITE_H1}
-    group: network-dns
+  - name: "AdGuard $${GATUS_SITE_H1} · резолвит example.com"
+    group: "DNS"
     url: "10.199.199.199:54"
     dns:
       query-type: A
@@ -1997,11 +2012,11 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == pat(*.*.*.*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: dns-dnsmasq-router-$${GATUS_SITE_H1}
-    group: network-dns
+  - name: "dnsmasq $${GATUS_SITE_H1} · отвечает (localhost)"
+    group: "DNS"
     url: "192.168.40.1:53"
     dns:
       query-type: A
@@ -2011,11 +2026,11 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == 127.0.0.1"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: dns-gosuslugi-router-$${GATUS_SITE_H1}
-    group: network-dns
+  - name: "dnsmasq $${GATUS_SITE_H1} · резолвит gosuslugi.ru"
+    group: "DNS"
     url: "192.168.40.1:53"
     dns:
       query-type: A
@@ -2025,11 +2040,11 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == pat(*.*.*.*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: dns-youtube-router-$${GATUS_SITE_H1}
-    group: network-dns
+  - name: "dnsmasq $${GATUS_SITE_H1} · резолвит youtube.com"
+    group: "DNS"
     url: "192.168.40.1:53"
     dns:
       query-type: A
@@ -2039,12 +2054,12 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == pat(*.*.*.*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # Second site router router-kaz (dnsmasq :53, AdGuardHome on the LAN address :54)
-  - name: dns-adguard-router-kaz
-    group: network-dns
+  - name: "AdGuard router-kaz · резолвит example.com"
+    group: "DNS"
     url: "192.168.55.1:54"
     dns:
       query-type: A
@@ -2054,11 +2069,11 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == pat(*.*.*.*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: dns-dnsmasq-router-kaz
-    group: network-dns
+  - name: "dnsmasq router-kaz · отвечает (localhost)"
+    group: "DNS"
     url: "192.168.55.1:53"
     dns:
       query-type: A
@@ -2068,11 +2083,11 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == 127.0.0.1"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: dns-gosuslugi-router-kaz
-    group: network-dns
+  - name: "dnsmasq router-kaz · резолвит gosuslugi.ru"
+    group: "DNS"
     url: "192.168.55.1:53"
     dns:
       query-type: A
@@ -2082,11 +2097,11 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == pat(*.*.*.*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: dns-youtube-router-kaz
-    group: network-dns
+  - name: "dnsmasq router-kaz · резолвит youtube.com"
+    group: "DNS"
     url: "192.168.55.1:53"
     dns:
       query-type: A
@@ -2096,36 +2111,36 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       - "[BODY] == pat(*.*.*.*)"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # HTTP from the cluster over the home router: gosuslugi goes direct, youtube through the VPN
-  - name: http-gosuslugi
-    group: network-dns
+  - name: "gosuslugi.ru · открывается из кластера"
+    group: "DNS"
     url: "https://gosuslugi.ru/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
-  - name: http-youtube
-    group: network-dns
+  - name: "youtube.com · открывается из кластера"
+    group: "DNS"
     url: "https://youtube.com/"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5s"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
 
   # --- drives-smart ---
 
-  - name: scrutiny-SMART
-    group: drives-smart
+  - name: "Диски · SMART без ошибок (Scrutiny)"
+    group: "Диски (SMART)"
     url: "http://scrutiny-web.monitoring:8080/api/summary"
     interval: 1m
     conditions:
@@ -2135,5 +2150,5 @@ endpoints:
       - "[BODY].data.summary.0fbd55b5-6694-597e-aaf1-acb932bfc1e7.device.device_status == 0"
       - "[BODY].data.summary.195cae64-d2bf-5b2d-81aa-3237f945822d.device.device_status == 0"
     alerts:
-      - type: telegram
+      - type: ntfy
         send-on-resolved: true
