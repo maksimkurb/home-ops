@@ -39,6 +39,16 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR\"/scripts/check-git-commit-hook",
+            "timeout": 30
+          }
+        ]
       }
     ]
   }

@@ -9,6 +9,10 @@ exclude_paths:
   - hack/
   - scripts/
   - mkdocs.yml
+  # Third-party roles from requirements.yaml (gitignored), and the CI install path.
+  - .ansible/
+  - provision/ansible/roles/mrlesmithjr.netplan/
+  - provision/ansible/roles/xanmanning.k3s/
   # SOPS-encrypted files must not be edited by hand (it breaks the MAC).
   - "**/*.sops.*"
 warn_list:

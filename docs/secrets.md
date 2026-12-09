@@ -11,7 +11,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 ## Global
 
 | Name | Rotation | Note | Formerly |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `global/TIMEZONE` | config | Часовой пояс сервисов (имя из tz database) | cluster-settings `TIMEZONE` |
 | `global/TIMEZONE_FAILSAFE` | config | Часовой пояс для приложений, не принимающих основной (то же смещение UTC) | cluster-settings `TIMEZONE_FAILSAFE` |
 | `global/AUTHELIA_REDIS_PASSWORD` | auto | Пароль Redis для Authelia: задаётся Redis и используется Authelia | security/authelia-redis `REDIS_PASSWORD`, security/authelia `SECRET_REDIS_PASSWORD` |
@@ -59,7 +59,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 ## Applications
 
 | Name | Rotation | Note | Formerly |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `k8s/backups/keenetic-router-backup/routers.toml` | coord | Конфиг бэкапа роутеров Keenetic: адреса и пароли роутеров | backups/keenetic-router-backup `routers.toml` |
 | `k8s/database/grafana-datasource-postgres/postgres-datasource.yaml` | coord | Datasource Grafana для PostgreSQL, содержит пароль пользователя БД (копия секрета Postgres-оператора) | database/grafana-datasource-postgres `postgres-datasource.yaml` |
 | `k8s/database/zalando-s3/AWS_ACCESS_KEY_ID` | coord | MinIO: access key для WAL-архивов PostgreSQL | database/zalando-s3 `AWS_ACCESS_KEY_ID` |
@@ -269,7 +269,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 ## Archive
 
 | Name | Rotation | Note | Formerly |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `archive/INGRESS_TUNNEL` | dead | Не используется в cluster/. Оставлено на случай отката, можно удалить после проверки. | cluster-secrets `INGRESS_TUNNEL` |
 | `archive/SECRET_BOORU_POSTGRES_PASSWORD` | dead | Не используется в cluster/. Оставлено на случай отката, можно удалить после проверки. | cluster-secrets `SECRET_BOORU_POSTGRES_PASSWORD` |
 | `archive/SECRET_BOORU_SECRET` | dead | Не используется в cluster/. Оставлено на случай отката, можно удалить после проверки. | cluster-secrets `SECRET_BOORU_SECRET` |
@@ -304,7 +304,7 @@ Connection strings that embed a password (Vaultwarden `DATABASE_URL`, Home Assis
 the Grafana PostgreSQL datasource, Plik's configuration) are Bitwarden entries and must be updated by hand when that password changes.
 
 | Consumer | Role |
-|---|---|
+| --- | --- |
 | default/firefly-iii-env `DB_PASSWORD` | `firefly` |
 | default/paperless `PAPERLESS_DBPASS` | `paperless` |
 | default/sftpgo `SFTPGO_DATA_PROVIDER__PASSWORD` | `sftpgo` |

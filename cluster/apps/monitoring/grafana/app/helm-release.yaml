@@ -32,8 +32,8 @@ spec:
       retries: 3
   values:
     podLabels:
-      access.home/victoria-logs: 'true'
-      access.home/vmsingle: 'true'
+      access.home/victoria-logs: "true"
+      access.home/vmsingle: "true"
     deploymentStrategy:
       type: Recreate
     admin:

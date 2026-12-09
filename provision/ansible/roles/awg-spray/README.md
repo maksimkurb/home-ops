@@ -6,15 +6,20 @@ AWG does not know about it: each side rewrites the packets statelessly in nftabl
 
 ```text
 router AWG  ->  [server_addr]:server_port
-  output:      daddr := random from a pool of 1024 addresses of the prefix, dport/sport := random from pools of 1024 ports
+  output:      daddr := random from a pool of 1024 addresses of the prefix,
+               dport/sport := random from pools of 1024 ports
 server
-  prerouting:  any UDP to the prefix arriving on he-ipv6 -> [server_addr]:server_port
-  output:      from [server_addr]:server_port -> saddr/sport := random from the server pools
+  prerouting:  any UDP to the prefix arriving on he-ipv6
+               -> [server_addr]:server_port
+  output:      from [server_addr]:server_port
+               -> saddr/sport := random from the server pools
 router
-  prerouting:  any UDP from the prefix arriving on the wan device -> saddr [server_addr], sport server_port, dport listen_port
+  prerouting:  any UDP from the prefix arriving on the wan device
+               -> saddr [server_addr], sport server_port, dport listen_port
 ```
 
-The pools come from `awg_spray_pool_seed` and are the same on every run. Both chains are `type filter`, so the route chosen for `server_addr` is kept after the rewrite. Outgoing packets get flow label 0: the kernel keeps one label per socket, which would tie the sprayed packets together (nft cannot set a random one).
+The pools come from `awg_spray_pool_seed` and are the same on every run. Both chains are `type filter`, so the route chosen for `server_addr` is kept after the rewrite.
+Outgoing packets get flow label 0: the kernel keeps one label per socket, which would tie the sprayed packets together (nft cannot set a random one).
 
 ## Server
 

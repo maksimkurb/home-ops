@@ -12,6 +12,37 @@ repos:
           - --config-file
           - .github/linters/.yamllint.yaml
         id: yamllint
+  # The hooks below mirror the MegaLinter job in .github/workflows/lint.yaml;
+  # keep versions and config files in step with it.
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (YAML)
+        entry: prettier --check --config .github/linters/.prettierrc.yaml
+        language: node
+        additional_dependencies: [prettier@3.9.10]
+        files: \.ya?ml$
+        exclude: (\.sops\.ya?ml$|gotk-components\.yaml$|cloudflare-proxied-networks/cloudflare-proxied-networks\.yaml$|authelia/config/configuration\.yml$)
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.49.1
+    hooks:
+      - id: markdownlint
+        args:
+          - --config
+          - .github/linters/.markdownlint.yaml
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/ansible/ansible-lint
+    rev: v26.10.1
+    hooks:
+      - id: ansible-lint
+        args:
+          - -c
+          - .github/linters/.ansible-lint
+        always_run: false
+        files: ^provision/ansible/
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

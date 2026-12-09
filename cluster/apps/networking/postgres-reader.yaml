@@ -13,7 +13,7 @@ metadata:
   namespace: database
 rules:
   - apiGroups:
-      - ''
+      - ""
     resources:
       - secrets
     resourceNames:
