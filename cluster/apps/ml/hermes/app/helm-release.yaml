@@ -169,6 +169,12 @@ spec:
               - path:
                   type: PathPrefix
                   value: /portproxy/9995
+            filters:
+              - type: URLRewrite
+                urlRewrite:
+                  path:
+                    type: ReplacePrefixMatch
+                    replacePrefixMatch: /
             backendRefs:
               - identifier: app
                 port: 9995
@@ -176,6 +182,12 @@ spec:
               - path:
                   type: PathPrefix
                   value: /portproxy/9996
+            filters:
+              - type: URLRewrite
+                urlRewrite:
+                  path:
+                    type: ReplacePrefixMatch
+                    replacePrefixMatch: /
             backendRefs:
               - identifier: app
                 port: 9996
@@ -183,6 +195,12 @@ spec:
               - path:
                   type: PathPrefix
                   value: /portproxy/9997
+            filters:
+              - type: URLRewrite
+                urlRewrite:
+                  path:
+                    type: ReplacePrefixMatch
+                    replacePrefixMatch: /
             backendRefs:
               - identifier: app
                 port: 9997
@@ -190,6 +208,12 @@ spec:
               - path:
                   type: PathPrefix
                   value: /portproxy/9998
+            filters:
+              - type: URLRewrite
+                urlRewrite:
+                  path:
+                    type: ReplacePrefixMatch
+                    replacePrefixMatch: /
             backendRefs:
               - identifier: app
                 port: 9998
@@ -197,6 +221,12 @@ spec:
               - path:
                   type: PathPrefix
                   value: /portproxy/9999
+            filters:
+              - type: URLRewrite
+                urlRewrite:
+                  path:
+                    type: ReplacePrefixMatch
+                    replacePrefixMatch: /
             backendRefs:
               - identifier: app
                 port: 9999
