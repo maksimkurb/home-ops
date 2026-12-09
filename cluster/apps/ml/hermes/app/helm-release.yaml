@@ -49,9 +49,6 @@ spec:
               - run
             env:
               TZ: ${TIMEZONE_FAILSAFE}
-              HERMES_DASHBOARD: "1"
-              HERMES_DASHBOARD_HOST: 0.0.0.0
-              HERMES_DASHBOARD_PORT: "9119"
               HERMES_DASHBOARD_PUBLIC_URL: https://hermes.${SECRET_PRIVATE_DOMAIN}
               HERMES_DASHBOARD_OIDC_ISSUER: https://auth.${SECRET_PUBLIC_DOMAIN}
               HERMES_DASHBOARD_OIDC_CLIENT_ID: hermes
