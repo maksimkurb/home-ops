@@ -1,7 +1,18 @@
 ---
 # renovate: datasource=docker depName=caddy
-docker_proxy_version: "2.10.2"
+docker_proxy_version: "2.11.9"
 docker_proxy_dir: /opt/docker-proxy
+
+# docker: Caddy container behind the node's Traefik (hosts with the reverse-proxy role).
+# native: Caddy binary from the GitHub release as a systemd service on a loopback port, no Docker and no TLS of its own.
+#         Meant for the 3x-ui nodes: the panel's Cover inbound terminates TLS and routes the paths below to it
+#         (see README: Cover routes).
+docker_proxy_mode: docker
+docker_proxy_bind: "{{ '' if docker_proxy_mode == 'docker' else '127.0.0.1' }}"
+docker_proxy_listen_address: "{{ ':' ~ docker_proxy_listen_port if docker_proxy_mode == 'docker' else 'http://:' ~ docker_proxy_listen_port }}"
+docker_proxy_native_user: docker-proxy
+docker_proxy_native_memory_max: 128M
+docker_proxy_native_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
 
 # Public hostnames. Images are pulled as
 #   <hostname>/<docker_proxy_path_prefix>/<registry>/<namespace>/<image>[:tag]
@@ -10,7 +21,7 @@ docker_proxy_hostnames:
   - "{{ traefik_base_domain }}"
 docker_proxy_path_prefix: docker
 docker_proxy_traefik_network: "{{ traefik_network_name | default('traefik') }}"
-docker_proxy_listen_port: 8080
+docker_proxy_listen_port: "{{ 8080 if docker_proxy_mode == 'docker' else 18081 }}"
 
 # Registries that can be proxied. Anything not listed here is refused (no open proxy).
 #   names:        registry names accepted in the image path

@@ -30,10 +30,13 @@
 {% endif %}
 {% endfor %}
 
-:{{ docker_proxy_listen_port }} {
+{{ docker_proxy_listen_address }} {
+{% if docker_proxy_bind | length %}
+    bind {{ docker_proxy_bind }}
+{% endif %}
     @ping path /v2/ /v2
     handle @ping {
-        header WWW-Authenticate `Bearer realm="{http.request.scheme}://{http.request.hostport}/{{ docker_proxy_path_prefix }}-token",service="docker-proxy"`
+        header WWW-Authenticate `Bearer realm="https://{http.request.hostport}/{{ docker_proxy_path_prefix }}-token",service="docker-proxy"`
         header Content-Type application/json
         respond `{"errors":[{"code":"UNAUTHORIZED","message":"authentication required"}]}` 401
     }
@@ -76,10 +79,10 @@
             header_up -Authorization
 {% endif %}
 {% if reg.auth_host | default('') | length %}
-            header_down WWW-Authenticate realm="https://{{ reg.auth_host }}{{ reg.auth_path }}" realm="{http.request.scheme}://{http.request.hostport}/{{ docker_proxy_path_prefix }}-token"
+            header_down WWW-Authenticate realm="https://{{ reg.auth_host }}{{ reg.auth_path }}" realm="https://{http.request.hostport}/{{ docker_proxy_path_prefix }}-token"
 {% endif %}
 {% if docker_proxy_follow_redirects | bool %}
-            header_down Location ^https://([^/]+)/(.*)$ {http.request.scheme}://{http.request.hostport}/_blob/$1/$2
+            header_down Location ^https://([^/]+)/(.*)$ https://{http.request.hostport}/_blob/$1/$2
 {% endif %}
         }
     }
@@ -97,7 +100,7 @@
             }
             header_up Host {re.blob.1}
             header_up -Authorization
-            header_down Location ^https://([^/]+)/(.*)$ {http.request.scheme}://{http.request.hostport}/_blob/$1/$2
+            header_down Location ^https://([^/]+)/(.*)$ https://{http.request.hostport}/_blob/$1/$2
         }
     }
 {% endif %}

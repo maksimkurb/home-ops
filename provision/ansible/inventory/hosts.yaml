@@ -53,6 +53,18 @@ frp:
         owrt-h3: {}
         owrt-tkh2: {}
 
+# Registry pass-through proxy behind the 3x-ui panel's Cover (docker_proxy_mode: native, see roles/docker_proxy/README.md)
+docker-proxy:
+  hosts:
+    charlie:
+      ansible_host: charlie.node.kurb.me
+      ansible_user: root
+      docker_proxy_hostnames: [charlie.node.kurb.me]
+    delta:
+      ansible_host: delta.node.kurb.me
+      ansible_user: root
+      docker_proxy_hostnames: [delta.node.kurb.me]
+
 # easytier: mesh nodes (Debian/OpenWrt/Entware)
 easytier:
   hosts:

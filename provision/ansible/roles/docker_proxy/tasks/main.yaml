@@ -1,31 +1,14 @@
 ---
-- name: Docker proxy / Create directory
-  ansible.builtin.file:
-    path: "{{ docker_proxy_dir }}"
-    state: directory
-    owner: root
-    group: root
-    mode: "0755"
-- name: Docker proxy / Create Caddyfile
-  ansible.builtin.copy:
-    content: "{{ docker_proxy_caddyfile if docker_proxy_caddyfile | length else lookup('ansible.builtin.template', 'Caddyfile.j2') }}"
-    dest: "{{ docker_proxy_dir }}/Caddyfile"
-    owner: root
-    group: root
-    mode: "0644"
-  register: docker_proxy_caddyfile_result
-- name: Docker proxy / Create docker-compose.yml
-  ansible.builtin.template:
-    src: docker-compose.yml.j2
-    dest: "{{ docker_proxy_dir }}/docker-compose.yml"
-    owner: root
-    group: root
-    mode: "0644"
-- name: Docker proxy / Deploy with docker-compose
-  community.docker.docker_compose_v2:
-    project_src: "{{ docker_proxy_dir }}"
-    state: present
-    recreate: "{{ 'always' if docker_proxy_caddyfile_result.changed else 'auto' }}"
+- name: Docker proxy / Check mode
+  ansible.builtin.assert:
+    that: docker_proxy_mode in ['docker', 'native']
+    fail_msg: docker_proxy_mode must be docker or native
+- name: Docker proxy / Docker mode
+  ansible.builtin.include_tasks: docker.yaml
+  when: docker_proxy_mode == 'docker'
+- name: Docker proxy / Native mode
+  ansible.builtin.include_tasks: native.yaml
+  when: docker_proxy_mode == 'native'
 - name: Docker proxy / Show usage
   ansible.builtin.debug:
     msg: >-
