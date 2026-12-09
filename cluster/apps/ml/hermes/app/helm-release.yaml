@@ -126,6 +126,12 @@ spec:
           api:
             port: 8080
             targetPort: 8642
+          port1:
+            port: 9998
+            targetPort: 9998
+          port2:
+            port: 9999
+            targetPort: 9999
     route:
       app-private:
         enabled: true
