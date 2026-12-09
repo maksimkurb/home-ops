@@ -1,0 +1,66 @@
+---
+# renovate: datasource=docker depName=caddy
+docker_proxy_version: "2.10.2"
+docker_proxy_dir: /opt/docker-proxy
+
+# Public hostnames. Images are pulled as
+#   <hostname>/<docker_proxy_path_prefix>/<registry>/<namespace>/<image>[:tag]
+# Traefik terminates TLS (certresolver "le") and sends these paths to Caddy.
+docker_proxy_hostnames:
+  - "{{ traefik_base_domain }}"
+docker_proxy_path_prefix: docker
+docker_proxy_traefik_network: "{{ traefik_network_name | default('traefik') }}"
+docker_proxy_listen_port: 8080
+
+# Registries that can be proxied. Anything not listed here is refused (no open proxy).
+#   names:        registry names accepted in the image path
+#   upstream:     registry host
+#   auth_host / auth_path / auth_service: token endpoint of the registry; leave auth_host empty for a registry without tokens
+docker_proxy_registries:
+  - names: [docker.io, registry-1.docker.io, index.docker.io]
+    upstream: registry-1.docker.io
+    auth_host: auth.docker.io
+    auth_path: /token
+    auth_service: registry.docker.io
+  - names: [ghcr.io]
+    upstream: ghcr.io
+    auth_host: ghcr.io
+    auth_path: /token
+    auth_service: ghcr.io
+  - names: [quay.io]
+    upstream: quay.io
+    auth_host: quay.io
+    auth_path: /v2/auth
+    auth_service: quay.io
+  - names: [registry.k8s.io]
+    upstream: registry.k8s.io
+  - names: [gcr.io]
+    upstream: gcr.io
+    auth_host: gcr.io
+    auth_path: /v2/token
+    auth_service: gcr.io
+  - names: [mcr.microsoft.com]
+    upstream: mcr.microsoft.com
+
+# Registries answer blob requests with a redirect to a CDN or object storage. Caddy rewrites it to
+# /_blob/<host>/... and streams the blob itself, so the node's route carries the whole pull.
+# Only hosts matching these regular expressions are fetched.
+docker_proxy_follow_redirects: true
+docker_proxy_blob_hosts:
+  - '[a-z0-9.-]+\.docker\.com'
+  - '[a-z0-9.-]+\.docker\.io'
+  - '[a-z0-9.-]+\.r2\.cloudflarestorage\.com'
+  - '[a-z0-9.-]+\.githubusercontent\.com'
+  - '[a-z0-9.-]+\.quay\.io'
+  - '[a-z0-9.-]+\.cloudfront\.net'
+  - '[a-z0-9.-]+\.googleapis\.com'
+  - '[a-z0-9.-]+\.pkg\.dev'
+  - '[a-z0-9.-]+\.registry\.k8s\.io'
+  - '[a-z0-9.-]+\.azureedge\.net'
+  - '[a-z0-9.-]+\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com'
+  - '[a-z0-9.-]+\.s3[a-z0-9.-]*\.amazonaws\.com'
+
+# Raw Caddyfile. Set docker_proxy_caddyfile to replace the generated one completely,
+# or docker_proxy_caddyfile_extra to add site-level directives before the fallback (inside the :port block).
+docker_proxy_caddyfile: ""
+docker_proxy_caddyfile_extra: ""

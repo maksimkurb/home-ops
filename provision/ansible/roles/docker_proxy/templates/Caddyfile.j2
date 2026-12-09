@@ -1,0 +1,112 @@
+# Managed by Ansible. Pass-through registry proxy: nothing is cached or stored.
+{
+    auto_https off
+    admin off
+    servers {
+        trusted_proxies static private_ranges
+    }
+}
+{% set blob_hosts = docker_proxy_blob_hosts | join('|') %}
+{% for reg in docker_proxy_registries %}
+
+# {{ reg.names | join(', ') }}
+{% if reg.auth_host | default('') | length %}
+(token_{{ loop.index }}) {
+    uri query scope repository:{{ docker_proxy_path_prefix }}/{{ reg.names[0] }}/ repository:
+{% for name in reg.names[1:] %}
+    uri query scope repository:{{ docker_proxy_path_prefix }}/{{ name }}/ repository:
+{% endfor %}
+    uri query service {{ reg.auth_service }}
+    rewrite * {{ reg.auth_path }}?{query}
+    reverse_proxy https://{{ reg.auth_host }} {
+        header_up Host {{ reg.auth_host }}
+    }
+}
+{% else %}
+(token_{{ loop.index }}) {
+    header Content-Type application/json
+    respond `{"token":"anonymous"}` 200
+}
+{% endif %}
+{% endfor %}
+
+:{{ docker_proxy_listen_port }} {
+    @ping path /v2/ /v2
+    handle @ping {
+        header WWW-Authenticate `Bearer realm="{http.request.scheme}://{http.request.hostport}/{{ docker_proxy_path_prefix }}-token",service="docker-proxy"`
+        header Content-Type application/json
+        respond `{"errors":[{"code":"UNAUTHORIZED","message":"authentication required"}]}` 401
+    }
+{% for reg in docker_proxy_registries %}
+{% set idx = loop.index %}
+
+    # token endpoint, routed by the scope prefix (docker) or by the upstream service (containerd rewrites the challenge)
+    @token_scope_{{ idx }} {
+        path /{{ docker_proxy_path_prefix }}-token
+        expression `{http.request.uri.query.scope}.startsWith("repository:{{ docker_proxy_path_prefix }}/{{ reg.names | first }}/")`
+    }
+    handle @token_scope_{{ idx }} {
+        import token_{{ idx }}
+    }
+{% for name in reg.names[1:] %}
+    @token_scope_{{ idx }}_{{ loop.index }} {
+        path /{{ docker_proxy_path_prefix }}-token
+        expression `{http.request.uri.query.scope}.startsWith("repository:{{ docker_proxy_path_prefix }}/{{ name }}/")`
+    }
+    handle @token_scope_{{ idx }}_{{ loop.index }} {
+        import token_{{ idx }}
+    }
+{% endfor %}
+{% if reg.auth_service | default('') | length %}
+    @token_service_{{ idx }} {
+        path /{{ docker_proxy_path_prefix }}-token
+        query service={{ reg.auth_service }}
+    }
+    handle @token_service_{{ idx }} {
+        import token_{{ idx }}
+    }
+{% endif %}
+
+    @registry_{{ idx }} path_regexp reg_{{ idx }} ^/v2/{{ docker_proxy_path_prefix }}/({{ reg.names | map('regex_escape') | join('|') }})/(.*)$
+    handle @registry_{{ idx }} {
+        rewrite * /v2/{re.reg_{{ idx }}.2}?{query}
+        reverse_proxy https://{{ reg.upstream }} {
+            header_up Host {{ reg.upstream }}
+{% if not (reg.auth_host | default('') | length) %}
+            header_up -Authorization
+{% endif %}
+{% if reg.auth_host | default('') | length %}
+            header_down WWW-Authenticate realm="https://{{ reg.auth_host }}{{ reg.auth_path }}" realm="{http.request.scheme}://{http.request.hostport}/{{ docker_proxy_path_prefix }}-token"
+{% endif %}
+{% if docker_proxy_follow_redirects | bool %}
+            header_down Location ^https://([^/]+)/(.*)$ {http.request.scheme}://{http.request.hostport}/_blob/$1/$2
+{% endif %}
+        }
+    }
+{% endfor %}
+{% if docker_proxy_follow_redirects | bool %}
+
+    @blob {
+        path_regexp blob ^/_blob/({{ blob_hosts }})/(.*)$
+    }
+    handle @blob {
+        rewrite * /{re.blob.2}?{query}
+        reverse_proxy {re.blob.1}:443 {
+            transport http {
+                tls
+            }
+            header_up Host {re.blob.1}
+            header_up -Authorization
+            header_down Location ^https://([^/]+)/(.*)$ {http.request.scheme}://{http.request.hostport}/_blob/$1/$2
+        }
+    }
+{% endif %}
+{% if docker_proxy_caddyfile_extra | length %}
+
+{{ docker_proxy_caddyfile_extra | indent(1, true) }}
+{% endif %}
+
+    handle {
+        respond "Not found" 404
+    }
+}
