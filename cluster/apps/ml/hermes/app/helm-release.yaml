@@ -119,6 +119,7 @@ spec:
     service:
       app:
         controller: app
+        type: LoadBalancer
         ports:
           http:
             port: 80
@@ -127,9 +128,18 @@ spec:
             port: 8080
             targetPort: 8642
           port1:
-            port: 9998
+            port: 9995
             targetPort: 9998
           port2:
+            port: 9996
+            targetPort: 9998
+          port3:
+            port: 9997
+            targetPort: 9998
+          port4:
+            port: 9998
+            targetPort: 9998
+          port5:
             port: 9999
             targetPort: 9999
     route:
@@ -155,3 +165,38 @@ spec:
             backendRefs:
               - identifier: app
                 port: 80
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /portproxy/9995
+            backendRefs:
+              - identifier: app
+                port: 9995
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /portproxy/9996
+            backendRefs:
+              - identifier: app
+                port: 9996
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /portproxy/9997
+            backendRefs:
+              - identifier: app
+                port: 9997
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /portproxy/9998
+            backendRefs:
+              - identifier: app
+                port: 9998
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /portproxy/9999
+            backendRefs:
+              - identifier: app
+                port: 9999
