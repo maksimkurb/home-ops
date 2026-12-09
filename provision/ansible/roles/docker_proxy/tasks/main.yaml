@@ -1,0 +1,15 @@
+---
+- name: Docker proxy / Check mode
+  ansible.builtin.assert:
+    that: docker_proxy_mode in ['docker', 'native']
+    fail_msg: docker_proxy_mode must be docker or native
+- name: Docker proxy / Docker mode
+  ansible.builtin.include_tasks: docker.yaml
+  when: docker_proxy_mode == 'docker'
+- name: Docker proxy / Native mode
+  ansible.builtin.include_tasks: native.yaml
+  when: docker_proxy_mode == 'native'
+- name: Docker proxy / Show usage
+  ansible.builtin.debug:
+    msg: >-
+      docker pull {{ docker_proxy_hostnames | first }}/{{ docker_proxy_path_prefix }}/docker.io/library/nginx:latest

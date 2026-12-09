@@ -1,0 +1,27 @@
+# Managed by Ansible.
+[Unit]
+Description=Pass-through container registry proxy (Caddy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User={{ docker_proxy_native_user }}
+Group={{ docker_proxy_native_user }}
+Environment=XDG_DATA_HOME=/run/docker-proxy XDG_CONFIG_HOME=/run/docker-proxy
+RuntimeDirectory=docker-proxy
+ExecStart=/usr/local/bin/docker-proxy run --config /etc/docker-proxy/Caddyfile --adapter caddyfile
+ExecReload=/usr/local/bin/docker-proxy reload --config /etc/docker-proxy/Caddyfile --adapter caddyfile
+Restart=always
+RestartSec=3
+MemoryMax={{ docker_proxy_native_memory_max }}
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

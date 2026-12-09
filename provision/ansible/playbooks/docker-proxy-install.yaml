@@ -1,0 +1,9 @@
+---
+- name: Docker proxy / Install
+  hosts:
+    - docker-proxy
+  become: true
+  gather_facts: true
+  any_errors_fatal: true
+  roles:
+    - docker_proxy

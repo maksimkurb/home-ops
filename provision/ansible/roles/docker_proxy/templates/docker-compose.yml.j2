@@ -1,0 +1,37 @@
+# Managed by Ansible.
+services:
+  docker-proxy:
+    image: caddy:{{ docker_proxy_version }}
+    pull_policy: always
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /data
+      - /config
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    environment:
+      - TZ={{ timezone | default('UTC') }}
+    networks:
+      - {{ docker_proxy_traefik_network }}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network={{ docker_proxy_traefik_network }}"
+      - "traefik.http.services.docker-proxy.loadbalancer.server.port={{ docker_proxy_listen_port }}"
+      - "traefik.http.routers.docker-proxy.service=docker-proxy"
+      - "traefik.http.routers.docker-proxy.entrypoints=websecure"
+      - "traefik.http.routers.docker-proxy.rule=({% for h in docker_proxy_hostnames %}{{ ' || ' if not loop.first }}Host(`{{ h }}`){% endfor %}) && (Path(`/v2/`) || PathPrefix(`/v2/{{ docker_proxy_path_prefix }}/`) || Path(`/{{ docker_proxy_path_prefix }}-token`) || PathPrefix(`/_blob/`))"
+      - "traefik.http.routers.docker-proxy.tls=true"
+      - "traefik.http.routers.docker-proxy.tls.certresolver=le"
+      # long blob downloads, no response buffering
+      - "traefik.http.routers.docker-proxy.priority=100"
+
+networks:
+  {{ docker_proxy_traefik_network }}:
+    external: true
+    name: {{ docker_proxy_traefik_network }}

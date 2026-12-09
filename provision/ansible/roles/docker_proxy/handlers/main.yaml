@@ -1,0 +1,8 @@
+---
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+- name: Restart docker-proxy
+  ansible.builtin.systemd:
+    name: docker-proxy
+    state: restarted
