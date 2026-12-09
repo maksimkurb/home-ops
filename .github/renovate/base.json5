@@ -64,6 +64,15 @@
       "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}"
     },
     {
+      "description": "Process Traefik plugins (experimental.plugins moduleName + version)",
+      "fileMatch": ["cluster/.+\\.ya?ml$"],
+      "matchStrings": [
+        "moduleName: github\\.com\\/(?<depName>[\\w\\d\\-_.]+\\/[\\w\\d\\-_.]+)\\s+version: (?<currentValue>v?\\d[\\w\\d.\\-+]*)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
       "description": "Process raw GitHub URLs",
       "fileMatch": ["cluster/.+\\.ya?ml$"],
       "matchStrings": [
