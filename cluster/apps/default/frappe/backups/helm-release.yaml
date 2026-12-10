@@ -79,7 +79,7 @@ spec:
             dependsOn: postgres-client
             image:
               repository: ghcr.io/maksimkurb/frappe-kazip
-              tag: 1.1.2@sha256:26a4b5d4170ad4446d2a88b44a9404459c8551dfe2d2b36f481bd36d3619f868
+              tag: 1.2.0@sha256:6528e9b507bed09407cc4c4309ae9ba68c04e1cda2e80c2e45443bacb3f3c755
             command:
               - /bin/bash
               - /scripts/backup.sh
