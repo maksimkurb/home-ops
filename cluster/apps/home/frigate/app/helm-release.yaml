@@ -11,7 +11,7 @@ spec:
     spec:
       # renovate: registryUrl=https://bjw-s-labs.github.io/helm-charts/
       chart: app-template
-      version: 5.3.0
+      version: 5.4.0
       sourceRef:
         kind: HelmRepository
         name: bjw-s-charts
@@ -137,7 +137,7 @@ spec:
           seed-config:
             image:
               repository: ghcr.io/blakeblackshear/frigate
-              tag: 0.18.3-tensorrt@sha256:e1576bbceb8bfd4f954a9f67190bb350f99ff2398a1db75fb8b5241d31f3fd9b
+              tag: 0.18.4-tensorrt@sha256:dde27a9ade0b31466e1b9f35b6f41af5b46dde9dd5f36e3fedf87c9a10965974
             command:
               - sh
               - -c
@@ -150,7 +150,7 @@ spec:
           app:
             image:
               repository: ghcr.io/blakeblackshear/frigate
-              tag: 0.18.3-tensorrt@sha256:e1576bbceb8bfd4f954a9f67190bb350f99ff2398a1db75fb8b5241d31f3fd9b
+              tag: 0.18.4-tensorrt@sha256:dde27a9ade0b31466e1b9f35b6f41af5b46dde9dd5f36e3fedf87c9a10965974
             env:
               TZ: ${TIMEZONE}
             envFrom:

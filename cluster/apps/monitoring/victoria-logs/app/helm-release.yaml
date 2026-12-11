@@ -9,7 +9,8 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 0.13.14
+    tag: 0.13.15
+    digest: sha256:d594335b1378e99cf773c84412dccc55e0cf1754fe2846d2ec85030f31721670
   url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
@@ -22,7 +23,8 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 0.3.10
+    tag: 0.3.11
+    digest: sha256:ce1c7a6fadf9090dd658a7fc493509ebd8033017054e2ef9d9a2e75574569856
   url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-collector
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2

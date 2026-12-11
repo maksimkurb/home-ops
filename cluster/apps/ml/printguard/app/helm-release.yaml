@@ -11,7 +11,7 @@ spec:
     spec:
       # renovate: registryUrl=https://bjw-s-labs.github.io/helm-charts/
       chart: app-template
-      version: 5.3.0
+      version: 5.4.0
       sourceRef:
         kind: HelmRepository
         name: bjw-s-charts
@@ -37,7 +37,7 @@ spec:
           main:
             image:
               repository: ghcr.io/oliverbravery/printguard
-              tag: 3.1.0@sha256:7bf0cf79cdd26b3c99f4b34495a42484859d4c1ed7a69129eee38f503423c9a1
+              tag: 3.1.1@sha256:ffb581cf5dd75be8845d26efa4f43daf0c1fd2984dc76486519e681fbad51141
               pullPolicy: IfNotPresent
             env:
               TZ: ${TIMEZONE}

@@ -49,7 +49,7 @@ jobs:
           app_id: "${{ secrets.BOT_APP_ID }}"
           private_key: "${{ secrets.BOT_APP_PRIVATE_KEY }}"
       - name: Renovate
-        uses: renovatebot/github-action@v48.0.1
+        uses: renovatebot/github-action@v48.0.2
         env:
           RENOVATE_HOST_RULES: >-
             [
@@ -87,7 +87,7 @@ jobs:
             echo "LOG_LEVEL=${{ github.event.inputs.logLevel || env.LOG_LEVEL }}"
           } >> "${GITHUB_ENV}"
       - name: Renovate
-        uses: renovatebot/github-action@v48.0.1
+        uses: renovatebot/github-action@v48.0.2
         env:
           RENOVATE_HOST_RULES: >-
             [

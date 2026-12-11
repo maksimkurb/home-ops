@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.3.0
+      version: 5.4.0
       interval: 30m
       sourceRef:
         kind: HelmRepository
@@ -124,7 +124,7 @@ spec:
           migrate-db:
             image:
               repository: ghcr.io/drakkan/sftpgo
-              tag: v2.7.6-distroless-slim@sha256:483f4ff2e6b6c659b7ec5b4beaa11506665fde1a4528cdeb6b4f4b624c0fff6e
+              tag: v2.8.0-distroless-slim@sha256:e76c71bd31c62cbe006cd510e58617e8039b3ab8ea5c23f951b3e71c71cf8018
             command:
               - sftpgo
               - initprovider
@@ -137,7 +137,7 @@ spec:
           main:
             image:
               repository: ghcr.io/drakkan/sftpgo
-              tag: v2.7.6-distroless-slim@sha256:483f4ff2e6b6c659b7ec5b4beaa11506665fde1a4528cdeb6b4f4b624c0fff6e
+              tag: v2.8.0-distroless-slim@sha256:e76c71bd31c62cbe006cd510e58617e8039b3ab8ea5c23f951b3e71c71cf8018
             resources:
               requests:
                 cpu: 1m

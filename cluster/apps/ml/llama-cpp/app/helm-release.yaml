@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.3.0
+      version: 5.4.0
       sourceRef:
         kind: HelmRepository
         name: bjw-s-charts
@@ -102,7 +102,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ggml-org/llama.cpp
-              tag: server-cuda-b13004@sha256:17fc3f82732424c3c12f015838fdfa1ddf3b61340e11c15872a8685364362df8
+              tag: server-cuda-b13186@sha256:70e728349485052fab2736f1b0c168834557e599a118f7b549d4ad5427d8c3a1
               pullPolicy: IfNotPresent
             env:
               HOME: /models/home
