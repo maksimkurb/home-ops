@@ -482,7 +482,8 @@ spec:
             # Element X sliding sync sends a JSON body with more leaves than SecArgumentsLimit (1000);
             # appsec drops such requests as protocol error too_many_args (403) and the client loops offline.
             # Let them through: the excess arguments are just not inspected.
-            - filter: req.Host == 'synapse.matrix.${SECRET_PUBLIC_DOMAIN}' && req.URL.Path startsWith '/_matrix/client/' && req.URL.Path endsWith '/sync'
+            # n8n webhooks take JSON payloads with up to ~100k fields.
+            - filter: (req.Host == 'synapse.matrix.${SECRET_PUBLIC_DOMAIN}' && req.URL.Path startsWith '/_matrix/client/' && req.URL.Path endsWith '/sync') || req.Host == 'n8n-webhook.${SECRET_PUBLIC_DOMAIN}'
               apply:
                 - AllowProtocolError(ProtocolErrorTooManyArgs)
       scenarios:
