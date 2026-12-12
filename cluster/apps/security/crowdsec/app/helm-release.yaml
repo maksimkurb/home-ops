@@ -475,6 +475,12 @@ spec:
               apply:
                 - RemoveInBandRuleByName("crowdsecurity/vpatch-git-config")
                 - RemoveInBandRuleByName("crowdsecurity/vpatch-env-access")
+            # Element X sliding sync sends a JSON body with more leaves than SecArgumentsLimit (1000);
+            # appsec drops such requests as protocol error too_many_args (403) and the client loops offline.
+            # Let them through: the excess arguments are just not inspected.
+            - filter: req.Host == 'synapse.matrix.${SECRET_PUBLIC_DOMAIN}' && req.URL.Path startsWith '/_matrix/client/' && req.URL.Path endsWith '/sync'
+              apply:
+                - AllowProtocolError(ProtocolErrorTooManyArgs)
       scenarios:
         vpatch-exploit-ban.yaml: |
           type: trigger
