@@ -472,9 +472,10 @@ spec:
             - custom/block-brotli-request-body
             # GET /crowdsec-test-NtktlJHV4TfBSK3wvlhiOBnl -> 451 (bouncer remediationStatusCode), for verifying the bouncer
             - crowdsecurity/appsec-generic-test
-          # WebDAV serves arbitrary user files (.git dirs, .env, ...); path-based scan rules are false positives there
+          # File hosts serve arbitrary user files (.git dirs, .env, ...); path-based scan rules are false positives
+          # anywhere on them, and a hit there must not lead to custom/appsec-vpatch-scan-ban.
           pre_eval:
-            - filter: (req.Host == 'f.${SECRET_PUBLIC_DOMAIN}' && req.URL.Path startsWith '/dav/') || (req.Host == 'plik.${SECRET_PUBLIC_DOMAIN}' && req.URL.Path startsWith '/file/')
+            - filter: req.Host in ['f.${SECRET_PUBLIC_DOMAIN}', 'plik.${SECRET_PUBLIC_DOMAIN}']
               apply:
                 - RemoveInBandRuleByName("crowdsecurity/vpatch-git-config")
                 - RemoveInBandRuleByName("crowdsecurity/vpatch-env-access")
@@ -501,6 +502,28 @@ spec:
             service: http
             classification:
               - attack.T1190
+            remediation: true
+        # The hub crowdsecurity/appsec-vpatch counts distinct rules, so a scanner that only requests
+        # .env or .git files never overflows it. Ban after 3 such hits within a minute (24h via default_ip_remediation).
+        # The file hosts never get here: pre_eval removes both rules for them.
+        vpatch-scan-ban.yaml: |
+          type: leaky
+          format: 3.0
+          name: custom/appsec-vpatch-scan-ban
+          description: "Ban repeated .env / .git file probes"
+          filter: evt.Meta.log_type == 'appsec-block' && evt.Meta.rule_name in ['crowdsecurity/vpatch-env-access', 'crowdsecurity/vpatch-git-config']
+          capacity: 2
+          leakspeed: 20s
+          blackhole: 1m
+          groupby: evt.Meta.source_ip
+          labels:
+            confidence: 8
+            spoofable: 0
+            behavior: "http:scan"
+            label: "Sensitive file scan"
+            service: http
+            classification:
+              - attack.T1595
             remediation: true
       postoverflows:
         s01-whitelist:
