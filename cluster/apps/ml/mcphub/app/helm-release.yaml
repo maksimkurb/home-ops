@@ -46,7 +46,7 @@ spec:
           app:
             image:
               repository: samanhappy/mcphub
-              tag: 1.3.10@sha256:f23d64e8fad15f2c2f8467659d89e90e0e431924949388ebfb43e508ffde22a8
+              tag: 1.3.12@sha256:bbf8677c3c7f43214745bc2b53e7a173f2bc32b95889ab285a93b45aa11d40b3
               pullPolicy: IfNotPresent
             env:
               TZ: ${TIMEZONE_FAILSAFE}
