@@ -20,7 +20,7 @@ repos:
         name: prettier (YAML)
         entry: prettier --check --config .github/linters/.prettierrc.yaml
         language: node
-        additional_dependencies: [prettier@3.9.10]
+        additional_dependencies: [prettier@3.10.2]
         files: \.ya?ml$
         exclude: (\.sops\.ya?ml$|gotk-components\.yaml$|cloudflare-proxied-networks/cloudflare-proxied-networks\.yaml$|authelia/config/configuration\.yml$)
   - repo: https://github.com/igorshubovych/markdownlint-cli
