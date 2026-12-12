@@ -462,6 +462,9 @@ spec:
         vpatch-appsec.yaml: |
           name: custom/vpatch-appsec
           default_remediation: ban
+          # Status the bouncer sends to the client (plugin >= 1.8 ignores remediationStatusCode for AppSec).
+          # Not 401/403: Bitwarden and Matrix clients treat those as logged out. Same code as LAPI bans.
+          user_blocked_http_code: 451
           inband_rules:
             - crowdsecurity/base-config
             - crowdsecurity/vpatch-*
