@@ -54,7 +54,7 @@ but not this file path or command line, for example a `file exec` outside the vi
 ## Diagnostic views
 
 The main tool is `file exec` with the command `/usr/libexec/rpc-ro-view` and exactly one argument, `params: ["<view>"]`.
-The ACL rejects any other command and any extra argument. The one exception is `test-routing`, see below.
+The ACL rejects any other command and any extra argument. The exceptions are `test-routing` and `nslookup`, see below.
 Every view finishes in under 10 s except `delta` (about 6 s); the whole call must stay under 30 s.
 
 <!-- markdownlint-disable MD013 -- table rows cannot be wrapped -->
@@ -89,7 +89,17 @@ Every view finishes in under 10 s except `delta` (about 6 s); the whole call mus
 
 Secrets are masked in the views (`<redacted>`). That is expected, do not try to get them another way.
 
-### `test-routing`: the one view with arguments
+### `nslookup`
+
+`nslookup <host-name> [server-ipv4]` asks for the A records of a name over UDP and TCP, from the given server or,
+without one, from every resolver in `rpc_ro_dns_probe_servers`. Asking `127.0.0.1` goes through the router's dnsmasq,
+so the addresses also land in the keen-pbr sets; check the result with `test-routing`.
+
+```sh
+call '"file","exec",{"command":"/usr/libexec/rpc-ro-view","params":["nslookup","youtube.com","127.0.0.1"]}'
+```
+
+### `test-routing`
 
 ```sh
 call '"file","exec",{"command":"/usr/libexec/rpc-ro-view","params":["test-routing","youtube.com","--proto","tcp","--dest-port","443"]}'
@@ -182,7 +192,7 @@ If the view you need does not exist, tell the human. New views are added to the 
   `/etc/rpc-ro/view.json`.
 - A new view is a `v_<name>` function and an entry in `VIEWS`, plus its name in `rpc_ro_views`. The ACL is built from that list automatically and the role fails
   if the script and the list disagree (`rpc-ro-view --list`). Do not add a view that prints secrets.
-- A view with arguments goes into `rpc_ro_views_with_args` and gets an ACL pattern (`<view> *`), so the script must validate every argument itself. Only `test-routing` does this today; copy its checks.
+- A view with arguments goes into `rpc_ro_views_with_args` and gets an ACL pattern (`<view> *`), so the script must validate every argument itself. `test-routing` and `nslookup` do this today; copy their checks.
 - Some settings are per router and live in `inventory/host_vars/<host>/<host>.yaml`, not in the role defaults: `rpc_ro_tunnel_ifaces` (the AWG interfaces that
   `tunnel-path` and `mtu` probe; a hub such as router-h1 lists only its client tunnel, otherwise it would probe every client endpoint) and
   `rpc_ro_mtu_inner_targets` (the far end of each tunnel, `{host, dev}`; it must answer `ping -I <dev> <host>` on that router). A router without them is probed

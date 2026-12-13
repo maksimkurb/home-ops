@@ -54,3 +54,11 @@ metadata:
 spec:
   chain:
     middlewares: [{name: oidc-frigate, namespace: networking}]
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: oidc-ai-user
+spec:
+  chain:
+    middlewares: [{name: oidc-ai-user, namespace: networking}]

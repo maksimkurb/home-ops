@@ -27,7 +27,11 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    serviceAccount:
+      hermes: {}
     defaultPodOptions:
+      # read-only, see rbac.yaml
+      automountServiceAccountToken: true
       labels:
         access.home/sonarr: "true"
         access.home/radarr: "true"
@@ -75,6 +79,10 @@ spec:
                   name: ${APP}
               - secretRef:
                   name: hermes-services
+              # optional: Hermes starts even when an entry is still missing in Bitwarden
+              - secretRef:
+                  name: hermes-agent
+                  optional: true
             probes:
               liveness:
                 enabled: true
@@ -184,7 +192,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
             backendRefs:
               - identifier: app
                 port: 80
@@ -197,7 +205,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -215,7 +223,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -233,7 +241,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -251,7 +259,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -269,7 +277,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:

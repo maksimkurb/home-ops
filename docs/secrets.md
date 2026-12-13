@@ -183,6 +183,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/ml/bifrost/BIFROST_API_KEY` | coord | Bifrost: API-ключ для клиентов шлюза | ml/bifrost `BIFROST_API_KEY` |
 | `k8s/ml/bifrost/LLAMA_PC_API_KEY` | coord | Bifrost: API-ключ llama-сервера на ПК | ml/bifrost `LLAMA_PC_API_KEY` |
 | `k8s/ml/hermes/API_SERVER_KEY` | coord | Hermes: ключ его API-сервера | ml/hermes `API_SERVER_KEY` |
+| `k8s/ml/hermes/GITHUB_TOKEN` | external | Hermes: fine-grained PAT GitHub для home-ops и cublyverse | ml/hermes `GITHUB_TOKEN` |
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` | coord | Hermes: пароль панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` |
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_SECRET` | auto | Hermes: секрет подписи сессий панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_SECRET` |
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_USERNAME` | config | Hermes: логин панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` |
@@ -195,7 +196,9 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/ml/hermes/MATRIX_USER_ID` | config | Hermes: ID учётки Matrix | ml/hermes `MATRIX_USER_ID` |
 | `k8s/ml/hermes/OPENAI_API_KEY` | external | Hermes: ключ OpenAI-совместимого API | ml/hermes `OPENAI_API_KEY` |
 | `k8s/ml/hermes/OPENCODE_GO_API_KEY` | external | Hermes: ключ OpenCode Go | ml/hermes `OPENCODE_GO_API_KEY` |
+| `k8s/ml/hermes/OPENWRT_RPC_PASSWORD` | coord | Hermes: пароль read-only RPC роутеров. Тот же, что `rpc_ro_password` в Ansible | ml/hermes `OPENWRT_RPC_PASSWORD` |
 | `k8s/ml/hermes/PLIK_TOKEN` | external | Hermes: токен загрузки в Plik | ml/hermes `PLIK_TOKEN` |
+| `k8s/ml/hermes/SSH_KEY_PASSWORD` | coord | Hermes: пароль его SSH-ключа (charlie, delta) | ml/hermes `SSH_KEY_PASSWORD` |
 | `k8s/ml/hermes/TELEGRAM_ALLOWED_USERS` | config | Hermes: разрешённые пользователи Telegram | ml/hermes `TELEGRAM_ALLOWED_USERS` |
 | `k8s/ml/hermes/TELEGRAM_BOT_TOKEN` | external | Hermes: токен Telegram-бота (BotFather) | ml/hermes `TELEGRAM_BOT_TOKEN` |
 | `k8s/ml/llama-cpp/LLAMA_API_KEY` | coord | llama.cpp: API-ключ сервера | ml/llama-cpp `LLAMA_API_KEY` |

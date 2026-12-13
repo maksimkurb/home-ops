@@ -298,6 +298,12 @@
     ex /usr/libexec/rpc-ro-view '"test-routing","example.com","--config","/etc/passwd"' | grep -q '"code":2' \
       || { echo "test-routing accepted an unknown option"; exit 1; }
     {% endif %}
+    {% if 'nslookup' in rpc_ro_views_with_args %}
+    ex /usr/libexec/rpc-ro-view '"nslookup","; id"' | grep -q '"code":2' \
+      || { echo "nslookup accepted a bad name: its argument validation does not work"; exit 1; }
+    ex /usr/libexec/rpc-ro-view '"nslookup","example.com","127.0.0.1"' | grep -q '"code":0' \
+      || { echo "nslookup did not run"; exit 1; }
+    {% endif %}
     {% endif %}
   environment:
     RPC_RO_PW: "{{ rpc_ro_password }}"

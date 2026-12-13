@@ -3,5 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - helm-release.yaml
+  - rbac.yaml
   - external-secret.yaml
   - services.external-secret.yaml
+  - agent.external-secret.yaml
