@@ -41,7 +41,7 @@ spec:
               repository: ghcr.io/maksimkurb/easyplane
               # Immutable image published from main (commit a2acda0). No release
               # tags exist yet; bump to the next `sha-*`/`X.Y.Z` tag on upgrade.
-              tag: sha-71bb0b9@sha256:c07a721cbcedb843b0fdc12da0b1fc4347799c517ae8982139f51128163c7a81
+              tag: sha-27f9b2a@sha256:2ca97334ac846348f214453977cb4a86165b3c616b065c0c1026234d5becf9c6
             # The server only reads EASYPLANE_DATABASE_URL, so assemble it from
             # the Zalando-generated credentials. $PGUSER/$PGPASSWORD are
             # deliberately brace-less: Flux would substitute ${PGUSER}.
