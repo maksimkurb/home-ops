@@ -49,7 +49,9 @@ spec:
               - run
             env:
               TZ: ${TIMEZONE_FAILSAFE}
-              HERMES_DASHBOARD_PUBLIC_URL: https://hermes.${SECRET_PRIVATE_DOMAIN}
+              HERMES_DASHBOARD_PUBLIC_URL: https://hermes.${SECRET_PUBLIC_DOMAIN}
+              # exposed to the internet: Authelia sign-in only, empty disables password login
+              HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ""
               HERMES_DASHBOARD_OIDC_ISSUER: https://auth.${SECRET_PUBLIC_DOMAIN}
               HERMES_DASHBOARD_OIDC_CLIENT_ID: hermes
               HERMES_DASHBOARD_OIDC_SCOPES: openid profile email groups
@@ -141,6 +143,27 @@ spec:
             port: 9999
             targetPort: 9999
     route:
+      app-public:
+        enabled: true
+        kind: HTTPRoute
+        parentRefs:
+          - name: public
+            sectionName: websecure-public
+            namespace: networking
+        hostnames:
+          - hermes.${SECRET_PUBLIC_DOMAIN}
+        annotations:
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
+          external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - identifier: app
+                port: 80
       app-private:
         enabled: true
         kind: HTTPRoute

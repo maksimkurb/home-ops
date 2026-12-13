@@ -265,6 +265,11 @@ identity_providers:
         rules:
           - policy: 'one_factor'
             subject: 'group:admins'
+      require_group_admins_two_factor:
+        default_policy: 'deny'
+        rules:
+          - policy: 'two_factor'
+            subject: 'group:admins'
       require_group_tailscale:
         default_policy: 'deny'
         rules:
@@ -350,7 +355,7 @@ identity_providers:
         require_pkce: true
         pkce_challenge_method: S256
         claims_policy: default
-        authorization_policy: require_group_admins
+        authorization_policy: require_group_admins_two_factor
         pre_configured_consent_duration: 1y
         scopes:
           - openid
@@ -358,6 +363,7 @@ identity_providers:
           - email
           - groups
         redirect_uris:
+          - https://hermes.${SECRET_PUBLIC_DOMAIN}/auth/callback
           - https://hermes.${SECRET_PRIVATE_DOMAIN}/auth/callback
         token_endpoint_auth_method: none
       - client_id: homarr
