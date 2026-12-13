@@ -11,6 +11,8 @@ data:
   ALLOW_NOSSL: "true"
   #  CLONE_USE_WALE_RESTORE: "true"
   BACKUP_SCHEDULE: "30 0 * * * *"
+  # Do not edit BACKUP_* here: the operator inlines these into the StatefulSet env and restarts the Postgres pod.
+  # BACKUP_SCHEDULE is invalid (6 fields), so Spilo installs no cron; backups run from walg-backup.yaml instead.
   BACKUP_NUM_TO_RETAIN: "14"
   WALG_DISABLE_S3_SSE: "true"
   WALE_DISABLE_S3_SSE: "true"

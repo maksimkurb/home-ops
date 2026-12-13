@@ -1,0 +1,95 @@
+---
+# WAL-G base backup + retention for homelab-pgsql, run from outside the pod.
+#
+# Spilo installs its own backup cron from BACKUP_SCHEDULE, but zalando-env has had an invalid
+# 6-field schedule ("errors in crontab file, can't install"), so no scheduled backup ever ran
+# and retention never pruned anything. Fixing zalando-env is not an option for now: the operator
+# inlines its values into the StatefulSet env and rolls the Postgres pod on the next resync.
+# This CronJob execs the same script Spilo would run, so it needs no change to the pod spec.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: walg-backup
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: walg-backup
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    resourceNames: [homelab-pgsql-0]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [pods/exec]
+    resourceNames: [homelab-pgsql-0]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: walg-backup
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: walg-backup
+subjects:
+  - kind: ServiceAccount
+    name: walg-backup
+    namespace: database
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: walg-backup-homelab-pgsql
+spec:
+  # logical-backup-homelab-pgsql runs at 00:30; keep the two away from each other
+  schedule: "30 1 * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 7200
+      template:
+        spec:
+          serviceAccountName: walg-backup
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: backup
+              image: registry.k8s.io/kubectl:v1.36.4@sha256:b8d523e7b8cdc5e3caa0f8891ee9f504abf137dec786e6e0ddd33e4f272c2f13
+              args:
+                - exec
+                - homelab-pgsql-0
+                - -n
+                - database
+                - -c
+                - postgres
+                - --
+                - envdir
+                - /run/etc/wal-e.d/env
+                # envdir carries BACKUP_NUM_TO_RETAIN=14 from zalando-env; the script keeps at least this
+                # many backups and none younger than this many days, so with one backup a day it is a
+                # week of point-in-time recovery
+                - env
+                - BACKUP_NUM_TO_RETAIN=5
+                - /scripts/postgres_backup.sh
+                - /home/postgres/pgdata/pgroot/data
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 128Mi

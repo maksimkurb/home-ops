@@ -10,5 +10,6 @@ resources:
   - zalando-env.yaml
   - external-secret.yaml
   - postgres-cluster.yaml
+  - walg-backup.yaml
   - grafana-datasource.external-secret.yaml
   # - lb.yaml
