@@ -59,30 +59,25 @@ spec:
         iptables-nft -w -t mangle -A OUTPUT -d "$net" -j RETURN; done;
         iptables-nft -w -t mangle -A OUTPUT -j DSCP --set-dscp ' + variables.dscp
   mutations:
-    - patchType: ApplyConfiguration
-      applyConfiguration:
+    # JSONPatch: ApplyConfiguration refuses to set atomic lists (command, capabilities)
+    - patchType: JSONPatch
+      jsonPatch:
         expression: >-
-          Object{
-            spec: Object.spec{
-              initContainers: [
-                Object.spec.initContainers{
-                  name: 'egress-dscp',
-                  image: 'registry.k8s.io/kube-proxy:v1.36.4@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603',
-                  command: ['/bin/sh', '-ec', variables.script],
-                  securityContext: Object.spec.initContainers.securityContext{
-                    runAsUser: 0,
-                    runAsNonRoot: false,
-                    allowPrivilegeEscalation: false,
-                    capabilities: Object.spec.initContainers.securityContext.capabilities{
-                      drop: ['ALL'],
-                      add: ['NET_ADMIN']
-                    }
-                  },
-                  resources: Object.spec.initContainers.resources{
-                    requests: {'cpu': '1m', 'memory': '8Mi'},
-                    limits: {'memory': '64Mi'}
-                  }
-                }
-              ]
-            }
-          }
+          object.spec.?initContainers.orValue([]).exists(c, c.name == 'egress-dscp') ? [] :
+          (has(object.spec.initContainers) ? [] :
+          [JSONPatch{op: 'add', path: '/spec/initContainers', value: dyn([])}]) +
+          [JSONPatch{op: 'add', path: '/spec/initContainers/0', value: dyn({
+          'name': dyn('egress-dscp'),
+          'image': dyn('registry.k8s.io/kube-proxy:v1.36.4@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603'),
+          'command': dyn(['/bin/sh', '-ec', variables.script]),
+          'securityContext': dyn({
+          'runAsUser': dyn(0),
+          'runAsNonRoot': dyn(false),
+          'allowPrivilegeEscalation': dyn(false),
+          'capabilities': dyn({'drop': ['ALL'], 'add': ['NET_ADMIN']})
+          }),
+          'resources': dyn({
+          'requests': dyn({'cpu': '1m', 'memory': '8Mi'}),
+          'limits': dyn({'memory': '64Mi'})
+          })
+          })}]
