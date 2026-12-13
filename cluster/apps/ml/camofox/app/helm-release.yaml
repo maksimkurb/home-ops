@@ -40,6 +40,10 @@ spec:
               TZ: ${TIMEZONE}
               CAMOFOX_PORT: "9377"
               CAMOFOX_CRASH_REPORT_ENABLED: "false"
+              # noVNC to watch the browser and solve CAPTCHAs by hand. No VNC password:
+              # only traefik reaches the port, and it requires a sign-in.
+              ENABLE_VNC: "1"
+              VNC_BIND: "0.0.0.0"
             securityContext:
               # the image keeps the browser under /root
               runAsUser: 0
@@ -92,6 +96,44 @@ spec:
         ports:
           http:
             port: 9377
+          vnc:
+            port: 6080
+    route:
+      vnc:
+        enabled: true
+        kind: HTTPRoute
+        parentRefs:
+          - name: private
+            sectionName: websecure-private
+            namespace: networking
+        hostnames:
+          - "camofox.${SECRET_PRIVATE_DOMAIN}"
+        rules:
+          # the web root is a file listing: open the viewer instead
+          - matches:
+              - path:
+                  type: Exact
+                  value: /
+            filters:
+              - type: RequestRedirect
+                requestRedirect:
+                  path:
+                    type: ReplaceFullPath
+                    replaceFullPath: /vnc.html
+                  statusCode: 302
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - identifier: main
+                port: 6080
+            filters:
+              - type: ExtensionRef
+                extensionRef:
+                  group: traefik.io
+                  kind: Middleware
+                  name: oidc-ai-user
     persistence:
       data:
         type: persistentVolumeClaim

@@ -303,6 +303,7 @@ identity_providers:
         scopes: [openid, profile, email, groups]
         redirect_uris:
           - https://alertmanager.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
+          - https://camofox.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://echo-server-auth.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://echo-server-auth.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://frigate.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback

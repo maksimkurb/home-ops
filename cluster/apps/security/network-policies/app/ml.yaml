@@ -68,6 +68,14 @@ spec:
       toPorts:
         - ports:
             - {port: "9377", protocol: TCP}
+    # noVNC viewer, behind the OIDC sign-in
+    - fromEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": networking
+            app.kubernetes.io/name: traefik
+      toPorts:
+        - ports:
+            - {port: "6080", protocol: TCP}
 ---
 # A browser driven by an agent that reads untrusted pages: public internet only.
 apiVersion: cilium.io/v2
