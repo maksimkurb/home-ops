@@ -308,6 +308,7 @@ identity_providers:
           - https://frigate.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://gatus.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://hass-config.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
+          - https://hermes.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://hubble.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://immich-convert.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://kopia.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
