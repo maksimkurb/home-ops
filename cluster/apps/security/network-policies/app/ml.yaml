@@ -49,3 +49,49 @@ spec:
             - {port: "53", protocol: TCP}
     # Anything outside the cluster, on any port
     - toEntities: [world]
+---
+# The API has no authentication.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: camofox-ingress
+  namespace: ml
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: camofox
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": ml
+            app.kubernetes.io/name: hermes
+      toPorts:
+        - ports:
+            - {port: "9377", protocol: TCP}
+---
+# A browser driven by an agent that reads untrusted pages: public internet only.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: camofox-egress
+  namespace: ml
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: camofox
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - {port: "53", protocol: UDP}
+            - {port: "53", protocol: TCP}
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+            - 169.254.0.0/16

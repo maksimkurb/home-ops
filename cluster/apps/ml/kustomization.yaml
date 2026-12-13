@@ -11,6 +11,7 @@ resources:
   - ./bifrost/ks.yaml
   - ./mcphub/ks.yaml
   - ./hermes/ks.yaml
+  - ./camofox/ks.yaml
   - ./mcp-victorialogs/ks.yaml
   - ./mcp-victoriametrics/ks.yaml
   - ./printguard/ks.yaml
