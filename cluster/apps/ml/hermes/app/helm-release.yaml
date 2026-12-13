@@ -79,6 +79,10 @@ spec:
                   name: ${APP}
               - secretRef:
                   name: hermes-services
+              # optional: Hermes starts even when an entry is still missing in Bitwarden
+              - secretRef:
+                  name: hermes-agent
+                  optional: true
             probes:
               liveness:
                 enabled: true
