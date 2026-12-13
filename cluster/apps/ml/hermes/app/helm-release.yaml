@@ -184,7 +184,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
             backendRefs:
               - identifier: app
                 port: 80
@@ -197,7 +197,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -215,7 +215,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -233,7 +233,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -251,7 +251,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
@@ -269,7 +269,7 @@ spec:
                 extensionRef:
                   group: traefik.io
                   kind: Middleware
-                  name: oidc-admins
+                  name: oidc-ai-user
               - type: URLRewrite
                 urlRewrite:
                   path:
