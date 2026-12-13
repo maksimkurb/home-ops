@@ -99,7 +99,47 @@ spec:
           vnc:
             port: 6080
     route:
-      vnc:
+      # full control of a browser with saved logins: Authelia's traefik client asks for two factors
+      vnc-public:
+        enabled: true
+        kind: HTTPRoute
+        parentRefs:
+          - name: public
+            sectionName: websecure-public
+            namespace: networking
+        hostnames:
+          - "camofox.${SECRET_PUBLIC_DOMAIN}"
+        annotations:
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
+          external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
+        rules:
+          # the web root is a file listing: open the viewer instead
+          - matches:
+              - path:
+                  type: Exact
+                  value: /
+            filters:
+              - type: RequestRedirect
+                requestRedirect:
+                  path:
+                    type: ReplaceFullPath
+                    replaceFullPath: /vnc.html
+                  statusCode: 302
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - identifier: main
+                port: 6080
+            filters:
+              - type: ExtensionRef
+                extensionRef:
+                  group: traefik.io
+                  kind: Middleware
+                  name: oidc-ai-user
+      vnc-private:
         enabled: true
         kind: HTTPRoute
         parentRefs:
