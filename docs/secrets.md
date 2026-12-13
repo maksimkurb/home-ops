@@ -187,7 +187,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` | coord | Hermes: пароль панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` |
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_SECRET` | auto | Hermes: секрет подписи сессий панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_SECRET` |
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_USERNAME` | config | Hermes: логин панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` |
-| `k8s/ml/hermes/KEEN_PBR_TKH2_TOKEN` | coord | Hermes: API-токен keen-pbr на router-tkh2 | ml/hermes `KEEN_PBR_TKH2_TOKEN` |
 | `k8s/ml/hermes/MATRIX_ACCESS_TOKEN` | external | Hermes: access token учётки Matrix | ml/hermes `MATRIX_ACCESS_TOKEN` |
 | `k8s/ml/hermes/MATRIX_ALLOWED_USERS` | config | Hermes: разрешённые пользователи Matrix | ml/hermes `MATRIX_ALLOWED_USERS` |
 | `k8s/ml/hermes/MATRIX_DEVICE_ID` | config | Hermes: ID устройства Matrix | ml/hermes `MATRIX_DEVICE_ID` |
