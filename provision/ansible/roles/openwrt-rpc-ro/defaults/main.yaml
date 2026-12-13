@@ -85,8 +85,10 @@ rpc_ro_views:
 # Views that take arguments. The ACL entry is a pattern ("<view> *"), so the script itself
 # validates them: test-routing <ip-or-domain> [--proto ..] [--src-addr ..] [--src-port ..]
 # [--dest-port ..] [--dscp ..], nothing else is passed to keen-pbr.
+# nslookup <host-name> [server-ipv4]: A records, from rpc_ro_dns_probe_servers without a server.
 rpc_ro_views_with_args:
   - test-routing
+  - nslookup
 rpc_ro_dns_probe_domain: youtube.com
 # A name that is not filtered anywhere: when the probe domain gets NXDOMAIN but this one works, the
 # resolver is fine and the path or the resolver is filtering that one name.

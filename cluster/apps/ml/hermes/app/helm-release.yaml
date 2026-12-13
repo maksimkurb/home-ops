@@ -27,7 +27,11 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    serviceAccount:
+      hermes: {}
     defaultPodOptions:
+      # read-only, see rbac.yaml
+      automountServiceAccountToken: true
       labels:
         access.home/sonarr: "true"
         access.home/radarr: "true"

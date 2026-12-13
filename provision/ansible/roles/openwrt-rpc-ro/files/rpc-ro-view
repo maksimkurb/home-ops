@@ -2,8 +2,8 @@
 """Managed by Ansible. Read-only diagnostic views for the rpc-ro ACL group.
 
 Called through rpcd "file exec" as `rpc-ro-view <view>`. The ACL pins the exact command
-line of every view. The only view that takes arguments is test-routing; its ACL entry is
-a pattern, so this script is what validates the arguments (see v_test_routing).
+line of every view. Only test-routing and nslookup take arguments; their ACL entries are
+patterns, so this script is what validates the arguments (see v_test_routing, v_nslookup).
 
 Safety rules for this file:
   * nothing is written anywhere, every external command is run as an argument list
@@ -574,6 +574,33 @@ def v_test_routing(args):
     return 0
 
 
+def v_nslookup(args):
+    """A records of one name. Asking the router's own resolver (127.0.0.1) also lets
+    dnsmasq put the addresses into the keen-pbr sets, as a LAN client's query would."""
+    usage = "usage: rpc-ro-view nslookup <host-name> [server-ipv4]"
+    name = args[0] if args else ""
+    try:
+        servers = [str(ipaddress.IPv4Address(args[1]))] if len(args) == 2 else CFG["dns_probe_servers"]
+    except ValueError:
+        servers = None
+    if len(args) not in (1, 2) or servers is None or _ip(name) or not HOSTNAME.match(name):
+        print("invalid arguments\n" + usage)
+        return 2
+    header("nslookup %s (A records)" % name)
+
+    def one(server):
+        rows = []
+        for proto, tcp in (("udp", False), ("tcp", True)):
+            r = dns_query(server, name, tcp=tcp)
+            addrs = " ".join(r["addrs"]) if r else ""
+            rows.append("%-15s %s  %s  %s" % (server, proto, _fmt_dns(r), addrs))
+        return "\n".join(rows)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(servers)) as pool:
+        print("\n".join(pool.map(one, servers)))
+    return 0
+
+
 def v_easytier():
     if not have("easytier-cli"):
         print("easytier-cli is not installed")
@@ -828,7 +855,7 @@ VIEWS = {
     "config-adguardhome": v_config_adguardhome, "config-keen-pbr": v_config_keen_pbr,
     "snapshot": v_snapshot,
 }
-ARG_VIEWS = {"test-routing": v_test_routing}
+ARG_VIEWS = {"test-routing": v_test_routing, "nslookup": v_nslookup}
 
 
 def on_alarm(signum, frame):
