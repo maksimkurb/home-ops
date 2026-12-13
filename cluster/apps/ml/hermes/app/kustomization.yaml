@@ -6,3 +6,4 @@ resources:
   - rbac.yaml
   - external-secret.yaml
   - services.external-secret.yaml
+  - agent.external-secret.yaml
