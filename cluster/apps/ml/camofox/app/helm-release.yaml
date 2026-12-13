@@ -38,7 +38,8 @@ spec:
               CAMOFOX_PORT: "9377"
               CAMOFOX_CRASH_REPORT_ENABLED: "false"
             securityContext:
-              runAsUser: 1000
+              # the image keeps the browser under /root
+              runAsUser: 0
               runAsGroup: 0
               allowPrivilegeEscalation: false
               capabilities:
@@ -95,7 +96,7 @@ spec:
         size: 2Gi
         storageClass: local-path
         globalMounts:
-          - path: /home/camofox/.camofox
+          - path: /root/.camofox
       shm:
         type: emptyDir
         medium: Memory
