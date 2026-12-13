@@ -75,7 +75,7 @@ spec:
       - --entrypoints.web-private.http.redirections.entrypoint.to=:443
       - --entrypoints.web-private.http.redirections.entrypoint.scheme=https
       - --entrypoints.websecure-private.http.aliasheadersstrategy=reject
-      - --entrypoints.websecure-private.http.middlewares=networking_private-allowlist@kubernetescrd
+      - --entrypoints.websecure-private.http.middlewares=networking_private-allowlist@kubernetescrd,networking_compress@kubernetescrd
     log:
       level: INFO
     accessLog:
