@@ -97,6 +97,7 @@ spec:
           - path: /media
     defaultPodOptions:
       labels:
+        egress.home/dscp: "45" # internet traffic exits in Germany
         access.home/prowlarr: "true"
       annotations:
         reloader.stakater.com/auto: "true"

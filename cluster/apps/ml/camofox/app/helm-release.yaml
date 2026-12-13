@@ -24,6 +24,9 @@ spec:
     remediation:
       retries: 3
   values:
+    defaultPodOptions:
+      labels:
+        egress.home/dscp: "46" # internet traffic exits in KZ
     controllers:
       main:
         # browser profiles must never be written by two pods at once

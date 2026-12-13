@@ -72,6 +72,7 @@ spec:
         existingClaim: prowlarr-config-v1
     defaultPodOptions:
       labels:
+        egress.home/dscp: "45" # internet traffic exits in Germany
         access.home/sonarr: "true"
         access.home/radarr: "true"
       securityContext:

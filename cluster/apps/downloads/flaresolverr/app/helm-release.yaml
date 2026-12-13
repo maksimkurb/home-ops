@@ -32,6 +32,10 @@ spec:
           http:
             port: 80
             targetPort: 8191
+    defaultPodOptions:
+      labels:
+        # same exit as prowlarr: Cloudflare clearance cookies are bound to the IP
+        egress.home/dscp: "45"
     controllers:
       main:
         containers:
