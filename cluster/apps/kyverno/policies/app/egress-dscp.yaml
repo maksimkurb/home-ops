@@ -6,6 +6,9 @@
 #
 # USAGE: label the pod (template) with  egress.home/dscp: "46"
 #
+# TODO: replace with Cilium's own DSCP marking and drop the init container once it ships:
+#   https://github.com/cilium/cilium/issues/43150 (not available as of Cilium 1.20.2)
+#
 # An init container adds an iptables rule inside the pod's own network namespace. Private
 # destinations are never tagged, so cluster and LAN traffic keeps its normal route.
 #
