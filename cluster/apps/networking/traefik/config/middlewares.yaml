@@ -278,7 +278,7 @@ metadata:
 spec:
   compress:
     # in order of preference when the client accepts several
-    encodings: [zstd, br, gzip]
+    encodings: [br, zstd, gzip]
     includedContentTypes:
       - application/atom+xml
       - application/javascript
