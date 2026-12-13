@@ -1,0 +1,88 @@
+---
+# Tags a pod's internet-bound packets with a DSCP value, which the home router (keen-pbr) routes by:
+#   44 - always direct
+#   45 - Germany (KZ if Germany is down)
+#   46 - KZ
+#
+# USAGE: label the pod (template) with  egress.home/dscp: "46"
+#
+# An init container adds an iptables rule inside the pod's own network namespace. Private
+# destinations are never tagged, so cluster and LAN traffic keeps its normal route.
+#
+# Pitfalls:
+#  * Applies at Pod CREATE only: existing pods must be restarted.
+#  * failurePolicy is Ignore (forced for all Kyverno webhooks): a pod created while Kyverno is down
+#    starts untagged. Check for the "egress-dscp" init container.
+#  * Does nothing for hostNetwork pods (skipped), and traffic through a Cilium L7 proxy loses the tag.
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  name: egress-dscp
+  annotations:
+    policies.kyverno.io/title: Tag egress traffic with DSCP
+    policies.kyverno.io/category: Networking
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      Adds an init container that sets a DSCP value on internet-bound packets of pods
+      labelled egress.home/dscp, so the router can pick the exit for them.
+spec:
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  webhookConfiguration:
+    timeoutSeconds: 10
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+    objectSelector:
+      matchExpressions:
+        - key: egress.home/dscp
+          operator: In
+          values: ["44", "45", "46"]
+  matchConditions:
+    # in the host network namespace the rule would tag the whole node
+    - name: not-host-network
+      expression: >-
+        !object.spec.?hostNetwork.orValue(false)
+  variables:
+    - name: dscp
+      expression: >-
+        object.metadata.labels['egress.home/dscp']
+    - name: script
+      expression: >-
+        'for net in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 100.64.0.0/10 127.0.0.0/8 224.0.0.0/4; do
+        iptables-nft -w -t mangle -A OUTPUT -d "$net" -j RETURN; done;
+        iptables-nft -w -t mangle -A OUTPUT -j DSCP --set-dscp ' + variables.dscp
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          Object{
+            spec: Object.spec{
+              initContainers: [
+                Object.spec.initContainers{
+                  name: 'egress-dscp',
+                  image: 'registry.k8s.io/kube-proxy:v1.36.4@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603',
+                  command: ['/bin/sh', '-ec', variables.script],
+                  securityContext: Object.spec.initContainers.securityContext{
+                    runAsUser: 0,
+                    runAsNonRoot: false,
+                    allowPrivilegeEscalation: false,
+                    capabilities: Object.spec.initContainers.securityContext.capabilities{
+                      drop: ['ALL'],
+                      add: ['NET_ADMIN']
+                    }
+                  },
+                  resources: Object.spec.initContainers.resources{
+                    requests: {'cpu': '1m', 'memory': '8Mi'},
+                    limits: {'memory': '64Mi'}
+                  }
+                }
+              ]
+            }
+          }
