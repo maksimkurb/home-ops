@@ -6,5 +6,6 @@ resources:
   - shared.external-secret.yaml
   - matrixrtc-cors-middleware.yaml
   - synapse-auth-metadata-middleware.yaml
+  - rendezvous-no-compress.yaml
   - helm-release.yaml
   - mas-config.external-secret.yaml
