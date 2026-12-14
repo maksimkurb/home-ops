@@ -22,6 +22,15 @@ from wyoming.info import AsrModel, AsrProgram, Attribution, Describe, Info
 from wyoming.server import AsyncEventHandler, AsyncServer
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def latin_dominant(text: str) -> bool:
+    """True when the letters of text are mostly Latin: the Russian model
+    answers English speech with Latin gibberish (or none), so this routes
+    the utterance to the English model instead."""
+    latin = sum(1 for ch in text if ch.isascii() and ch.isalpha())
+    cyrillic = sum(1 for ch in text if "а" <= ch.lower() <= "я" or ch.lower() == "ё")
+    return latin >= 3 and latin > cyrillic
 _malloc_trim = ctypes.CDLL("libc.so.6").malloc_trim
 
 
@@ -32,10 +41,10 @@ def load_cached_model(name: str, cache_root: str, cache_key: str, revision: str 
     if path.is_dir():
         return onnx_asr.load_model(name, path, providers=providers)
 
-    resolver = create_asr_resolver(name)
+    resolver = create_asr_resolver(name, revision=revision)
     if not resolver.repo_id:
         raise ValueError("MODEL must be an onnx-asr model alias or Hugging Face repository")
-    files = list(resolver.model_type._get_model_files().values())
+    files = list(resolver.model_spec.file_patterns(None).values())
     patterns = ["README.md", "config.json", "config.yaml", *files]
     patterns += [file.removeprefix("**/") for file in files if file.startswith("**/")]
     patterns += [str(Path(file).with_suffix(".onnx?data")) for file in files if Path(file).suffix == ".onnx"]
@@ -50,12 +59,13 @@ def load_cached_model(name: str, cache_root: str, cache_key: str, revision: str 
 
 
 class GigaAMEventHandler(AsyncEventHandler):
-    def __init__(self, info: Info, args, model, longform_model, model_lock: asyncio.Lock, *handler_args, **kwargs):
+    def __init__(self, info: Info, args, model, longform_model, en_model, model_lock: asyncio.Lock, *handler_args, **kwargs):
         super().__init__(*handler_args, **kwargs)
         self.info_event = info.event()
         self.args = args
         self.model = model
         self.longform_model = longform_model
+        self.en_model = en_model
         self.model_lock = model_lock
         self.audio_buffer: bytearray | None = None
         self.audio_format: tuple[int, int, int] | None = None
@@ -169,11 +179,25 @@ class GigaAMEventHandler(AsyncEventHandler):
                             duration,
                             self.args.fr_batch_size,
                         )
-                        segments = await asyncio.to_thread(self.longform_model.recognize, wav_path)
+                        segments = await asyncio.to_thread(
+                            self.longform_model.recognize, wav_path, batch_size=self.args.fr_batch_size
+                        )
                         text = " ".join(segment.text for segment in segments)
                     else:
                         text = await asyncio.to_thread(self.model.recognize, wav_path)
 
+                if self.en_model is not None and latin_dominant(text):
+                    # The Russian model does not answer English speech in
+                    # English: rerun the same audio through the multilingual
+                    # model, forced to English, and keep its text.
+                    try:
+                        en_text = await asyncio.to_thread(self.en_model.recognize, wav_path, language="en")
+                    except Exception:
+                        _LOGGER.debug("English reroute failed", exc_info=True)
+                    else:
+                        if en_text.strip():
+                            _LOGGER.info("English reroute: %s", en_text)
+                            text = en_text
                 _LOGGER.info("Transcription: %s", text)
                 await self.write_event(Transcript(text=text).event())
                 # End the utterance explicitly: clients stop on
@@ -239,6 +263,11 @@ async def async_main() -> None:
         default=float(os.getenv("PARTIAL_MIN_SECONDS", "3")),
         help="Minimum buffered audio before the first partial decode",
     )
+    parser.add_argument(
+        "--model-en",
+        default=os.getenv("MODEL_EN", ""),
+        help="Optional English-capable model (e.g. gigaam-v4-e2e-ctc) for English speech; empty disables the reroute",
+    )
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
     if args.model == "multilingual_ctc":
@@ -253,8 +282,13 @@ async def async_main() -> None:
     model = load_cached_model(args.model, args.model_cache_dir, args.model_cache_key, args.model_revision, providers)
     if args.device == "cuda" and "CUDAExecutionProvider" not in model.asr._model.get_providers():
         raise RuntimeError("ONNX ASR model did not initialize on CUDA")
+    en_model = None
+    if args.model_en:
+        _LOGGER.info("Loading English model=%s", args.model_en)
+        en_model = load_cached_model(args.model_en, args.model_cache_dir, args.model_cache_key + "-en", args.model_revision, providers)
+        _LOGGER.info("English model providers=%s", en_model.asr._model.get_providers())
     vad = onnx_asr.load_vad("pyannote", args.vad_dir, providers=["CPUExecutionProvider"])
-    longform_model = model.with_vad(vad, batch_size=args.fr_batch_size)
+    longform_model = model.with_vad(vad)
     _malloc_trim(0)
 
     is_multilingual_ctc = args.model == "gigaam-multilingual-ctc"
@@ -296,7 +330,7 @@ async def async_main() -> None:
         args.longform_threshold_seconds,
         args.fr_batch_size,
     )
-    await server.run(partial(GigaAMEventHandler, info, args, model, longform_model, model_lock))
+    await server.run(partial(GigaAMEventHandler, info, args, model, longform_model, en_model, model_lock))
 
 
 def main() -> None:

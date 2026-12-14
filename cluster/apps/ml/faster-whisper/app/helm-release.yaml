@@ -61,6 +61,9 @@ spec:
               # E2E variant: same Russian GigaAM v3 CTC with punctuation and
               # text normalization; the multilingual variant has no punctuation.
               MODEL: gigaam-v3-e2e-ctc
+              # English reroute: GigaAM v4 e2e CTC (punctuation, RU+EN weights
+              # but only used for utterances the Russian model renders in Latin).
+              MODEL_EN: gigaam-v4-e2e-ctc
               DEVICE: cuda
               MODEL_DIR: /opt/models/gigaam
               MODEL_CACHE_DIR: /models
