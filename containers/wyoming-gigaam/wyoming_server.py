@@ -14,7 +14,7 @@ import onnx_asr
 import onnxruntime as ort
 from huggingface_hub import model_info, snapshot_download
 from onnx_asr.loader import create_asr_resolver
-from wyoming.asr import Transcribe, Transcript, TranscriptChunk
+from wyoming.asr import Transcribe, Transcript, TranscriptChunk, TranscriptStop
 from wyoming.audio import AudioChunk, AudioStop
 from wyoming.error import Error
 from wyoming.event import Event
@@ -104,10 +104,12 @@ class GigaAMEventHandler(AsyncEventHandler):
                 wav_file.writeframes(window)
             async with self.model_lock:
                 text = await asyncio.to_thread(self.model.recognize, wav_path)
-            delta = self._window_delta(self.prev_window_text, text)
-            self.prev_window_text = text
-            if delta:
-                await self.write_event(TranscriptChunk(text=delta).event())
+            # The latest window decode is the best guess so far for this
+            # utterance: clients replace their partial with it (a delta
+            # scheme duplicated words whenever the model corrected itself).
+            if text and text != self.prev_window_text:
+                self.prev_window_text = text
+                await self.write_event(TranscriptChunk(text=text).event())
         except asyncio.CancelledError:
             raise
         except Exception:
@@ -118,19 +120,6 @@ class GigaAMEventHandler(AsyncEventHandler):
                     os.unlink(wav_path)
                 except FileNotFoundError:
                     pass
-
-    @staticmethod
-    def _window_delta(previous: str, current: str) -> str:
-        """Words of `current` after the longest common word prefix with
-        `previous` — the append-only delta clients concatenate."""
-        prev_words = previous.split()
-        cur_words = current.split()
-        common = 0
-        for a, b in zip(prev_words, cur_words):
-            if a != b:
-                break
-            common += 1
-        return " ".join(cur_words[common:])
 
     async def handle_event(self, event: Event) -> bool:
         if AudioChunk.is_type(event.type):
@@ -187,6 +176,9 @@ class GigaAMEventHandler(AsyncEventHandler):
 
                 _LOGGER.info("Transcription: %s", text)
                 await self.write_event(Transcript(text=text).event())
+                # End the utterance explicitly: clients stop on
+                # transcript-stop instead of waiting for the socket to close.
+                await self.write_event(TranscriptStop().event())
             except Exception as err:
                 _LOGGER.exception("Transcription failed")
                 await self.write_event(Error(text=str(err), code="asr-error").event())
