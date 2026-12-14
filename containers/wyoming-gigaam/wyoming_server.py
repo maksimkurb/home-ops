@@ -14,7 +14,7 @@ import onnx_asr
 import onnxruntime as ort
 from huggingface_hub import model_info, snapshot_download
 from onnx_asr.loader import create_asr_resolver
-from wyoming.asr import Transcribe, Transcript
+from wyoming.asr import Transcribe, Transcript, TranscriptChunk
 from wyoming.audio import AudioChunk, AudioStop
 from wyoming.error import Error
 from wyoming.event import Event
@@ -59,6 +59,78 @@ class GigaAMEventHandler(AsyncEventHandler):
         self.model_lock = model_lock
         self.audio_buffer: bytearray | None = None
         self.audio_format: tuple[int, int, int] | None = None
+        # Streaming partials: while audio streams in, the trailing window
+        # is re-decoded every partial interval and the NEW words since the
+        # last window decode are emitted as TranscriptChunk deltas (the
+        # final Transcript at audio-stop stays authoritative/full).
+        self.partial_task: asyncio.Task | None = None
+        self.last_partial_audio_seconds = 0.0
+        self.prev_window_text = ""
+
+    def _buffer_seconds(self) -> float:
+        if self.audio_buffer is None or self.audio_format is None:
+            return 0.0
+        rate, width, channels = self.audio_format
+        per_second = rate * width * channels
+        return len(self.audio_buffer) / per_second if per_second else 0.0
+
+    def _maybe_schedule_partial(self) -> None:
+        if self.partial_task is not None and not self.partial_task.done():
+            return
+        seconds = self._buffer_seconds()
+        if seconds < self.args.partial_min_seconds:
+            return
+        if seconds - self.last_partial_audio_seconds < self.args.partial_interval_seconds:
+            return
+        if seconds > self.args.partial_window_seconds * 1.5:
+            # Long utterance: partials stop (the window no longer covers
+            # the start); the final decode still transcribes everything.
+            return
+        window = bytes(self.audio_buffer)
+        window_seconds = seconds
+        self.last_partial_audio_seconds = seconds
+        self.partial_task = asyncio.create_task(self._emit_partial(window, window_seconds))
+
+    async def _emit_partial(self, window: bytes, window_seconds: float) -> None:
+        rate, width, channels = self.audio_format or (16000, 2, 1)
+        wav_path = None
+        try:
+            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+                wav_path = tmp.name
+            with wave.open(wav_path, "wb") as wav_file:
+                wav_file.setnchannels(channels)
+                wav_file.setsampwidth(width)
+                wav_file.setframerate(rate)
+                wav_file.writeframes(window)
+            async with self.model_lock:
+                text = await asyncio.to_thread(self.model.recognize, wav_path)
+            delta = self._window_delta(self.prev_window_text, text)
+            self.prev_window_text = text
+            if delta:
+                await self.write_event(TranscriptChunk(text=delta).event())
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            _LOGGER.debug("Partial transcription failed", exc_info=True)
+        finally:
+            if wav_path:
+                try:
+                    os.unlink(wav_path)
+                except FileNotFoundError:
+                    pass
+
+    @staticmethod
+    def _window_delta(previous: str, current: str) -> str:
+        """Words of `current` after the longest common word prefix with
+        `previous` — the append-only delta clients concatenate."""
+        prev_words = previous.split()
+        cur_words = current.split()
+        common = 0
+        for a, b in zip(prev_words, cur_words):
+            if a != b:
+                break
+            common += 1
+        return " ".join(cur_words[common:])
 
     async def handle_event(self, event: Event) -> bool:
         if AudioChunk.is_type(event.type):
@@ -72,9 +144,12 @@ class GigaAMEventHandler(AsyncEventHandler):
                     f"Audio format changed within stream: {self.audio_format} -> {chunk_format}"
                 )
             self.audio_buffer.extend(chunk.audio)
+            self._maybe_schedule_partial()
             return True
 
         if AudioStop.is_type(event.type):
+            if self.partial_task is not None and not self.partial_task.done():
+                self.partial_task.cancel()
             if self.audio_buffer is None or self.audio_format is None:
                 _LOGGER.warning("Received AudioStop without audio")
                 await self.write_event(Transcript(text="").event())
@@ -154,6 +229,24 @@ async def async_main() -> None:
         type=float,
         default=float(os.getenv("LONGFORM_THRESHOLD_SECONDS", "25")),
     )
+    parser.add_argument(
+        "--partial-interval-seconds",
+        type=float,
+        default=float(os.getenv("PARTIAL_INTERVAL_SECONDS", "2")),
+        help="Audio seconds between windowed partial decodes while streaming",
+    )
+    parser.add_argument(
+        "--partial-window-seconds",
+        type=float,
+        default=float(os.getenv("PARTIAL_WINDOW_SECONDS", "20")),
+        help="Stop emitting partials once the buffered audio exceeds 1.5x this",
+    )
+    parser.add_argument(
+        "--partial-min-seconds",
+        type=float,
+        default=float(os.getenv("PARTIAL_MIN_SECONDS", "3")),
+        help="Minimum buffered audio before the first partial decode",
+    )
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
     if args.model == "multilingual_ctc":
@@ -173,9 +266,11 @@ async def async_main() -> None:
     _malloc_trim(0)
 
     is_multilingual_ctc = args.model == "gigaam-multilingual-ctc"
+    is_e2e_ctc = args.model.startswith("gigaam-v3-e2e")
+    is_salute = is_multilingual_ctc or is_e2e_ctc
     attribution = Attribution(
-        name="SaluteDevelopers" if is_multilingual_ctc else "onnx-asr",
-        url="https://github.com/salute-developers/GigaAM" if is_multilingual_ctc else "https://github.com/istupakov/onnx-asr",
+        name="SaluteDevelopers" if is_salute else "onnx-asr",
+        url="https://github.com/salute-developers/GigaAM" if is_salute else "https://github.com/istupakov/onnx-asr",
     )
     info = Info(
         asr=[
@@ -191,7 +286,9 @@ async def async_main() -> None:
                         description="GigaAM multilingual 220M CTC model" if is_multilingual_ctc else args.model,
                         attribution=attribution,
                         installed=True,
-                        languages=["ru", "en", "kk", "ky", "uz"] if is_multilingual_ctc else [],
+                        languages=["ru", "en", "kk", "ky", "uz"]
+                        if is_multilingual_ctc
+                        else (["ru"] if is_e2e_ctc else []),
                         version="1",
                     )
                 ],
