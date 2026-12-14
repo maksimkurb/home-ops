@@ -54,11 +54,13 @@ spec:
           app:
             image:
               repository: ghcr.io/maksimkurb/wyoming-gigaam
-              tag: "20260928171910@sha256:399ea99f07ff03c523d4793132c71309b578c3ca01d8b3b10580879eb71cbf43"
+              tag: "20261214182853@sha256:4082a09bc6e7c391384a4a7f57f49a771694cb269da6133af86a590b6dba98ea"
               pullPolicy: Always
             env:
               TZ: "${TIMEZONE}"
-              MODEL: gigaam-multilingual-ctc
+              # E2E variant: same Russian GigaAM v3 CTC with punctuation and
+              # text normalization; the multilingual variant has no punctuation.
+              MODEL: gigaam-v3-e2e-ctc
               DEVICE: cuda
               MODEL_DIR: /opt/models/gigaam
               MODEL_CACHE_DIR: /models
