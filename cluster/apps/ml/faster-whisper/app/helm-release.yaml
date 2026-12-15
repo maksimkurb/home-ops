@@ -71,6 +71,10 @@ spec:
               FR_BATCH_SIZE: "1"
               FR_NUM_WORKERS: "0"
               LONGFORM_THRESHOLD_SECONDS: "25"
+              # Live partial transcripts for the cublyverse voice dialog: first
+              # partial after 1 s of audio, then every 0.5 s (defaults 3 s / 2 s).
+              PARTIAL_MIN_SECONDS: "1"
+              PARTIAL_INTERVAL_SECONDS: "0.5"
               OMP_NUM_THREADS: "2"
               NVIDIA_VISIBLE_DEVICES: all
               NVIDIA_DRIVER_CAPABILITIES: compute,utility
