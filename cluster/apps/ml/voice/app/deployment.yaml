@@ -40,28 +40,47 @@ spec:
           image: ghcr.io/maksimkurb/wyoming-voice:20261216195017@sha256:7ed1749ca9041c54056b53af2785503949d5756770d5f39c41f7245009436f3c
           imagePullPolicy: Always
           env:
-            TZ: "${TIMEZONE}"
+            - name: TZ
+              value: "${TIMEZONE}"
             # GigaAM ASR (old faster-whisper service endpoint).
-            MODEL: gigaam-v3-e2e-ctc
-            MODEL_EN: gigaam-v4-e2e-ctc
-            DEVICE: cuda
-            MODEL_DIR: /opt/models/gigaam
-            MODEL_CACHE_DIR: /models
-            STT_URI: tcp://0.0.0.0:10300
-            FR_BATCH_SIZE: "1"
-            FR_NUM_WORKERS: "0"
-            LONGFORM_THRESHOLD_SECONDS: "25"
+            - name: MODEL
+              value: gigaam-v3-e2e-ctc
+            - name: MODEL_EN
+              value: gigaam-v4-e2e-ctc
+            - name: DEVICE
+              value: cuda
+            - name: MODEL_DIR
+              value: /opt/models/gigaam
+            - name: MODEL_CACHE_DIR
+              value: /models
+            - name: STT_URI
+              value: tcp://0.0.0.0:10300
+            - name: FR_BATCH_SIZE
+              value: "1"
+            - name: FR_NUM_WORKERS
+              value: "0"
+            - name: LONGFORM_THRESHOLD_SECONDS
+              value: "25"
             # Live partial transcripts for the cublyverse voice dialog.
-            PARTIAL_MIN_SECONDS: "1"
-            PARTIAL_INTERVAL_SECONDS: "0.5"
-            OMP_NUM_THREADS: "2"
+            - name: PARTIAL_MIN_SECONDS
+              value: "1"
+            - name: PARTIAL_INTERVAL_SECONDS
+              value: "0.5"
+            - name: OMP_NUM_THREADS
+              value: "2"
             # Silero TTS (old silero-tts service endpoint).
-            TTS_URI: tcp://0.0.0.0:10200
-            SAMPLE_RATE: "24000"
-            DEFAULT_SPEAKER: aidar
-            NUM_THREADS: "4"
-            NVIDIA_VISIBLE_DEVICES: all
-            NVIDIA_DRIVER_CAPABILITIES: compute,utility
+            - name: TTS_URI
+              value: tcp://0.0.0.0:10200
+            - name: SAMPLE_RATE
+              value: "24000"
+            - name: DEFAULT_SPEAKER
+              value: aidar
+            - name: NUM_THREADS
+              value: "4"
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: all
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: compute,utility
           ports:
             - name: wyoming-stt
               containerPort: 10300
