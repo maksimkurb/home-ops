@@ -44,15 +44,17 @@ spec:
               value: "${TIMEZONE}"
             # GigaAM ASR (old faster-whisper service endpoint).
             - name: MODEL
-              value: gigaam-v3-e2e-ctc
+              value: gigaam-multilingual-ctc
             - name: MODEL_EN
-              value: gigaam-v4-e2e-ctc
+              value: gigaam-multilingual-ctc
             - name: DEVICE
               value: cuda
             - name: MODEL_DIR
-              value: /opt/models/gigaam
+              value: /models/gigaam
             - name: MODEL_CACHE_DIR
               value: /models
+            - name: VAD_DIR
+              value: /models/vad
             - name: STT_URI
               value: tcp://0.0.0.0:10300
             - name: FR_BATCH_SIZE
@@ -77,6 +79,8 @@ spec:
               value: aidar
             - name: NUM_THREADS
               value: "4"
+            - name: MODEL_PATH
+              value: /models/silero.pt
             - name: NVIDIA_VISIBLE_DEVICES
               value: all
             - name: NVIDIA_DRIVER_CAPABILITIES

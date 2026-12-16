@@ -1,10 +1,9 @@
-# syntax=docker/dockerfile:1
 # Unified voice container: GigaAM STT (Wyoming 10300), Silero TTS (Wyoming 10200)
 # and the optional LiveKit Agents worker in the same image/container.
 # Build context is the repository `containers/` directory so existing source
 # trees are reused. Models are not baked: ensure_models.py downloads them to
 # the persistent /models volume at startup and reuses them.
-FROM nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04
+FROM mirror.gcr.io/nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04
 
 ARG SILERO_MODEL=v5_6_ru
 
@@ -15,13 +14,13 @@ ENV DEBIAN_FRONTEND=noninteractive \
     MODEL=gigaam-multilingual-ctc \
     DEVICE=cuda \
     MODEL_CACHE_DIR=/models \
-    VAD_DIR=/opt/models/vad \
+    VAD_DIR=/models/vad \
     STT_URI=tcp://0.0.0.0:10300 \
     TTS_URI=tcp://0.0.0.0:10200 \
     FR_BATCH_SIZE=1 \
     LONGFORM_THRESHOLD_SECONDS=25 \
     SILERO_MODEL=${SILERO_MODEL} \
-    MODEL_PATH=/opt/models/silero.pt \
+    MODEL_PATH=/models/silero.pt \
     SAMPLE_RATE=24000 \
     DEFAULT_SPEAKER=aidar \
     NUM_THREADS=4
