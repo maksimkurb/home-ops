@@ -44,13 +44,13 @@ spec:
               value: "${TIMEZONE}"
             # GigaAM ASR (old faster-whisper service endpoint).
             - name: MODEL
-              value: gigaam-multilingual-ctc
+              value: gigaam-v3-e2e-ctc
             - name: MODEL_EN
-              value: gigaam-multilingual-ctc
+              value: gigaam-v4-e2e-ctc
             - name: DEVICE
               value: cuda
             - name: MODEL_DIR
-              value: /models/gigaam
+              value: /opt/models/gigaam
             - name: MODEL_CACHE_DIR
               value: /models
             - name: VAD_DIR

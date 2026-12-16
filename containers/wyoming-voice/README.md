@@ -25,7 +25,7 @@ LiveKit WebRTC/data protocol through the official LiveKit servers/clients.
 - `STT_URI` (default `tcp://0.0.0.0:10300`) — GigaAM listen address
 - `TTS_URI` (default `tcp://0.0.0.0:10200`) — Silero listen address
 - all existing GigaAM variables (`MODEL`, `MODEL_EN`, `DEVICE`,
-  `MODEL_DIR` (default `/models/gigaam`), `MODEL_CACHE_DIR`, `MODEL_CACHE_KEY`, `MODEL_REVISION`,
+  `MODEL_DIR`, `MODEL_CACHE_DIR`, `MODEL_CACHE_KEY`, `MODEL_REVISION`,
   `VAD_DIR`, `FR_BATCH_SIZE`, `FR_NUM_WORKERS`,
   `LONGFORM_THRESHOLD_SECONDS`, `PARTIAL_MIN_SECONDS`,
   `PARTIAL_INTERVAL_SECONDS`, `OMP_NUM_THREADS`)
