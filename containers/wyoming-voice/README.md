@@ -14,8 +14,11 @@ share one image, one pod, one GPU request, and one persistent model volume.
 They are supervised by `voice_supervisor.py`: if either process exits, the
 other is stopped and Kubernetes restarts the pod.
 
-The image is also the home for the LiveKit worker process; it will use the
-same loaded models locally instead of adding another model container.
+The image also contains the optional LiveKit Agents worker
+(`livekit_worker.py`). It uses the local Wyoming servers over localhost as its
+STT/TTS, so no model is loaded twice and no extra model container is needed.
+It is enabled only when `LIVEKIT_URL` is set and joins rooms using the standard
+LiveKit WebRTC/data protocol through the official LiveKit servers/clients.
 
 ## Runtime environment
 
@@ -29,9 +32,25 @@ same loaded models locally instead of adding another model container.
 - all existing Silero variables (`SILERO_MODEL`, `MODEL_PATH`,
   `SAMPLE_RATE`, `DEFAULT_SPEAKER`, `NUM_THREADS`)
 
-The GigaAM ASR cache is expected on the `/models` volume (the existing
-`faster-whisper` PVC can be kept). The Silero model is baked into the image at
-build time.
+Model weights are not baked into the image. `ensure_models.py` runs at
+container start and downloads missing files atomically into the persistent
+`/models` volume (the existing `faster-whisper` PVC can be kept):
+GigaAM ONNX models and PyAnnote VAD (`VAD_DIR=/models/vad`) plus the Silero
+model (`MODEL_PATH=/models/silero.pt`). Subsequent restarts and image updates
+reuse those files from disk.
+
+LiveKit worker environment (optional):
+
+- `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` — LiveKit server
+  connection; when `LIVEKIT_URL` is empty the worker is not started.
+- `LIVEKIT_AGENT_NAME` (default `voice`), `LIVEKIT_WORKER_MODE` (default
+  `start`), `LIVEKIT_AGENT_INSTRUCTIONS` — optional worker settings.
+- `LIVEKIT_LLM_BASE_URL`, `LIVEKIT_LLM_API_KEY`, `LIVEKIT_LLM_MODEL` (default
+  `hermes-agent`) — OpenAI-compatible chat completions endpoint (Hermes by
+  default in the cluster).
+- `LIVEKIT_STT_URI` / `LIVEKIT_TTS_URI` default to
+  `tcp://127.0.0.1:10300` / `tcp://127.0.0.1:10200`; `LIVEKIT_STT_LANGUAGE`
+  (default `ru`), `LIVEKIT_TTS_VOICE` (default `aidar`).
 
 ## Build
 

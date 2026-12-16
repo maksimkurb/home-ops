@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Supervisor for the unified voice container.
 
-Runs the existing GigaAM STT and Silero TTS Wyoming servers as two child
-processes in one container. Keeping them as separate processes preserves the
-independence of the GPU ASR and CPU TTS workers while sharing the image, pod,
-GPU allocation, and persistent model cache. If either child dies, the other is
-stopped and the container exits non-zero so Kubernetes restarts the pod.
+Starts the GigaAM STT and Silero TTS Wyoming servers in one container, and the
+optional LiveKit Agents worker when LIVEKIT_URL is set. Keeping the model
+servers as child processes preserves GPU/CPU isolation while sharing one
+image, pod, GPU allocation, and persistent model cache. If a child dies, the
+others are stopped and the container exits non-zero so Kubernetes restarts it.
 """
 
 from __future__ import annotations
@@ -24,16 +24,27 @@ def child_env(uri_env: str, default_uri: str) -> dict[str, str]:
     return env
 
 
+def spawn(argv: list[str], env: dict[str, str] | None = None) -> subprocess.Popen:
+    return subprocess.Popen(argv, env=env, start_new_session=True)
+
+
 def terminate(procs: list[tuple[str, subprocess.Popen]]) -> None:
     for _, proc in procs:
-        if proc.poll() is None:
-            proc.terminate()
+        if proc.poll() is not None:
+            continue
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
     deadline = time.monotonic() + 10.0
     for _, proc in procs:
         while proc.poll() is None and time.monotonic() < deadline:
             time.sleep(0.1)
         if proc.poll() is None:
-            proc.kill()
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
     for _, proc in procs:
         try:
             proc.wait(timeout=2.0)
@@ -42,22 +53,39 @@ def terminate(procs: list[tuple[str, subprocess.Popen]]) -> None:
 
 
 def main() -> int:
+    prepared = subprocess.run([sys.executable, "/app/ensure_models.py"], check=False)
+    if prepared.returncode != 0:
+        print(
+            f"voice_supervisor: model preparation failed with code {prepared.returncode}",
+            flush=True,
+        )
+        return prepared.returncode or 1
+
     procs = [
         (
             "gigaam",
-            subprocess.Popen(
+            spawn(
                 [sys.executable, "/app/gigaam/wyoming_server.py"],
-                env=child_env("STT_URI", "tcp://0.0.0.0:10300"),
+                child_env("STT_URI", "tcp://0.0.0.0:10300"),
             ),
         ),
         (
             "silero",
-            subprocess.Popen(
+            spawn(
                 [sys.executable, "/app/silero/wyoming_server.py"],
-                env=child_env("TTS_URI", "tcp://0.0.0.0:10200"),
+                child_env("TTS_URI", "tcp://0.0.0.0:10200"),
             ),
         ),
     ]
+    if os.environ.get("LIVEKIT_URL", "").strip():
+        mode = os.environ.get("LIVEKIT_WORKER_MODE", "start")
+        procs.append(
+            (
+                "livekit",
+                spawn([sys.executable, "/app/livekit_worker.py", mode]),
+            )
+        )
+        print(f"voice_supervisor: livekit worker enabled ({mode})", flush=True)
 
     requested_shutdown = False
 
@@ -82,7 +110,10 @@ def main() -> int:
             if not stopping:
                 stopping = True
                 exit_code = code if code != 0 else 1
-                print(f"voice_supervisor: {name} exited with code {code}; stopping the container", flush=True)
+                print(
+                    f"voice_supervisor: {name} exited with code {code}; stopping the container",
+                    flush=True,
+                )
                 terminate(procs)
             elif code != 0 and not requested_shutdown:
                 exit_code = code

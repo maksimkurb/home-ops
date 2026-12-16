@@ -1,8 +1,9 @@
 # syntax=docker/dockerfile:1
 # Unified voice container: GigaAM STT (Wyoming 10300), Silero TTS (Wyoming 10200)
-# and room for additional transports (LiveKit worker) in the same image.
-# Build context is the repository `containers/` directory so both existing
-# source trees are reused without copying them.
+# and the optional LiveKit Agents worker in the same image/container.
+# Build context is the repository `containers/` directory so existing source
+# trees are reused. Models are not baked: ensure_models.py downloads them to
+# the persistent /models volume at startup and reuses them.
 FROM nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04
 
 ARG SILERO_MODEL=v5_6_ru
@@ -39,14 +40,10 @@ RUN apt-get -o Acquire::Retries=5 update \
       torch numpy scipy cmudict pymorphy3 pymorphy3-dicts-ru \
       --extra-index-url https://download.pytorch.org/whl/cpu
 
-COPY wyoming-gigaam/download_models.py /tmp/download_models.py
 COPY wyoming-gigaam/GIGAAM_LICENSE /usr/share/licenses/GigaAM/LICENSE
 COPY wyoming-gigaam/THIRD_PARTY_NOTICES.md /usr/share/doc/wyoming-voice/THIRD_PARTY_NOTICES-gigaam.md
 COPY wyoming-silero/SILERO_LICENSE /usr/share/licenses/Silero/LICENSE
 COPY wyoming-silero/THIRD_PARTY_NOTICES.md /usr/share/doc/wyoming-voice/THIRD_PARTY_NOTICES-silero.md
-
-RUN python /tmp/download_models.py && rm /tmp/download_models.py
-ADD https://models.silero.ai/models/tts/ru/${SILERO_MODEL}.pt /opt/models/silero.pt
 
 COPY wyoming-gigaam/wyoming_server.py /app/gigaam/wyoming_server.py
 COPY wyoming-silero/numbers_ru.py \
@@ -57,7 +54,18 @@ COPY wyoming-silero/numbers_ru.py \
 COPY wyoming-voice/voice_supervisor.py /app/voice_supervisor.py
 COPY wyoming-voice/healthcheck.py /app/healthcheck.py
 
-LABEL org.opencontainers.image.description="Unified GigaAM STT + Silero TTS Wyoming container"
+# LiveKit worker is added as the last application layer so rebuilding after a
+# worker-only change reuses the base, CUDA, PyTorch, ONNX and model servers
+# layers by digest. The Silero plugin reuses the installed onnxruntime-gpu
+# module, so its CPU onnxruntime dependency is deliberately not pulled in.
+COPY wyoming-voice/ensure_models.py /app/ensure_models.py
+COPY wyoming-voice/livekit_worker.py /app/livekit_worker.py
+RUN python -m pip install \
+      "livekit-agents==1.9.3" \
+      "livekit-plugins-openai==1.9.3" \
+    && python -m pip install --no-deps "livekit-plugins-silero==1.9.3"
+
+LABEL org.opencontainers.image.description="Unified GigaAM STT + Silero TTS Wyoming + LiveKit worker container"
 EXPOSE 10300 10200
 
 ENTRYPOINT ["python", "/app/voice_supervisor.py"]
