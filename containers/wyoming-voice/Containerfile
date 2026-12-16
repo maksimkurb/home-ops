@@ -1,0 +1,63 @@
+# syntax=docker/dockerfile:1
+# Unified voice container: GigaAM STT (Wyoming 10300), Silero TTS (Wyoming 10200)
+# and room for additional transports (LiveKit worker) in the same image.
+# Build context is the repository `containers/` directory so both existing
+# source trees are reused without copying them.
+FROM nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04
+
+ARG SILERO_MODEL=v5_6_ru
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PATH=/opt/venv/bin:$PATH \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    MODEL=gigaam-multilingual-ctc \
+    DEVICE=cuda \
+    MODEL_CACHE_DIR=/models \
+    VAD_DIR=/opt/models/vad \
+    STT_URI=tcp://0.0.0.0:10300 \
+    TTS_URI=tcp://0.0.0.0:10200 \
+    FR_BATCH_SIZE=1 \
+    LONGFORM_THRESHOLD_SECONDS=25 \
+    SILERO_MODEL=${SILERO_MODEL} \
+    MODEL_PATH=/opt/models/silero.pt \
+    SAMPLE_RATE=24000 \
+    DEFAULT_SPEAKER=aidar \
+    NUM_THREADS=4
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+      ca-certificates \
+      python3 \
+      python3.12-venv \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv /opt/venv \
+    && python -m pip install \
+      "onnx-asr[hub]==0.13.0" \
+      "onnxruntime-gpu==1.20.2" \
+      "wyoming==1.8.0" \
+      torch numpy scipy cmudict pymorphy3 pymorphy3-dicts-ru \
+      --extra-index-url https://download.pytorch.org/whl/cpu
+
+COPY wyoming-gigaam/download_models.py /tmp/download_models.py
+COPY wyoming-gigaam/GIGAAM_LICENSE /usr/share/licenses/GigaAM/LICENSE
+COPY wyoming-gigaam/THIRD_PARTY_NOTICES.md /usr/share/doc/wyoming-voice/THIRD_PARTY_NOTICES-gigaam.md
+COPY wyoming-silero/SILERO_LICENSE /usr/share/licenses/Silero/LICENSE
+COPY wyoming-silero/THIRD_PARTY_NOTICES.md /usr/share/doc/wyoming-voice/THIRD_PARTY_NOTICES-silero.md
+
+RUN python /tmp/download_models.py && rm /tmp/download_models.py
+ADD https://models.silero.ai/models/tts/ru/${SILERO_MODEL}.pt /opt/models/silero.pt
+
+COPY wyoming-gigaam/wyoming_server.py /app/gigaam/wyoming_server.py
+COPY wyoming-silero/numbers_ru.py \
+     wyoming-silero/text_prep.py \
+     wyoming-silero/stream_text.py \
+     wyoming-silero/wyoming_server.py \
+     /app/silero/
+COPY wyoming-voice/voice_supervisor.py /app/voice_supervisor.py
+COPY wyoming-voice/healthcheck.py /app/healthcheck.py
+
+LABEL org.opencontainers.image.description="Unified GigaAM STT + Silero TTS Wyoming container"
+EXPOSE 10300 10200
+
+ENTRYPOINT ["python", "/app/voice_supervisor.py"]
