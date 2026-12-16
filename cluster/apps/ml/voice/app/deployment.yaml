@@ -37,7 +37,7 @@ spec:
                       - "true"
       containers:
         - name: voice
-          image: ghcr.io/maksimkurb/wyoming-voice:20261216195017@sha256:7ed1749ca9041c54056b53af2785503949d5756770d5f39c41f7245009436f3c
+          image: ghcr.io/maksimkurb/wyoming-voice:20261216221025@sha256:319f0072f8d1befa09febb8d903a9f879834ad36db62fedb0bf3b683fa1e618f
           imagePullPolicy: Always
           env:
             - name: TZ
@@ -53,6 +53,8 @@ spec:
               value: /opt/models/gigaam
             - name: MODEL_CACHE_DIR
               value: /models
+            - name: VAD_DIR
+              value: /models/vad
             - name: STT_URI
               value: tcp://0.0.0.0:10300
             - name: FR_BATCH_SIZE
@@ -77,6 +79,8 @@ spec:
               value: aidar
             - name: NUM_THREADS
               value: "4"
+            - name: MODEL_PATH
+              value: /models/silero.pt
             - name: NVIDIA_VISIBLE_DEVICES
               value: all
             - name: NVIDIA_DRIVER_CAPABILITIES
