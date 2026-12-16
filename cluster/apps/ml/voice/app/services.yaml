@@ -1,0 +1,70 @@
+---
+# Existing endpoint of the old faster-whisper service (GigaAM STT).
+apiVersion: v1
+kind: Service
+metadata:
+  name: faster-whisper
+  namespace: ml
+  labels:
+    app.kubernetes.io/name: voice
+    app.kubernetes.io/instance: voice
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: voice
+    app.kubernetes.io/instance: voice
+  ports:
+    - name: wyoming
+      port: 10300
+      targetPort: wyoming-stt
+      protocol: TCP
+---
+# Existing endpoint of the old silero-tts service (same LoadBalancer IP and
+# private hostname, now backed by the unified pod).
+apiVersion: v1
+kind: Service
+metadata:
+  name: silero-tts
+  namespace: ml
+  labels:
+    app.kubernetes.io/name: voice
+    app.kubernetes.io/instance: voice
+  annotations:
+    lbipam.cilium.io/ips: "${SVC_SILERO_TTS_ADDR}"
+    coredns.io/hostname: silero-tts.${SECRET_PRIVATE_DOMAIN}
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Cluster
+  loadBalancerIP: "${SVC_SILERO_TTS_ADDR}"
+  selector:
+    app.kubernetes.io/name: voice
+    app.kubernetes.io/instance: voice
+  ports:
+    - name: wyoming
+      port: 10200
+      targetPort: wyoming-tts
+      protocol: TCP
+---
+# New combined service for consumers that want one name for both protocols.
+apiVersion: v1
+kind: Service
+metadata:
+  name: voice
+  namespace: ml
+  labels:
+    app.kubernetes.io/name: voice
+    app.kubernetes.io/instance: voice
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: voice
+    app.kubernetes.io/instance: voice
+  ports:
+    - name: wyoming-stt
+      port: 10300
+      targetPort: wyoming-stt
+      protocol: TCP
+    - name: wyoming-tts
+      port: 10200
+      targetPort: wyoming-tts
+      protocol: TCP
