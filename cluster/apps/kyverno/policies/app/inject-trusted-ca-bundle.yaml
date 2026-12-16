@@ -74,6 +74,7 @@ spec:
         'syncthing/syncthing', 'docker.io/pgsty/silo', 'ghcr.io/immich-app/immich-machine-learning',
         'oci.element.io/element-admin', 'oci.element.io/element-web',
         'docker.io/mumblevoip/mumble-server', 'ghcr.io/maksimkurb/wyoming-gigaam',
+        'ghcr.io/maksimkurb/wyoming-voice',
         'ghcr.io/ggml-org/llama.cpp', 'ghcr.io/victoriametrics/mcp-victorialogs',
         'ghcr.io/victoriametrics/mcp-victoriametrics', 'quay.io/kiwigrid/k8s-sidecar',
         'quay.io/prometheus/node-exporter', 'docker.io/authelia/authelia']
