@@ -3,7 +3,7 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &appname silero-tts
+  name: &appname voice
   namespace: flux-system
 spec:
   targetNamespace: ml
@@ -12,7 +12,7 @@ spec:
       app.kubernetes.io/name: *appname
   interval: 30m
   timeout: 5m
-  path: "./cluster/apps/ml/silero-tts/app"
+  path: "./cluster/apps/ml/voice/app"
   prune: true
   sourceRef:
     kind: GitRepository

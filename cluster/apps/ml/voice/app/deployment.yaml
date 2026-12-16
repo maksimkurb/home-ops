@@ -1,0 +1,113 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voice
+  namespace: ml
+  labels:
+    app.kubernetes.io/name: voice
+    app.kubernetes.io/instance: voice
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: voice
+      app.kubernetes.io/instance: voice
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: voice
+        app.kubernetes.io/instance: voice
+      annotations:
+        reloader.stakater.com/auto: "true"
+    spec:
+      runtimeClassName: nvidia
+      terminationGracePeriodSeconds: 20
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/custom-nvidia-gpu
+                    operator: In
+                    values:
+                      - "true"
+      containers:
+        - name: voice
+          image: ghcr.io/maksimkurb/wyoming-voice:20261216195017@sha256:7ed1749ca9041c54056b53af2785503949d5756770d5f39c41f7245009436f3c
+          imagePullPolicy: Always
+          env:
+            TZ: "${TIMEZONE}"
+            # GigaAM ASR (old faster-whisper service endpoint).
+            MODEL: gigaam-v3-e2e-ctc
+            MODEL_EN: gigaam-v4-e2e-ctc
+            DEVICE: cuda
+            MODEL_DIR: /opt/models/gigaam
+            MODEL_CACHE_DIR: /models
+            STT_URI: tcp://0.0.0.0:10300
+            FR_BATCH_SIZE: "1"
+            FR_NUM_WORKERS: "0"
+            LONGFORM_THRESHOLD_SECONDS: "25"
+            # Live partial transcripts for the cublyverse voice dialog.
+            PARTIAL_MIN_SECONDS: "1"
+            PARTIAL_INTERVAL_SECONDS: "0.5"
+            OMP_NUM_THREADS: "2"
+            # Silero TTS (old silero-tts service endpoint).
+            TTS_URI: tcp://0.0.0.0:10200
+            SAMPLE_RATE: "24000"
+            DEFAULT_SPEAKER: aidar
+            NUM_THREADS: "4"
+            NVIDIA_VISIBLE_DEVICES: all
+            NVIDIA_DRIVER_CAPABILITIES: compute,utility
+          ports:
+            - name: wyoming-stt
+              containerPort: 10300
+              protocol: TCP
+            - name: wyoming-tts
+              containerPort: 10200
+              protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - /app/healthcheck.py
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command:
+                - python
+                - /app/healthcheck.py
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3
+          startupProbe:
+            exec:
+              command:
+                - python
+                - /app/healthcheck.py
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+          resources:
+            requests:
+              cpu: 300m
+              memory: 768Mi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "4"
+              memory: 4Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: faster-whisper

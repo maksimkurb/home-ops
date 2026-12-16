@@ -5,8 +5,7 @@ resources:
   - namespace.yaml
   - postgres-reader.yaml
   - oidc.yaml
-  - ./faster-whisper/ks.yaml
-  - ./silero-tts/ks.yaml
+  - ./voice/ks.yaml
   - ./llama-cpp/ks.yaml
   - ./bifrost/ks.yaml
   - ./mcphub/ks.yaml
