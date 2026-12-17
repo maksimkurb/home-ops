@@ -49,6 +49,13 @@ STT_HANGOVER_FRAMES = 5  # 500 ms
 STT_MIN_SPEECH_FRAMES = 3  # 300 ms
 STT_MAX_SPEECH_FRAMES = 80  # 8 s, same cap as the Go segmenter
 
+# Keep the microphone gated while the assistant speaks and for a short tail
+# after the audio has left the SFU: browser/network buffers plus room reverb
+# otherwise feed the TTS answer back into STT as a new user turn.
+TTS_ECHO_TAIL_SECONDS = 1.0
+TTS_CANCEL_TAIL_SECONDS = 0.6
+TTS_PLAYOUT_TIMEOUT = 60.0
+
 VOICE_ERROR_TEXTS = {
     "voice_disabled": "Голос не настроен на сервере.",
     "stt_failed": "Не удалось распознать речь. Попробуйте ещё раз.",
@@ -362,6 +369,8 @@ class VoiceRoomSession:
         self.turn_active = False
         self.tts_gen = 0
         self.tts_task: asyncio.Task[Any] | None = None
+        self.tts_active = False
+        self.echo_gate_until = 0.0
         self.http_tasks: set[asyncio.Task[Any]] = set()
 
     def register_events(self) -> None:
@@ -508,6 +517,25 @@ class VoiceRoomSession:
 
     # ── audio input / segmentation / streaming STT ────────────────────────
 
+    def _mic_gated(self) -> bool:
+        return self.tts_active or time.monotonic() < self.echo_gate_until
+
+    def _discard_capture(self) -> None:
+        """Drops the current partial utterance and its in-flight STT task."""
+        task = self.seg_task
+        if task is not None and not task.done():
+            task.cancel()
+        self.seg_active = False
+        self.seg_speech = 0
+        self.seg_silence = 0
+        self.seg_frames = []
+        self.seg_queue = None
+        self.seg_task = None
+        self.seg_partial = ""
+        self.seg_last_partial = ""
+        self.utterance_seq += 1
+        self.active_utterance = self.utterance_seq
+
     async def _audio_pump(self, track: Any) -> None:
         stream = None
         try:
@@ -539,6 +567,10 @@ class VoiceRoomSession:
                     pass
 
     async def _handle_pcm_frame(self, pcm: bytes) -> None:
+        if self._mic_gated():
+            if self.seg_active or self.seg_task is not None or self.seg_queue is not None:
+                self._discard_capture()
+            return
         is_speech = frame_rms(pcm) >= STT_SPEECH_RMS
         if is_speech:
             if not self.seg_active:
@@ -852,6 +884,9 @@ class VoiceRoomSession:
             self._stop_tts_locked()
             self.tts_gen += 1
             gen = self.tts_gen
+            self.tts_active = True
+            self.echo_gate_until = 0.0
+            self._discard_capture()
             self.tts_task = asyncio.create_task(
                 self._speak_task(text, gen), name=f"tts-{gen}"
             )
@@ -861,7 +896,7 @@ class VoiceRoomSession:
         if source is None:
             return
         try:
-            await wyoming_synthesize_stream(
+            completed = await wyoming_synthesize_stream(
                 self.config.tts_uri,
                 text,
                 self.config.tts_voice,
@@ -870,13 +905,33 @@ class VoiceRoomSession:
                 gen,
                 lambda g: g == self.tts_gen and not self.stop_event.is_set(),
             )
+            if completed:
+                try:
+                    await asyncio.wait_for(
+                        source.wait_for_playout(), timeout=TTS_PLAYOUT_TIMEOUT
+                    )
+                except asyncio.TimeoutError:
+                    pass
             logger.info("tts finished chars=%d", len(text))
         except asyncio.CancelledError:
             raise
         except Exception as exc:
             logger.warning("tts failed: %s", exc)
+        finally:
+            async with self.state_lock:
+                if gen == self.tts_gen and self.tts_active:
+                    self.tts_active = False
+                    self.echo_gate_until = max(
+                        self.echo_gate_until, time.monotonic() + TTS_ECHO_TAIL_SECONDS
+                    )
 
     def _stop_tts_locked(self) -> None:
+        was_speaking = self.tts_active
+        self.tts_active = False
+        if was_speaking:
+            self.echo_gate_until = max(
+                self.echo_gate_until, time.monotonic() + TTS_CANCEL_TAIL_SECONDS
+            )
         self.tts_gen += 1
         task = self.tts_task
         self.tts_task = None

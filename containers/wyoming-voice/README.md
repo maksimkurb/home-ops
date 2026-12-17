@@ -20,10 +20,13 @@ room, publishes its microphone and receives the agent audio; transcripts,
 assistant text, reasoning, tool steps and proposal cards travel over LiveKit
 data channels on the same room. The worker uses the local Wyoming servers over
 localhost for streaming STT (with live partials) and TTS of the final answer
-only (never chain-of-thought or proposal JSON). Dialog turns and proposal
-resolution go to the Cublyverse backend internal bridge with the per-room
-dialog token from the LiveKit dispatch metadata. It is enabled only when
-`LIVEKIT_URL` is set.
+only (never chain-of-thought or proposal JSON). While TTS is synthesized and
+played out (plus a one-second tail after `wait_for_playout`) the worker gates
+the microphone/STT so room echo cannot turn the bot's own answer into a new
+user turn; browser capture also requests echoCancellation/noiseSuppression/
+autoGainControl. Dialog turns and proposal resolution go to the Cublyverse
+backend internal bridge with the per-room dialog token from the LiveKit
+dispatch metadata. It is enabled only when `LIVEKIT_URL` is set.
 
 ## Runtime environment
 
