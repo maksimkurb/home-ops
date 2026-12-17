@@ -364,12 +364,13 @@ class VoiceRoomSession:
         self.tts_task: asyncio.Task[Any] | None = None
         self.http_tasks: set[asyncio.Task[Any]] = set()
 
-    async def start(self) -> None:
-        import aiohttp
+    def register_events(self) -> None:
+        """Registers room handlers before ctx.connect().
 
-        self.http = aiohttp.ClientSession(
-            timeout=aiohttp.ClientTimeout(total=180, sock_connect=10)
-        )
+        Existing remote tracks subscribe asynchronously right after the room
+        connects; attaching handlers afterwards misses their track_subscribed
+        event and leaves the browser microphone silent.
+        """
         room = self.room
         room.on("track_subscribed", self._on_track_subscribed)
         room.on("track_unsubscribed", self._on_track_unsubscribed)
@@ -377,6 +378,14 @@ class VoiceRoomSession:
         room.on("participant_connected", self._on_participant_connected)
         room.on("participant_disconnected", self._on_participant_disconnected)
         room.on("disconnected", self._on_disconnected)
+
+    async def start(self) -> None:
+        import aiohttp
+
+        self.http = aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(total=180, sock_connect=10)
+        )
+        room = self.room
 
         # Publish the agent's audio track now so clients attach it when they
         # subscribe; the source stays silent until TTS is queued.
@@ -437,6 +446,11 @@ class VoiceRoomSession:
         if getattr(participant, "identity", "") == self.room.local_participant.identity:
             return
         if getattr(track, "kind", None) == rtc.TrackKind.KIND_AUDIO:
+            logger.info(
+                "audio track subscribed participant=%s track=%s",
+                getattr(participant, "identity", ""),
+                self._track_key(track),
+            )
             self._start_track_pump(track)
 
     def _on_track_unsubscribed(self, track: Any, publication: Any, participant: Any) -> None:
@@ -940,8 +954,9 @@ async def voice_session(ctx: Any) -> None:
         ctx.shutdown("missing dialog metadata")
         return
     config = load_voice_config()
-    await ctx.connect()
     session = VoiceRoomSession(ctx, config, metadata)
+    session.register_events()
+    await ctx.connect()
     await session.start()
     try:
         await session.stop_event.wait()
