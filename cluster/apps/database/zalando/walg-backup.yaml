@@ -64,7 +64,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: backup
-              image: registry.k8s.io/kubectl:v1.36.4@sha256:b8d523e7b8cdc5e3caa0f8891ee9f504abf137dec786e6e0ddd33e4f272c2f13
+              image: registry.k8s.io/kubectl:v1.38.0@sha256:7e9c684fa950b451d3e0a1a70f58ed5896873280819abdf83987bddbac65e9c5
               args:
                 - exec
                 - homelab-pgsql-0

@@ -42,7 +42,7 @@ spec:
           main:
             image:
               repository: ghcr.io/etkecc/ketesa
-              tag: v1.5.2@sha256:1b9c40be1dcc3c7a4913c5231fa06a08e38ac0ab547ccb3858ad004151e04b1c
+              tag: v1.5.3@sha256:d381757e9e3c2d931b25b1e8a4f4e888f85c300a29c3f47c0768969043dff0bd
             probes:
               liveness: &probe
                 enabled: true

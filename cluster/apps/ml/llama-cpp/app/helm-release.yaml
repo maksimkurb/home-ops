@@ -89,7 +89,7 @@ spec:
           download-model:
             image:
               repository: alpine
-              tag: "3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+              tag: "3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
             command:
               - /scripts/download-model.sh
             resources:
@@ -102,7 +102,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ggml-org/llama.cpp
-              tag: server-cuda-b13235@sha256:e36af9f4b2da432c19593c89b6f2dae927e031752a4adb4febc401a0631e0390
+              tag: server-cuda-b13409@sha256:bd2da299042a1d169a7ca237a2a87b99473ee18829c44900518c62cdcde19772
               pullPolicy: IfNotPresent
             env:
               HOME: /models/home
