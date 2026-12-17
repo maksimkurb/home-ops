@@ -325,8 +325,10 @@ async def voice_session(ctx: Any) -> None:
             ),
         ),
     )
+    # Pass an actual user turn: some OpenAI-compatible backends (Hermes food
+    # profile) reject a request containing only system instructions.
     await session.generate_reply(
-        instructions="Поприветствуй пользователя по-русски и коротко предложи помощь."
+        user_input="Поприветствуй пользователя по-русски и коротко предложи помощь."
     )
 
 

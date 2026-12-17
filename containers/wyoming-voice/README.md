@@ -46,8 +46,8 @@ LiveKit worker environment (optional):
 - `LIVEKIT_AGENT_NAME` (default `voice`), `LIVEKIT_WORKER_MODE` (default
   `start`), `LIVEKIT_AGENT_INSTRUCTIONS` — optional worker settings.
 - `LIVEKIT_LLM_BASE_URL`, `LIVEKIT_LLM_API_KEY`, `LIVEKIT_LLM_MODEL` (default
-  `hermes-agent`) — OpenAI-compatible chat completions endpoint (Hermes by
-  default in the cluster).
+  `hermes-agent`) — OpenAI-compatible API base URL including `/v1` (for the
+  Hermes food profile: `http://hermes.ml.svc.cluster.local:8080/p/food/v1`).
 - `LIVEKIT_STT_URI` / `LIVEKIT_TTS_URI` default to
   `tcp://127.0.0.1:10300` / `tcp://127.0.0.1:10200`; `LIVEKIT_STT_LANGUAGE`
   (default `ru`), `LIVEKIT_TTS_VOICE` (default `aidar`).
