@@ -37,7 +37,7 @@ spec:
                       - "true"
       containers:
         - name: voice
-          image: ghcr.io/maksimkurb/wyoming-voice:20261217055352@sha256:c82c666bf3f568f8e8947d8dc64be6a386a55b4a6cd88fac4d82956dc9a55d37
+          image: ghcr.io/maksimkurb/wyoming-voice:20261217085350@sha256:7a785f048f5ff91f990e22a5d23ca831de181f48cb79a95a77a961fb3421a0fe
           imagePullPolicy: Always
           env:
             - name: TZ
