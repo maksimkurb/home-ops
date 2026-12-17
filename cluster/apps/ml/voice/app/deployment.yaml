@@ -100,15 +100,9 @@ spec:
                 secretKeyRef:
                   name: voice-secrets
                   key: LIVEKIT_API_SECRET
-            - name: LIVEKIT_LLM_BASE_URL
-              value: "http://hermes.ml.svc.cluster.local:8080/p/food/v1"
-            - name: LIVEKIT_LLM_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: voice-secrets
-                  key: LIVEKIT_LLM_API_KEY
-            - name: LIVEKIT_LLM_MODEL
-              value: "hermes-agent"
+            # Internal Cublyverse voice dialog bridge (turns, proposals).
+            - name: CUBLYVERSE_API_URL
+              value: "http://cublyverse.default.svc.cluster.local:8080"
           ports:
             - name: wyoming-stt
               containerPort: 10300

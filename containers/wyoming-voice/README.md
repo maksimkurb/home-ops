@@ -14,11 +14,16 @@ share one image, one pod, one GPU request, and one persistent model volume.
 They are supervised by `voice_supervisor.py`: if either process exits, the
 other is stopped and Kubernetes restarts the pod.
 
-The image also contains the optional LiveKit Agents worker
-(`livekit_worker.py`). It uses the local Wyoming servers over localhost as its
-STT/TTS, so no model is loaded twice and no extra model container is needed.
-It is enabled only when `LIVEKIT_URL` is set and joins rooms using the standard
-LiveKit WebRTC/data protocol through the official LiveKit servers/clients.
+The image also contains the LiveKit voice worker (`livekit_worker.py`). It is
+the only voice transport of the Cublyverse WebApp: the browser joins a LiveKit
+room, publishes its microphone and receives the agent audio; transcripts,
+assistant text, reasoning, tool steps and proposal cards travel over LiveKit
+data channels on the same room. The worker uses the local Wyoming servers over
+localhost for streaming STT (with live partials) and TTS of the final answer
+only (never chain-of-thought or proposal JSON). Dialog turns and proposal
+resolution go to the Cublyverse backend internal bridge with the per-room
+dialog token from the LiveKit dispatch metadata. It is enabled only when
+`LIVEKIT_URL` is set.
 
 ## Runtime environment
 
@@ -44,13 +49,15 @@ LiveKit worker environment (optional):
 - `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` — LiveKit server
   connection; when `LIVEKIT_URL` is empty the worker is not started.
 - `LIVEKIT_AGENT_NAME` (default `voice`), `LIVEKIT_WORKER_MODE` (default
-  `start`), `LIVEKIT_AGENT_INSTRUCTIONS` — optional worker settings.
-- `LIVEKIT_LLM_BASE_URL`, `LIVEKIT_LLM_API_KEY`, `LIVEKIT_LLM_MODEL` (default
-  `hermes-agent`) — OpenAI-compatible API base URL including `/v1` (for the
-  Hermes food profile: `http://hermes.ml.svc.cluster.local:8080/p/food/v1`).
+  `start`) — optional worker settings.
+- `CUBLYVERSE_API_URL` (default
+  `http://cublyverse.default.svc.cluster.local:8080`) — Cublyverse backend base
+  URL for `/internal/food/voice/{turn,resolve,close}`; authenticated with the
+  per-room `dialog_token` from the LiveKit dispatch metadata.
 - `LIVEKIT_STT_URI` / `LIVEKIT_TTS_URI` default to
   `tcp://127.0.0.1:10300` / `tcp://127.0.0.1:10200`; `LIVEKIT_STT_LANGUAGE`
-  (default `ru`), `LIVEKIT_TTS_VOICE` (default `aidar`).
+  (default `ru`), `LIVEKIT_TTS_VOICE` (default `aidar`),
+  `LIVEKIT_TTS_SAMPLE_RATE` (default `24000`, must match Silero `SAMPLE_RATE`).
 
 ## Build
 
