@@ -85,6 +85,30 @@ spec:
               value: all
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: compute,utility
+            # Optional LiveKit Agents worker. It is started by voice_supervisor.py
+            # only when LIVEKIT_URL is non-empty; the local Wyoming STT/TTS servers
+            # remain available to existing Home Assistant/Hermes clients either way.
+            - name: LIVEKIT_URL
+              value: "wss://livekit.${SECRET_PUBLIC_DOMAIN}"
+            - name: LIVEKIT_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: voice-secrets
+                  key: LIVEKIT_API_KEY
+            - name: LIVEKIT_API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: voice-secrets
+                  key: LIVEKIT_API_SECRET
+            - name: LIVEKIT_LLM_BASE_URL
+              value: "http://hermes.ml.svc.cluster.local:8080/p/food/v1"
+            - name: LIVEKIT_LLM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: voice-secrets
+                  key: LIVEKIT_LLM_API_KEY
+            - name: LIVEKIT_LLM_MODEL
+              value: "hermes-agent"
           ports:
             - name: wyoming-stt
               containerPort: 10300

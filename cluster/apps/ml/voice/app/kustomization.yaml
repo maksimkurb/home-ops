@@ -4,4 +4,5 @@ kind: Kustomization
 namespace: ml
 resources:
   - deployment.yaml
+  - external-secret.yaml
   - services.yaml

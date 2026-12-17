@@ -6,6 +6,7 @@ resources:
   - postgres-reader.yaml
   - oidc.yaml
   - ./voice/ks.yaml
+  - ./livekit/ks.yaml
   - ./llama-cpp/ks.yaml
   - ./bifrost/ks.yaml
   - ./mcphub/ks.yaml

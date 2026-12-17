@@ -26,6 +26,8 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `global/INGRESS_DEFAULT` | config | Цель DNS по умолчанию для публичных сервисов (не пароль, подставляется в манифесты Flux) | cluster-secrets `INGRESS_DEFAULT` |
 | `global/INGRESS_DIRECT` | config | Цель DNS для прямого входящего трафика (не пароль, подставляется в манифесты Flux) | cluster-secrets `INGRESS_DIRECT` |
 | `global/JELLYFIN_API_KEY` | external | API-ключ Jellyfin: Homepage и Hermes | cluster-secrets `SECRET_HOMEPAGE_JELLYFIN_API_KEY` |
+| `global/LIVEKIT_API_KEY` | coord | LiveKit: API-ключ SFU и голосового worker. Выпускается `livekit-server generate-keys` | — |
+| `global/LIVEKIT_API_SECRET` | coord | LiveKit: API-secret SFU и голосового worker. Выпускается `livekit-server generate-keys` | — |
 | `global/MCPHUB_OAUTH_CLIENT_SECRET` | coord | MCPHub: OIDC client secret в Authelia. Общий для приложения и Authelia | ml/mcphub `SECRET_MCPHUB_OAUTH_CLIENT_SECRET`, затем `k8s/ml/mcphub/SECRET_MCPHUB_OAUTH_CLIENT_SECRET` |
 | `global/PAPERLESS_OAUTH_CLIENT_SECRET` | coord | Paperless: OIDC client secret в Authelia. Общий для приложения и Authelia | default/paperless `SECRET_PAPERLESS_OAUTH_CLIENT_SECRET`, затем `k8s/default/paperless/SECRET_PAPERLESS_OAUTH_CLIENT_SECRET` |
 | `global/PLIK_OAUTH_CLIENT_SECRET` | coord | Plik: OIDC client secret в Authelia. Общий для приложения и Authelia | default/plik `SECRET_PLIK_OAUTH_CLIENT_SECRET`, затем `k8s/default/plik/SECRET_PLIK_OAUTH_CLIENT_SECRET` |
@@ -183,6 +185,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/ml/bifrost/BIFROST_API_KEY` | coord | Bifrost: API-ключ для клиентов шлюза | ml/bifrost `BIFROST_API_KEY` |
 | `k8s/ml/bifrost/LLAMA_PC_API_KEY` | coord | Bifrost: API-ключ llama-сервера на ПК | ml/bifrost `LLAMA_PC_API_KEY` |
 | `k8s/ml/hermes/API_SERVER_KEY` | coord | Hermes: ключ его API-сервера | ml/hermes `API_SERVER_KEY` |
+| `k8s/ml/hermes/API_SERVER_KEY_FOOD` | coord | Hermes: ключ API-сервера профиля food (Cublyverse и голосовой worker) | ml/hermes `API_SERVER_KEY_FOOD` |
 | `k8s/ml/hermes/GITHUB_TOKEN` | external | Hermes: fine-grained PAT GitHub для home-ops и cublyverse | ml/hermes `GITHUB_TOKEN` |
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` | coord | Hermes: пароль панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` |
 | `k8s/ml/hermes/HERMES_DASHBOARD_BASIC_AUTH_SECRET` | auto | Hermes: секрет подписи сессий панели | ml/hermes `HERMES_DASHBOARD_BASIC_AUTH_SECRET` |
