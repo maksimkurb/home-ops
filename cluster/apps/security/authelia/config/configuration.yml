@@ -365,6 +365,10 @@ identity_providers:
           - profile
           - email
           - groups
+          - offline_access
+        grant_types:
+          - authorization_code
+          - refresh_token
         redirect_uris:
           - https://hermes.${SECRET_PUBLIC_DOMAIN}/auth/callback
           - https://hermes.${SECRET_PRIVATE_DOMAIN}/auth/callback
