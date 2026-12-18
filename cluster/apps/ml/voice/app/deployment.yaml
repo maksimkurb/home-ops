@@ -42,11 +42,15 @@ spec:
           env:
             - name: TZ
               value: "${TIMEZONE}"
-            # GigaAM ASR (old faster-whisper service endpoint).
+            # GigaAM v4 ASR (old faster-whisper service endpoint): one
+            # checkpoint for Russian and English, no separate reroute model.
             - name: MODEL
-              value: gigaam-v3-e2e-ctc
-            - name: MODEL_EN
               value: gigaam-v4-e2e-ctc
+            # GigaAM-v4 was downloaded previously as the English reroute
+            # under the "default-en" cache key; reuse that cached weights
+            # directory instead of downloading a duplicate on first start.
+            - name: MODEL_CACHE_KEY
+              value: default-en
             - name: DEVICE
               value: cuda
             - name: MODEL_DIR
