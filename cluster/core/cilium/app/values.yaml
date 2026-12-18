@@ -54,3 +54,8 @@ prometheus:
   serviceMonitor:
     enabled: true
     trustCRDsExist: true
+ipMasqAgent:
+  enabled: true
+  config:
+    nonMasqueradeCIDRs:
+      - 10.5.0.0/22
