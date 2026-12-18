@@ -58,7 +58,9 @@ spec:
               HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ""
               HERMES_DASHBOARD_OIDC_ISSUER: https://auth.${SECRET_PUBLIC_DOMAIN}
               HERMES_DASHBOARD_OIDC_CLIENT_ID: hermes
-              HERMES_DASHBOARD_OIDC_SCOPES: openid profile email groups
+              # offline_access → Authelia issues a refresh token, so Hermes Mobile can refresh its
+              # native sign-in (without it /auth/native/refresh answers 400 refresh_token required)
+              HERMES_DASHBOARD_OIDC_SCOPES: openid profile email groups offline_access
               API_SERVER_ENABLED: "true"
               API_SERVER_HOST: 0.0.0.0
               OPENAI_BASE_URL: http://bifrost.ml.svc.cluster.local/v1
