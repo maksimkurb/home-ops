@@ -16,7 +16,7 @@ ${SECRET_PUBLIC_DOMAIN}:1053 {
     fallthrough
   }
 
-  forward . 192.168.40.1
+  forward . 10.199.199.199:54
   prometheus 0.0.0.0:9153
   loadbalance
 }
@@ -32,7 +32,7 @@ ${SECRET_PRIVATE_DOMAIN}:1053 {
     gatewayClasses traefik-private
   }
 
-  forward . 192.168.40.1
+  forward . 10.199.199.199:54
   prometheus 0.0.0.0:9153
   loadbalance
 }
