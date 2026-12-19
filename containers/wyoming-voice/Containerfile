@@ -3,7 +3,7 @@
 # Build context is the repository `containers/` directory so existing source
 # trees are reused. Models are not baked: ensure_models.py downloads them to
 # the persistent /models volume at startup and reuses them.
-FROM mirror.gcr.io/nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04
+FROM mirror.gcr.io/nvidia/cuda:13.5.0-cudnn-runtime-ubuntu24.04@sha256:0490edd1b0d88388497dfbe3762d0deab0ded3baf4828616636c17cbd44723e3
 
 ARG SILERO_MODEL=v5_6_ru
 
