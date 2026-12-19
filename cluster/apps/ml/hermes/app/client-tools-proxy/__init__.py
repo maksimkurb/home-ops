@@ -143,12 +143,14 @@ def _codex_adapter(raw_client, model):
     return _Adapter(raw_client, model)
 
 
-def _adapter_complete(runtime: dict, model: str, body: dict) -> dict:
+def _adapter_complete(runtime: dict, model: str, body: dict, headers: dict) -> dict:
     """Blocking: run one chat-completions-shaped request through Hermes's adapter. -> completion dict."""
     from agent.auxiliary_client import resolve_provider_client
     api_mode = runtime.get("api_mode")
     kwargs = {k: body[k] for k in _FORWARD_KEYS if k in body}
     kwargs["model"] = model
+    if headers:
+        kwargs["extra_headers"] = headers
     kwargs.setdefault("tools", body.get("tools") or None)
     provider = runtime.get("provider") or "auto"
     common = dict(explicit_base_url=runtime.get("base_url"), explicit_api_key=runtime.get("api_key"))
@@ -187,13 +189,13 @@ def _sse(obj) -> bytes:
     return b"data: " + json.dumps(obj, separators=(",", ":")).encode() + b"\n\n"
 
 
-async def _handle_adapter(request, runtime, model, body, stream):
+async def _handle_adapter(request, runtime, model, body, stream, headers):
     import asyncio, time, uuid
     from aiohttp import web
     if body.get("n", 1) != 1:
         return _error(400, "Only n=1 is supported for this provider")
     try:
-        done = await asyncio.wait_for(asyncio.to_thread(_adapter_complete, runtime, model, body),
+        done = await asyncio.wait_for(asyncio.to_thread(_adapter_complete, runtime, model, body, headers),
                                       timeout=float(_cfg["timeout_s"]))
     except asyncio.TimeoutError:
         return _error(504, "Upstream provider timed out", "server_error")
@@ -228,6 +230,26 @@ async def _handle_adapter(request, runtime, model, body, stream):
     return out
 
 
+def _affinity_headers(request, body: dict, runtime: dict) -> dict:
+    """Session-affinity headers some relays require (opencode.ai answers 400 MissingSessionID without
+    x-opencode-session). The key is the caller's own header when sent, else a hash of the first
+    messages, so the turns of one conversation share a backend (and its prompt cache)."""
+    import hashlib
+    key = (request.headers.get("x-opencode-session") or request.headers.get("x-session-id") or "").strip()
+    if not key:
+        head = json.dumps((body.get("messages") or [])[:2], sort_keys=True, default=str).encode()
+        key = "ctp-" + hashlib.sha256(head).hexdigest()[:24]
+    base_url = runtime.get("base_url") or ""
+    provider = runtime.get("provider")
+    try:
+        from agent.opencode_affinity import merge_session_affinity_headers
+        holder = merge_session_affinity_headers({}, provider, base_url, key)
+        headers = dict(holder.get("extra_headers") or {})
+    except Exception:  # helper moved: cover the one relay known to need it
+        headers = {"x-opencode-session": key} if "opencode.ai" in base_url else {}
+    return headers
+
+
 async def handle(request):
     from aiohttp import web
     import httpx
@@ -256,7 +278,7 @@ async def handle(request):
     api_key = runtime.get("api_key") or ""
     stream = _as_bool(body.get("stream"), False)
     if api_mode in ("anthropic_messages", "codex_responses"):
-        return await _handle_adapter(request, runtime, model, body, stream)
+        return await _handle_adapter(request, runtime, model, body, stream, _affinity_headers(request, body, runtime))
     if api_mode != "chat_completions":
         return _error(501, f"Provider uses api_mode={api_mode!r}, which this proxy does not support")
     if not base_url:
@@ -266,6 +288,7 @@ async def handle(request):
     headers = {"Content-Type": "application/json", "Accept": "text/event-stream" if stream else "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
+    headers.update(_affinity_headers(request, body, runtime))
     url = f"{base_url}/chat/completions"
     timeout = httpx.Timeout(float(_cfg["timeout_s"]), connect=15.0)
 
