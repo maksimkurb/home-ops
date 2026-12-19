@@ -49,7 +49,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `global/SECRET_ROUTER_OUTBOUND_IP` | config | Внешний IP роутера (не пароль, подставляется в манифесты Flux) | cluster-secrets `SECRET_ROUTER_OUTBOUND_IP` |
 | `global/SECRET_UNIBOT_DOMAIN` | config | Домен Unibot (OIDC-клиент вне кластера) (не пароль, подставляется в манифесты Flux) | cluster-secrets `SECRET_UNIBOT_DOMAIN` |
 | `global/SECRET_VPS_IPS` | config | Публичные IP VPS (не пароль, подставляется в манифесты Flux) | cluster-secrets `SECRET_VPS_IPS` |
-| `global/SEERR_API_KEY` | external | API-ключ Seerr: Homepage и Hermes | cluster-secrets `SECRET_HOMEPAGE_JELLYSEERR_API_KEY` |
+| `global/SEERR_API_KEY` | external | API-ключ Seerr: Homepage и Hermes (все профили) | cluster-secrets `SECRET_HOMEPAGE_JELLYSEERR_API_KEY` |
 | `global/SFTPGO_OAUTH_CLIENT_SECRET` | coord | SFTPGo: OIDC client secret в Authelia. Общий для приложения и Authelia | default/sftpgo `SECRET_SFTPGO_OAUTH_CLIENT_SECRET`, затем `k8s/default/sftpgo/SECRET_SFTPGO_OAUTH_CLIENT_SECRET` |
 | `global/SMTP_EMAIL` | config | Адрес отправителя SMTP (не пароль, подставляется в манифесты Flux) | cluster-secrets `SMTP_EMAIL` |
 | `global/SMTP_PASSWORD` | external | Пароль SMTP: Authelia, Firefly III, SFTPGo, Vaultwarden | cluster-secrets `SECRET_SMTP_PASSWORD` |
@@ -197,8 +197,8 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/ml/hermes/MATRIX_HOMESERVER` | config | Hermes: адрес homeserver Matrix | ml/hermes `MATRIX_HOMESERVER` |
 | `k8s/ml/hermes/MATRIX_RECOVERY_KEY` | data | Hermes: ключ восстановления E2EE Matrix | ml/hermes `MATRIX_RECOVERY_KEY` |
 | `k8s/ml/hermes/MATRIX_USER_ID` | config | Hermes: ID учётки Matrix | ml/hermes `MATRIX_USER_ID` |
-| `k8s/ml/hermes/OPENAI_API_KEY` | external | Hermes: ключ OpenAI-совместимого API | ml/hermes `OPENAI_API_KEY` |
-| `k8s/ml/hermes/OPENCODE_GO_API_KEY` | external | Hermes: ключ OpenCode Go | ml/hermes `OPENCODE_GO_API_KEY` |
+| `k8s/ml/hermes/GOOGLE_API_KEY` | external | Hermes: ключ Gemini API, общий для всех профилей | ml/hermes `hermes-managed-env` |
+| `k8s/ml/hermes/OPENCODE_GO_API_KEY` | external | Hermes: ключ OpenCode Go, общий для всех профилей | ml/hermes `OPENCODE_GO_API_KEY`, `hermes-managed-env` |
 | `k8s/ml/hermes/OPENWRT_RPC_PASSWORD` | coord | Hermes: пароль read-only RPC роутеров. Тот же, что `rpc_ro_password` в Ansible | ml/hermes `OPENWRT_RPC_PASSWORD` |
 | `k8s/ml/hermes/PLIK_TOKEN` | external | Hermes: токен загрузки в Plik | ml/hermes `PLIK_TOKEN` |
 | `k8s/ml/hermes/SSH_KEY_PASSWORD` | coord | Hermes: пароль его SSH-ключа (charlie, delta) | ml/hermes `SSH_KEY_PASSWORD` |

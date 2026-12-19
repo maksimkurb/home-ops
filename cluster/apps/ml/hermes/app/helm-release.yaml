@@ -63,7 +63,6 @@ spec:
               HERMES_DASHBOARD_OIDC_SCOPES: openid profile email groups offline_access
               API_SERVER_ENABLED: "true"
               API_SERVER_HOST: 0.0.0.0
-              OPENAI_BASE_URL: http://bifrost.ml.svc.cluster.local/v1
               CAMOFOX_URL: http://camofox.ml.svc.cluster.local:9377
               SEERR_URL: http://seerr.downloads.svc.cluster.local
               RADARR_URL: http://radarr.downloads.svc.cluster.local
@@ -125,6 +124,15 @@ spec:
         name: hermes-client-tools-proxy
         globalMounts:
           - path: /opt/data/plugins/client-tools-proxy
+            readOnly: true
+      # Provider keys shared by every profile: Hermes reads /etc/hermes/.env as a managed layer over each
+      # profile's own .env (hermes_cli/managed_scope.py). Add a shared key in managed-env.external-secret.yaml.
+      managed-env:
+        type: secret
+        name: hermes-managed-env
+        globalMounts:
+          - path: /etc/hermes/.env
+            subPath: .env
             readOnly: true
       data:
         type: persistentVolumeClaim
