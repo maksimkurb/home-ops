@@ -190,6 +190,9 @@ identity_providers:
       authorize_code: '3m'
       id_token: '1h'
       refresh_token: '90m'
+      custom:
+        long_session:
+          refresh_token: '90d'
     jwks:
       - key_id: 'default'
         algorithm: 'RS256'
@@ -352,7 +355,10 @@ identity_providers:
         userinfo_signed_response_alg: 'none'
         token_endpoint_auth_method: client_secret_post
       - client_id: hermes
-        consent_mode: implicit
+        # offline_access forces Authelia to ask for consent, implicit is ignored for it;
+        # pre-configured asks once ("remember" box) and then remembers for pre_configured_consent_duration
+        consent_mode: pre-configured
+        lifespan: long_session
         client_name: Hermes Agent
         public: true
         require_pkce: true
