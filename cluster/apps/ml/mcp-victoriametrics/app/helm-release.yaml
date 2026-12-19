@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/victoriametrics/mcp-victoriametrics
-              tag: v1.22.0@sha256:d304060eaf2e104e6c90e6b68c71a0cac668b7c6aa9fedaa5b35023eaabbaa99
+              tag: v1.23.0@sha256:b3a829204e7e3e900b8c10adff8d956598ecced54d13ceb5a109638c046348cc
             env:
               VM_INSTANCE_ENTRYPOINT: http://vmsingle-vm-k8s-stack.monitoring.svc.cluster.local:8428
               VM_INSTANCE_TYPE: single
