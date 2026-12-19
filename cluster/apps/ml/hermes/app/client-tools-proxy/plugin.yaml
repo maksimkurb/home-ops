@@ -1,0 +1,20 @@
+---
+name: client-tools-proxy
+label: Client tools proxy
+kind: standalone
+version: 0.1.0
+manifest_version: 2
+description: >
+  Adds POST /v1/proxy/chat/completions and GET /v1/proxy/capabilities to the Hermes API server (also under /p/<profile>/). It forwards the request body
+  (including OpenAI `tools`, `tool_choice` and role=tool history) unchanged to the provider Hermes
+  has resolved, and streams the reply back (chat_completions providers natively; Anthropic Messages and Codex Responses providers via Hermes's adapters, with buffered streaming), so clients keep their own tool calls. The Hermes agent
+  loop is bypassed. Needs a gateway restart to mount the route.
+author: local
+license: MIT
+config_schema:
+  provider: {type: str, default: "", description: "Hermes provider id to use (e.g. opencode-go). Empty: the provider from config.yaml (gateway restart needed)"}
+  default_model: {type: str, default: "", description: "Model sent upstream when the request's model is empty or an alias. Empty: Hermes's configured default model"}
+  model_aliases: {type: list, default: ["hermes-agent", "hermes"], description: "Request model names that mean 'use the default model'"}
+  allow_model_override: {type: bool, default: true, description: "Pass any other request model through to the provider; false always uses the default"}
+  timeout_s: {type: int, default: 600, description: "Upstream read timeout in seconds"}
+  max_body_bytes: {type: int, default: 8388608, description: "Largest request body accepted"}
