@@ -7,6 +7,7 @@ resources:
   - external-secret.yaml
   - services.external-secret.yaml
   - agent.external-secret.yaml
+  - managed-env.external-secret.yaml
 configMapGenerator:
   - name: hermes-client-tools-proxy
     files:
