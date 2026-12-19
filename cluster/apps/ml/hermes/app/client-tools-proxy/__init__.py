@@ -1,0 +1,341 @@
+"""client-tools-proxy: transparent OpenAI chat-completions proxy on the Hermes API server.
+
+Mounts one route next to the native ones. It authenticates with the API server's own key,
+asks Hermes which provider/credentials are active, and forwards the JSON body as-is
+(tools, tool_choice, tool_calls history, stream ...) to ``<base_url>/chat/completions``.
+The reply, including SSE streams and upstream errors, is passed back byte for byte.
+
+Depends only on the plugin API plus hermes_cli.config.load_config_readonly and
+hermes_cli.runtime_provider.resolve_runtime_with_fallback, imported lazily so a Hermes release that
+moves them fails the request (503), not the gateway.
+"""
+from __future__ import annotations
+
+import hmac
+import json
+import logging
+import os
+import re
+
+log = logging.getLogger("hermes.plugins.client-tools-proxy")
+
+CHAT_ROUTE = "/v1/proxy/chat/completions"
+CAPS_ROUTE = "/v1/proxy/capabilities"
+# Profile mirror: /p/<profile>/v1/proxy/... (same shape as the native API server routes).
+_PROFILE_PREFIX = re.compile(r"^/p/[A-Za-z0-9_-]+(?=/)")
+
+DEFAULTS = {
+    "default_model": "",
+    "provider": "",
+    "model_aliases": ["hermes-agent", "hermes"],
+    "allow_model_override": True,
+    "timeout_s": 600,
+    "max_body_bytes": 8 * 1024 * 1024,
+}
+_cfg: dict = dict(DEFAULTS)
+
+# Hop-by-hop / length headers must not be copied from the upstream response.
+_SKIP_RESP_HEADERS = {"content-length", "transfer-encoding", "connection", "content-encoding",
+                      "keep-alive", "server", "date"}
+
+
+def _as_bool(value, default):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        v = value.strip().lower()
+        if v in ("true", "1", "yes", "on"):
+            return True
+        if v in ("false", "0", "no", "off", ""):
+            return False
+    return default
+
+
+def _error(status: int, message: str, etype: str = "invalid_request_error"):
+    from aiohttp import web
+    return web.json_response({"error": {"message": message, "type": etype, "code": None}}, status=status)
+
+
+def _expected_key(request) -> str:
+    """The key for the URL-selected profile: the adapter's own resolver is profile-aware (the
+    gateway's prefix middleware has already scoped this request to /p/<profile>)."""
+    adapter = request.app.get("api_server_adapter")
+    resolver = getattr(adapter, "_expected_api_key", None)
+    if callable(resolver):
+        try:
+            return str(resolver() or "")
+        except Exception:
+            return ""  # fail closed
+    return str(getattr(adapter, "_api_key", "") or "")
+
+
+def _authorized(request) -> bool:
+    expected = _expected_key(request)
+    if not expected:
+        return False  # fail closed: never proxy paid provider credentials without a gateway key
+    header = request.headers.get("Authorization", "")
+    presented = header[7:].strip() if header.lower().startswith("bearer ") else ""
+    return bool(presented) and hmac.compare_digest(presented.encode(), expected.encode())
+
+
+def _config() -> dict:
+    from hermes_cli.config import load_config_readonly
+    return load_config_readonly() or {}
+
+
+def _default_model() -> str:
+    if _cfg["default_model"]:
+        return str(_cfg["default_model"])
+    cfg = _config().get("model", {})
+    if isinstance(cfg, dict):
+        cfg = cfg.get("default") or cfg.get("model")
+    if not isinstance(cfg, str) or not cfg.strip():
+        raise RuntimeError("no default model configured")
+    return cfg.strip()
+
+
+def _resolve(model: str):
+    """-> (runtime dict, model to send). Uses the documented hermes_cli resolver, including the
+    configured fallback chain when the primary provider's credentials are unavailable."""
+    from hermes_cli.runtime_provider import resolve_runtime_with_fallback
+    runtime, fallback = resolve_runtime_with_fallback(
+        _config(), requested=(_cfg["provider"] or None), target_model=model)
+    if fallback and fallback.get("model"):
+        model = fallback["model"]
+    return runtime, model
+
+
+def _pick_model(requested) -> str:
+    aliases = {str(a).lower() for a in (_cfg["model_aliases"] or [])}
+    if (not isinstance(requested, str) or not requested.strip()
+            or requested.strip().lower() in aliases or not _cfg["allow_model_override"]):
+        return _default_model()
+    return requested.strip()
+
+
+# ---- providers that do not speak chat/completions (anthropic_messages, codex_responses) -------------
+# Hermes already ships OpenAI-chat <-> provider adapters for its auxiliary calls; we reuse them through
+# agent.auxiliary_client (private, imported lazily). They are not streaming, so the finished reply is
+# replayed as SSE when the caller asked for stream=true.
+_FORWARD_KEYS = ("messages", "tools", "tool_choice", "temperature", "max_tokens", "max_completion_tokens",
+                 "response_format", "parallel_tool_calls")
+
+
+def _codex_adapter(raw_client, model):
+    """Codex Responses shim that also honours tool_choice / parallel_tool_calls (stock one drops them)."""
+    from agent.auxiliary_client import _CodexCompletionsAdapter
+
+    class _Adapter(_CodexCompletionsAdapter):
+        def _build_responses_kwargs(self, kwargs):
+            payload, model_name, timeout = super()._build_responses_kwargs(kwargs)
+            choice = kwargs.get("tool_choice")
+            if isinstance(choice, dict):
+                name = (choice.get("function") or {}).get("name")
+                aliases = payload.get("_wire_aliases", {}) or {}
+                name = next((a for a, orig in aliases.items() if orig == name), name)
+                choice = {"type": "function", "name": name}
+            if choice:
+                payload["tool_choice"] = choice
+            if "parallel_tool_calls" in kwargs:
+                payload["parallel_tool_calls"] = kwargs["parallel_tool_calls"]
+            return payload, model_name, timeout
+
+    return _Adapter(raw_client, model)
+
+
+def _adapter_complete(runtime: dict, model: str, body: dict) -> dict:
+    """Blocking: run one chat-completions-shaped request through Hermes's adapter. -> completion dict."""
+    from agent.auxiliary_client import resolve_provider_client
+    api_mode = runtime.get("api_mode")
+    kwargs = {k: body[k] for k in _FORWARD_KEYS if k in body}
+    kwargs["model"] = model
+    kwargs.setdefault("tools", body.get("tools") or None)
+    provider = runtime.get("provider") or "auto"
+    common = dict(explicit_base_url=runtime.get("base_url"), explicit_api_key=runtime.get("api_key"))
+    if api_mode == "codex_responses":
+        raw, _ = resolve_provider_client(provider, model, raw_codex=True, api_mode=api_mode, **common)
+        if raw is None:
+            raise RuntimeError("provider client unavailable")
+        try:
+            result = _codex_adapter(raw, model).create(**kwargs)
+        finally:
+            getattr(raw, "close", lambda: None)()
+    else:  # anthropic_messages
+        client, _ = resolve_provider_client(provider, model, api_mode=api_mode, **common)
+        if client is None:
+            raise RuntimeError("provider client unavailable")
+        try:
+            result = client.chat.completions.create(**kwargs)
+        finally:
+            getattr(client, "close", lambda: None)()
+    choice = result.choices[0]
+    message = {"role": "assistant", "content": choice.message.content}
+    calls = [{"id": tc.id, "type": "function",
+              "function": {"name": tc.function.name, "arguments": tc.function.arguments or "{}"}}
+             for tc in (choice.message.tool_calls or [])]
+    if calls:
+        message["tool_calls"] = calls
+    finish = "tool_calls" if calls else (choice.finish_reason or "stop")
+    u = result.usage
+    usage = {"prompt_tokens": getattr(u, "prompt_tokens", 0) or 0,
+             "completion_tokens": getattr(u, "completion_tokens", 0) or 0,
+             "total_tokens": getattr(u, "total_tokens", 0) or 0}
+    return {"message": message, "finish_reason": finish, "usage": usage}
+
+
+def _sse(obj) -> bytes:
+    return b"data: " + json.dumps(obj, separators=(",", ":")).encode() + b"\n\n"
+
+
+async def _handle_adapter(request, runtime, model, body, stream):
+    import asyncio, time, uuid
+    from aiohttp import web
+    if body.get("n", 1) != 1:
+        return _error(400, "Only n=1 is supported for this provider")
+    try:
+        done = await asyncio.wait_for(asyncio.to_thread(_adapter_complete, runtime, model, body),
+                                      timeout=float(_cfg["timeout_s"]))
+    except asyncio.TimeoutError:
+        return _error(504, "Upstream provider timed out", "server_error")
+    except Exception as exc:
+        log.warning("client-tools-proxy: %s call failed: %s", runtime.get("api_mode"), type(exc).__name__)
+        return _error(502, f"Upstream provider error ({type(exc).__name__})", "server_error")
+    env = {"id": f"chatcmpl-{uuid.uuid4().hex[:29]}", "created": int(time.time()), "model": model}
+    if not stream:
+        return web.json_response({**env, "object": "chat.completion", "usage": done["usage"],
+                                  "choices": [{"index": 0, "message": done["message"],
+                                               "finish_reason": done["finish_reason"]}]})
+    out = web.StreamResponse(status=200, headers={"Content-Type": "text/event-stream",
+                                                   "Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    await out.prepare(request)
+    chunk = {**env, "object": "chat.completion.chunk"}
+    msg = done["message"]
+    try:
+        async def emit(delta, finish=None):
+            await out.write(_sse({**chunk, "choices": [{"index": 0, "delta": delta, "finish_reason": finish}]}))
+        await emit({"role": "assistant"})
+        if msg.get("content"):
+            await emit({"content": msg["content"]})
+        for i, call in enumerate(msg.get("tool_calls", [])):
+            await emit({"tool_calls": [{"index": i, **call}]})
+        await emit({}, done["finish_reason"])
+        if (body.get("stream_options") or {}).get("include_usage"):
+            await out.write(_sse({**chunk, "choices": [], "usage": done["usage"]}))
+        await out.write(b"data: [DONE]\n\n")
+        await out.write_eof()
+    except ConnectionResetError:
+        pass
+    return out
+
+
+async def handle(request):
+    from aiohttp import web
+    import httpx
+
+    if not _authorized(request):
+        return _error(401, "Invalid or missing API key", "authentication_error")
+    try:
+        raw = await request.read()
+        if len(raw) > int(_cfg["max_body_bytes"]):
+            return _error(413, "Request body too large")
+        body = json.loads(raw)
+    except (ValueError, UnicodeDecodeError):
+        return _error(400, "Body must be valid JSON")
+    if not isinstance(body, dict) or not isinstance(body.get("messages"), list) or not body["messages"]:
+        return _error(400, "Missing or invalid 'messages' field")
+
+    try:
+        model = _pick_model(body.get("model"))
+        runtime, model = _resolve(model)
+    except Exception as exc:  # provider not configured, helper renamed by a Hermes release, ...
+        log.warning("client-tools-proxy: cannot resolve provider: %s", exc)
+        return _error(503, "Hermes could not resolve a provider for this request", "server_error")
+
+    api_mode = runtime.get("api_mode") or "chat_completions"
+    base_url = (runtime.get("base_url") or "").rstrip("/")
+    api_key = runtime.get("api_key") or ""
+    stream = _as_bool(body.get("stream"), False)
+    if api_mode in ("anthropic_messages", "codex_responses"):
+        return await _handle_adapter(request, runtime, model, body, stream)
+    if api_mode != "chat_completions":
+        return _error(501, f"Provider uses api_mode={api_mode!r}, which this proxy does not support")
+    if not base_url:
+        return _error(503, "Resolved provider has no base_url", "server_error")
+
+    body["model"] = model
+    headers = {"Content-Type": "application/json", "Accept": "text/event-stream" if stream else "application/json"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    url = f"{base_url}/chat/completions"
+    timeout = httpx.Timeout(float(_cfg["timeout_s"]), connect=15.0)
+
+    client = httpx.AsyncClient(timeout=timeout)
+    try:
+        req = client.build_request("POST", url, headers=headers, content=json.dumps(body).encode())
+        upstream = await client.send(req, stream=True)
+    except httpx.HTTPError as exc:
+        await client.aclose()
+        log.warning("client-tools-proxy: upstream request failed: %s", type(exc).__name__)
+        return _error(502, "Upstream provider unreachable", "server_error")
+
+    resp_headers = {k: v for k, v in upstream.headers.items() if k.lower() not in _SKIP_RESP_HEADERS}
+    try:
+        if not stream or upstream.status_code >= 400:
+            data = await upstream.aread()
+            return web.Response(body=data, status=upstream.status_code, headers=resp_headers)
+        out = web.StreamResponse(status=upstream.status_code, headers=resp_headers)
+        out.headers["Cache-Control"] = "no-cache"
+        out.headers["X-Accel-Buffering"] = "no"
+        await out.prepare(request)
+        try:
+            async for chunk in upstream.aiter_raw():
+                await out.write(chunk)
+            await out.write_eof()
+        except (ConnectionResetError, httpx.HTTPError):
+            pass  # caller went away or upstream broke mid-stream; nothing more to send
+        return out
+    finally:
+        await upstream.aclose()
+        await client.aclose()
+
+
+async def capabilities(request):
+    from aiohttp import web
+    if not _authorized(request):
+        return _error(401, "Invalid or missing API key", "authentication_error")
+    return web.json_response({
+        "object": "hermes.client_tools_proxy", "client_tools": True,
+        "chat_completions_path": CHAT_ROUTE, "api_modes": ["chat_completions", "anthropic_messages",
+                                                            "codex_responses"]})
+
+
+def _make_middleware():
+    from aiohttp import web
+
+    @web.middleware
+    async def client_tools_proxy_middleware(request, handler):
+        # Innermost middleware: by now the gateway's prefix middleware has scoped /p/<profile>/.
+        path = _PROFILE_PREFIX.sub("", request.path, count=1)
+        if path == CHAT_ROUTE and request.method == "POST":
+            return await handle(request)
+        if path == CAPS_ROUTE and request.method == "GET":
+            return await capabilities(request)
+        return await handler(request)
+    return client_tools_proxy_middleware
+
+
+def register(ctx) -> None:
+    for key, default in DEFAULTS.items():
+        _cfg[key] = ctx.get_config(key, default)
+    _cfg["allow_model_override"] = _as_bool(_cfg["allow_model_override"], True)
+
+    def _wire(native, adapter):
+        # A middleware, not a route: the gateway registers a /p/<profile>/{tail} catch-all that would
+        # shadow profile-prefixed plugin routes, while middlewares see every request.
+        try:
+            native.middlewares.append(_make_middleware())
+            log.info("client-tools-proxy active at %s (also under /p/<profile>)", CHAT_ROUTE)
+        except RuntimeError:
+            log.warning("client-tools-proxy: not mounted; restart the gateway to enable it")
+
+    ctx.register_platform_handler("api_server", _wire)

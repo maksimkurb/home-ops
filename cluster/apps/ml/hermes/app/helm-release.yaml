@@ -118,6 +118,14 @@ spec:
               limits:
                 memory: 4Gi
     persistence:
+      # Hermes plugin: OpenAI chat route that passes client tools through (/v1/proxy/...).
+      # Enable once with `hermes plugins enable client-tools-proxy` (plugins.enabled lives in config.yaml).
+      client-tools-proxy:
+        type: configMap
+        name: hermes-client-tools-proxy
+        globalMounts:
+          - path: /opt/data/plugins/client-tools-proxy
+            readOnly: true
       data:
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
