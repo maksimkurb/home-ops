@@ -292,7 +292,9 @@ async def async_main() -> None:
     _malloc_trim(0)
 
     is_multilingual_ctc = args.model == "gigaam-multilingual-ctc"
-    is_e2e_ctc = args.model.startswith("gigaam-v3-e2e")
+    is_e2e_ctc = args.model.startswith(("gigaam-v3-e2e", "gigaam-v4-e2e"))
+    # HA hides an STT engine that advertises no language; v4 covers both.
+    e2e_languages = ["ru", "en"] if args.model.startswith("gigaam-v4") else ["ru"]
     is_salute = is_multilingual_ctc or is_e2e_ctc
     attribution = Attribution(
         name="SaluteDevelopers" if is_salute else "onnx-asr",
@@ -314,7 +316,7 @@ async def async_main() -> None:
                         installed=True,
                         languages=["ru", "en", "kk", "ky", "uz"]
                         if is_multilingual_ctc
-                        else (["ru"] if is_e2e_ctc else []),
+                        else (e2e_languages if is_e2e_ctc else []),
                         version="1",
                     )
                 ],
