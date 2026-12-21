@@ -2,13 +2,15 @@
 name: client-tools-proxy
 label: Client tools proxy
 kind: standalone
-version: 0.1.0
+version: 0.2.0
 manifest_version: 2
 description: >
   Adds POST /v1/proxy/chat/completions and GET /v1/proxy/capabilities to the Hermes API server (also under /p/<profile>/). It forwards the request body
   (including OpenAI `tools`, `tool_choice` and role=tool history) unchanged to the provider Hermes
   has resolved, and streams the reply back (chat_completions providers natively; Anthropic Messages and Codex Responses providers via Hermes's adapters, with buffered streaming), so clients keep their own tool calls. The Hermes agent
-  loop is bypassed. Needs a gateway restart to mount the route.
+  loop is bypassed.
+  POST /v1/merged/chat/completions additionally offers the Hermes toolsets listed in the profile's
+  client_tools_merged config and runs those calls server-side. Needs a gateway restart to mount the route.
 author: local
 license: MIT
 config_schema:
