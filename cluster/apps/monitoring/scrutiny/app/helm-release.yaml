@@ -153,10 +153,12 @@ spec:
             main:
               - path: /opt/scrutiny/config
       database:
+        # InfluxDB fsyncs on every SMART upload; on the /tank HDD mirror it timed out
+        # whenever qBittorrent was writing. /postgres is the SSD ZFS pool next to homelab-pgsql.
         enabled: true
-        accessMode: ReadWriteOnce
-        size: 1Gi
-        storageClass: local-path
+        type: hostPath
+        hostPath: /postgres/scrutiny-influxdb
+        hostPathType: DirectoryOrCreate
         advancedMounts:
           web:
             influxdb:
