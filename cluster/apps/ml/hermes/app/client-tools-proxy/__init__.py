@@ -5,12 +5,18 @@ asks Hermes which provider/credentials are active, and forwards the JSON body as
 (tools, tool_choice, tool_calls history, stream ...) to ``<base_url>/chat/completions``.
 The reply, including SSE streams and upstream errors, is passed back byte for byte.
 
+A second route, /v1/merged/chat/completions, is opt-in per profile (``client_tools_merged`` in that
+profile's config.yaml). The model sees the client's tools AND the listed Hermes toolsets; Hermes tools
+run here, client tool calls go back to the caller as usual.
+
 Depends only on the plugin API plus hermes_cli.config.load_config_readonly and
 hermes_cli.runtime_provider.resolve_runtime_with_fallback, imported lazily so a Hermes release that
 moves them fails the request (503), not the gateway.
 """
 from __future__ import annotations
 
+import asyncio
+import collections
 import hmac
 import json
 import logging
@@ -21,6 +27,7 @@ log = logging.getLogger("hermes.plugins.client-tools-proxy")
 
 CHAT_ROUTE = "/v1/proxy/chat/completions"
 CAPS_ROUTE = "/v1/proxy/capabilities"
+MERGED_ROUTE = "/v1/merged/chat/completions"
 # Profile mirror: /p/<profile>/v1/proxy/... (same shape as the native API server routes).
 _PROFILE_PREFIX = re.compile(r"^/p/[A-Za-z0-9_-]+(?=/)")
 
@@ -190,8 +197,6 @@ def _sse(obj) -> bytes:
 
 
 async def _handle_adapter(request, runtime, model, body, stream, headers):
-    import asyncio, time, uuid
-    from aiohttp import web
     if body.get("n", 1) != 1:
         return _error(400, "Only n=1 is supported for this provider")
     try:
@@ -202,6 +207,13 @@ async def _handle_adapter(request, runtime, model, body, stream, headers):
     except Exception as exc:
         log.warning("client-tools-proxy: %s call failed: %s", runtime.get("api_mode"), type(exc).__name__)
         return _error(502, f"Upstream provider error ({type(exc).__name__})", "server_error")
+    return await _reply(request, model, done, stream, body)
+
+
+async def _reply(request, model: str, done: dict, stream: bool, body: dict):
+    """A finished turn as a chat.completion, or replayed as SSE."""
+    import time, uuid
+    from aiohttp import web
     env = {"id": f"chatcmpl-{uuid.uuid4().hex[:29]}", "created": int(time.time()), "model": model}
     if not stream:
         return web.json_response({**env, "object": "chat.completion", "usage": done["usage"],
@@ -218,7 +230,7 @@ async def _handle_adapter(request, runtime, model, body, stream, headers):
         await emit({"role": "assistant"})
         if msg.get("content"):
             await emit({"content": msg["content"]})
-        for i, call in enumerate(msg.get("tool_calls", [])):
+        for i, call in enumerate(msg.get("tool_calls") or []):
             await emit({"tool_calls": [{"index": i, **call}]})
         await emit({}, done["finish_reason"])
         if (body.get("stream_options") or {}).get("include_usage"):
@@ -250,21 +262,29 @@ def _affinity_headers(request, body: dict, runtime: dict) -> dict:
     return headers
 
 
+async def _read_body(request):
+    """Authenticate and parse. -> (body, None) or (None, error response)."""
+    if not _authorized(request):
+        return None, _error(401, "Invalid or missing API key", "authentication_error")
+    try:
+        raw = await request.read()
+        if len(raw) > int(_cfg["max_body_bytes"]):
+            return None, _error(413, "Request body too large")
+        body = json.loads(raw)
+    except (ValueError, UnicodeDecodeError):
+        return None, _error(400, "Body must be valid JSON")
+    if not isinstance(body, dict) or not isinstance(body.get("messages"), list) or not body["messages"]:
+        return None, _error(400, "Missing or invalid 'messages' field")
+    return body, None
+
+
 async def handle(request):
     from aiohttp import web
     import httpx
 
-    if not _authorized(request):
-        return _error(401, "Invalid or missing API key", "authentication_error")
-    try:
-        raw = await request.read()
-        if len(raw) > int(_cfg["max_body_bytes"]):
-            return _error(413, "Request body too large")
-        body = json.loads(raw)
-    except (ValueError, UnicodeDecodeError):
-        return _error(400, "Body must be valid JSON")
-    if not isinstance(body, dict) or not isinstance(body.get("messages"), list) or not body["messages"]:
-        return _error(400, "Missing or invalid 'messages' field")
+    body, error = await _read_body(request)
+    if error is not None:
+        return error
 
     try:
         model = _pick_model(body.get("model"))
@@ -322,6 +342,175 @@ async def handle(request):
         await client.aclose()
 
 
+# ---- merged mode: client tools + Hermes tools -------------------------------------------------------
+# The caller never sees the Hermes-side calls. When one model turn asks for both kinds, the Hermes
+# rounds are remembered here, keyed by the first client tool_call id, and spliced back into the history
+# when the caller returns with that call. Lost on restart, which only drops context, never validity.
+_hidden: "collections.OrderedDict[tuple, list]" = collections.OrderedDict()
+_HIDDEN_MAX = 256
+
+
+def _merged_settings() -> dict:
+    """The profile's ``client_tools_merged`` block; empty dict = merged route disabled for it."""
+    block = _config().get("client_tools_merged")
+    return block if isinstance(block, dict) and block.get("toolsets") else {}
+
+
+def _server_tools(settings: dict, client_tools: list) -> list:
+    from tools.schemas import get_tool_definitions
+    defs = get_tool_definitions([str(t) for t in settings["toolsets"]], quiet_mode=True,
+                                skip_tool_search_assembly=True)
+    taken = {(t.get("function") or {}).get("name") for t in client_tools}
+    return [d for d in defs if d["function"]["name"] not in taken]  # the client's tool wins
+
+
+def _add_instructions(messages: list, text: str) -> list:
+    if not text:
+        return messages
+    out = list(messages)
+    for i, msg in enumerate(out):
+        if msg.get("role") in ("system", "developer") and isinstance(msg.get("content"), str):
+            out[i] = {**msg, "content": msg["content"] + "\n\n" + text}
+            return out
+    return [{"role": "system", "content": text}] + out
+
+
+def _restore_hidden(scope: str, messages: list) -> list:
+    out = []
+    for msg in messages:
+        calls = msg.get("tool_calls") if msg.get("role") == "assistant" else None
+        if calls:
+            out.extend(_hidden.get((scope, calls[0].get("id")), []))
+        out.append(msg)
+    return out
+
+
+def _remember_hidden(scope: str, call_id: str, rounds: list) -> None:
+    _hidden[(scope, call_id)] = rounds
+    while len(_hidden) > _HIDDEN_MAX:
+        _hidden.popitem(last=False)
+
+
+async def _complete(client, request, runtime: dict, model: str, body: dict) -> dict:
+    """One non-streaming model turn -> {message, finish_reason, usage}."""
+    headers = _affinity_headers(request, body, runtime)
+    if (runtime.get("api_mode") or "chat_completions") in ("anthropic_messages", "codex_responses"):
+        return await asyncio.to_thread(_adapter_complete, runtime, model, body, headers)
+    headers["Content-Type"] = "application/json"
+    if runtime.get("api_key"):
+        headers["Authorization"] = f"Bearer {runtime['api_key']}"
+    url = f"{(runtime.get('base_url') or '').rstrip('/')}/chat/completions"
+    resp = await client.post(url, headers=headers, content=json.dumps(body).encode())
+    if resp.status_code >= 400:
+        raise _Upstream(resp.status_code, resp.content)
+    data = resp.json()
+    choice = data["choices"][0]
+    return {"message": choice["message"], "finish_reason": choice.get("finish_reason") or "stop",
+            "usage": data.get("usage") or {}}
+
+
+class _Upstream(Exception):
+    def __init__(self, status: int, body: bytes):
+        super().__init__(status)
+        self.status, self.body = status, body
+
+
+def _run_tool(call: dict, session: str, toolsets: list, names: list) -> str:
+    """Blocking. Runs one Hermes tool; failures become the tool result so the model can react."""
+    from tools.calls import handle_function_call
+    name = call["function"]["name"]
+    try:
+        args = json.loads(call["function"].get("arguments") or "{}")
+        if not isinstance(args, dict):
+            raise ValueError("arguments must be a JSON object")
+        return str(handle_function_call(name, args, task_id=session, tool_call_id=call.get("id"),
+                                        session_id=session, enabled_tools=names, enabled_toolsets=toolsets))
+    except Exception as exc:
+        log.warning("client-tools-proxy: tool %s failed: %s", name, type(exc).__name__)
+        return json.dumps({"error": f"{type(exc).__name__}: {exc}"})
+
+
+async def _merged_turns(request, runtime: dict, model: str, body: dict, settings: dict) -> dict:
+    import httpx
+    import uuid
+
+    scope = _expected_key(request)  # one namespace per profile
+    client_tools = list(body.get("tools") or [])
+    server = _server_tools(settings, client_tools)
+    names = [d["function"]["name"] for d in server]
+    toolsets = [str(t) for t in settings["toolsets"]]
+    messages = _restore_hidden(scope, _add_instructions(body["messages"], str(settings.get("instructions") or "")))
+    session = f"ctp-{uuid.uuid4().hex[:16]}"
+    base = {k: v for k, v in body.items() if k not in ("messages", "tools", "stream", "stream_options")}
+    base.update(model=model, stream=False)
+    hidden: list = []
+    usage: dict = {}
+    max_steps = int(settings.get("max_steps") or 6)
+
+    async with httpx.AsyncClient(timeout=httpx.Timeout(float(_cfg["timeout_s"]), connect=15.0)) as client:
+        for step in range(max_steps + 1):
+            turn = dict(base, messages=messages + hidden)
+            tools = client_tools + server
+            if tools:
+                turn["tools"] = tools
+            if step:
+                turn.pop("tool_choice", None)  # a forced choice applies to the first turn only
+            if step == max_steps and tools:
+                turn["tool_choice"] = "none"
+            done = await _complete(client, request, runtime, model, turn)
+            for key, value in done["usage"].items():
+                if isinstance(value, int):
+                    usage[key] = usage.get(key, 0) + value
+            message = done["message"]
+            calls = message.get("tool_calls") or []
+            own = [c for c in calls if c["function"]["name"] in names]
+            theirs = [c for c in calls if c["function"]["name"] not in names]
+            if not own or step == max_steps:
+                if theirs and hidden:
+                    _remember_hidden(scope, theirs[0].get("id"), hidden)
+                if own:  # step limit and the model ignored tool_choice=none
+                    message = {**message, "tool_calls": theirs or None}
+                return {**done, "message": message, "usage": usage}
+            results = await asyncio.gather(*(asyncio.to_thread(_run_tool, c, session, toolsets, names) for c in own))
+            hidden.append({**message, "tool_calls": own})
+            hidden.extend({"role": "tool", "tool_call_id": c.get("id"), "content": r}
+                          for c, r in zip(own, results))
+            if theirs:
+                _remember_hidden(scope, theirs[0].get("id"), hidden)
+                return {"message": {**message, "tool_calls": theirs}, "finish_reason": "tool_calls", "usage": usage}
+    raise RuntimeError("unreachable")
+
+
+async def handle_merged(request):
+    body, error = await _read_body(request)
+    if error is not None:
+        return error
+    settings = _merged_settings()
+    if not settings:
+        return _error(404, "Merged tools are not enabled for this profile", "not_found_error")
+    if body.get("n", 1) != 1:
+        return _error(400, "Only n=1 is supported")
+    try:
+        runtime, model = _resolve(_pick_model(body.get("model")))
+    except Exception as exc:
+        log.warning("client-tools-proxy: cannot resolve provider: %s", exc)
+        return _error(503, "Hermes could not resolve a provider for this request", "server_error")
+    try:
+        done = await asyncio.wait_for(_merged_turns(request, runtime, model, body, settings),
+                                      timeout=float(_cfg["timeout_s"]))
+    except asyncio.TimeoutError:
+        return _error(504, "Upstream provider timed out", "server_error")
+    except _Upstream as exc:
+        from aiohttp import web
+        return web.Response(body=exc.body, status=exc.status, content_type="application/json")
+    except Exception as exc:
+        log.warning("client-tools-proxy: merged call failed: %s: %s", type(exc).__name__, exc)
+        return _error(502, f"Merged call failed ({type(exc).__name__})", "server_error")
+    message = {k: v for k, v in done["message"].items() if v is not None}
+    done = {**done, "message": {"role": "assistant", "content": None, **message}}
+    return await _reply(request, model, done, _as_bool(body.get("stream"), False), body)
+
+
 async def capabilities(request):
     from aiohttp import web
     if not _authorized(request):
@@ -341,6 +530,8 @@ def _make_middleware():
         path = _PROFILE_PREFIX.sub("", request.path, count=1)
         if path == CHAT_ROUTE and request.method == "POST":
             return await handle(request)
+        if path == MERGED_ROUTE and request.method == "POST":
+            return await handle_merged(request)
         if path == CAPS_ROUTE and request.method == "GET":
             return await capabilities(request)
         return await handler(request)
