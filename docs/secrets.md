@@ -194,6 +194,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/ml/hermes/MATRIX_HOMESERVER` | config | Hermes: адрес homeserver Matrix | ml/hermes `MATRIX_HOMESERVER` |
 | `k8s/ml/hermes/MATRIX_RECOVERY_KEY` | data | Hermes: ключ восстановления E2EE Matrix | ml/hermes `MATRIX_RECOVERY_KEY` |
 | `k8s/ml/hermes/MATRIX_USER_ID` | config | Hermes: ID учётки Matrix | ml/hermes `MATRIX_USER_ID` |
+| `k8s/ml/hermes/HOLYARRS_MCP_KEY` | external | Hermes: AI-ключ HolyArrs для MCP (Settings → AI Apps → Make a key by hand) | ml/hermes `hermes-holyarrs` |
 | `k8s/ml/hermes/GOOGLE_API_KEY` | external | Hermes: ключ Gemini API, общий для всех профилей | ml/hermes `hermes-managed-env` |
 | `k8s/ml/hermes/OPENCODE_GO_API_KEY` | external | Hermes: ключ OpenCode Go, общий для всех профилей | ml/hermes `OPENCODE_GO_API_KEY`, `hermes-managed-env` |
 | `k8s/ml/hermes/OPENWRT_RPC_PASSWORD` | coord | Hermes: пароль read-only RPC роутеров. Тот же, что `rpc_ro_password` в Ansible | ml/hermes `OPENWRT_RPC_PASSWORD` |

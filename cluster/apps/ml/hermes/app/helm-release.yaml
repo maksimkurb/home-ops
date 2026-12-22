@@ -33,6 +33,7 @@ spec:
       # read-only, see rbac.yaml
       automountServiceAccountToken: true
       labels:
+        access.home/holyarrs: "true"
         access.home/sonarr: "true"
         access.home/radarr: "true"
         access.home/prowlarr: "true"
@@ -83,6 +84,9 @@ spec:
               # optional: Hermes starts even when an entry is still missing in Bitwarden
               - secretRef:
                   name: hermes-agent
+                  optional: true
+              - secretRef:
+                  name: hermes-holyarrs
                   optional: true
             probes:
               liveness:
