@@ -101,7 +101,7 @@ spec:
               tag: 1.4.12@sha256:fb4b750efd50dbe01359d6505f7106176d36dfb0c48535262869e1fd0355bc82
             env:
               TZ: ${TIMEZONE}
-              HOLYARRS_ALLOWED_HOSTS: "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}"
+              HOLYARRS_ALLOWED_HOSTS: "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN},{{ .Release.Name }}.downloads"
               HOLYARRS_TRUSTED_PROXIES: ${NETWORK_K8S_CLUSTER_CIDR}
               # Updates come from this repository, not from the app.
               HOLYARRS_UPDATES: "off"
