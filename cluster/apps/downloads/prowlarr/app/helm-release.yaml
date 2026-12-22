@@ -72,7 +72,7 @@ spec:
         existingClaim: prowlarr-config-v1
     defaultPodOptions:
       labels:
-        egress.home/dscp: "45" # internet traffic exits in Germany
+        egress.home/dscp: "46" # KZ exit: RuTracker Cloudflare challenge fails via Germany; prowlarr and flaresolverr must share one
         access.home/holyarrs: "true"
         access.home/sonarr: "true"
         access.home/radarr: "true"
