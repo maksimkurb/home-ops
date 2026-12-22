@@ -1,0 +1,24 @@
+---
+# Holds the keys of the indexers and download clients, so access is limited.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: holyarrs-access
+  labels:
+    policy.home/set: network-policies
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: holyarrs
+  ingress:
+    # Platform: reverse proxies and health checks
+    - fromEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": networking
+            app.kubernetes.io/name: traefik
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": monitoring
+            app.kubernetes.io/name: gatus
+      toPorts:
+        - ports:
+            - {port: "6262", protocol: TCP}

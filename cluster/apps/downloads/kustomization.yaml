@@ -6,6 +6,7 @@ resources:
   - namespace.yaml
   - oidc.yaml
   - flaresolverr/ks.yaml
+  - holyarrs/ks.yaml
   - seerr/ks.yaml
   - prowlarr/ks.yaml
   - qbittorrent/ks.yaml
