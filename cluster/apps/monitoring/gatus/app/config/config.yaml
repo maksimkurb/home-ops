@@ -515,32 +515,6 @@ endpoints:
       - type: ntfy
         send-on-resolved: true
 
-  - name: "Snapotter · сервис"
-    group: "Сервисы"
-    url: "http://snapotter-main.default:1349/api/v1/health"
-    interval: 1m
-    conditions:
-      - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 1000ms"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Snapotter · HTTP Route (публичный)"
-    group: "Сервисы"
-    url: "https://snapotter.${SECRET_PUBLIC_DOMAIN}/api/v1/health"
-    client:
-      ignore-redirect: true
-    interval: 1m
-    conditions:
-      - "[STATUS] >= 200"
-      - "[STATUS] < 500"
-      - "[STATUS] != 404"
-      - "[RESPONSE_TIME] < 5s"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
   - name: "Frappe · сервис"
     group: "Сервисы"
     url: "http://frappe-main.default:8080/api/method/ping"

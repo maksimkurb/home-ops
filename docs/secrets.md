@@ -53,7 +53,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `global/SFTPGO_OAUTH_CLIENT_SECRET` | coord | SFTPGo: OIDC client secret в Authelia. Общий для приложения и Authelia | default/sftpgo `SECRET_SFTPGO_OAUTH_CLIENT_SECRET`, затем `k8s/default/sftpgo/SECRET_SFTPGO_OAUTH_CLIENT_SECRET` |
 | `global/SMTP_EMAIL` | config | Адрес отправителя SMTP (не пароль, подставляется в манифесты Flux) | cluster-secrets `SMTP_EMAIL` |
 | `global/SMTP_PASSWORD` | external | Пароль SMTP: Authelia, Firefly III, SFTPGo, Vaultwarden | cluster-secrets `SECRET_SMTP_PASSWORD` |
-| `global/SNAPOTTER_OAUTH_CLIENT_SECRET` | coord | SnapOtter: OIDC client secret в Authelia. Общий для приложения и Authelia | default/snapotter-secret `SECRET_SNAPOTTER_OAUTH_CLIENT_SECRET`, затем `k8s/default/snapotter-secret/SECRET_SNAPOTTER_OAUTH_CLIENT_SECRET` |
 | `global/SONARR_API_KEY` | coord | API-ключ Sonarr. Задаётся самому Sonarr и используется Recyclarr, Homepage и Hermes | downloads/sonarr `SONARR__AUTH__APIKEY`, downloads/recyclarr `SONARR_APIKEY`, cluster-secrets `SECRET_HOMEPAGE_SONARR_API_KEY` |
 | `global/STIRLING_PDF_OAUTH_CLIENT_SECRET` | coord | Stirling PDF: OIDC client secret в Authelia. Общий для приложения и Authelia | default/stirling-pdf `SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET`, затем `k8s/default/stirling-pdf/SECRET_STIRLING_PDF_OAUTH_CLIENT_SECRET` |
 | `global/WALLOS_OAUTH_CLIENT_SECRET` | coord | Wallos: OIDC client secret в Authelia. Общий для приложения и Authelia | finances/wallos-secret `SECRET_WALLOS_OAUTH_CLIENT_SECRET`, затем `k8s/finances/wallos-secret/SECRET_WALLOS_OAUTH_CLIENT_SECRET` |
@@ -105,8 +104,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/default/sftpgo/SFTPGO_DEFAULT_ADMIN_USERNAME` | config | SFTPGo: логин администратора по умолчанию | default/sftpgo `SFTPGO_DEFAULT_ADMIN_USERNAME` |
 | `k8s/default/sftpgo/SFTPGO_HTTPD__SETUP__INSTALLATION_CODE` | auto | SFTPGo: код первоначальной настройки | default/sftpgo `SFTPGO_HTTPD__SETUP__INSTALLATION_CODE` |
 | `k8s/default/sftpgo/SFTPGO_HTTPD__SIGNING_PASSPHRASE` | auto | SFTPGo: ключ подписи веб-сессий | default/sftpgo `SFTPGO_HTTPD__SIGNING_PASSPHRASE` |
-| `k8s/default/snapotter/COOKIE_SECRET` | auto | SnapOtter: секрет cookie | cluster-secrets `SECRET_SNAPOTTER_COOKIE_SECRET` |
-| `k8s/default/snapotter/DEFAULT_PASSWORD` | coord | SnapOtter: начальный пароль admin | cluster-secrets `SECRET_SNAPOTTER_DEFAULT_PASSWORD` |
 | `k8s/default/stirling-pdf/SECRET_STIRLING_PDF_ADMIN_PASSWORD` | coord | Stirling PDF: пароль администратора | default/stirling-pdf `SECRET_STIRLING_PDF_ADMIN_PASSWORD` |
 | `k8s/envrouter/envrouter/SECRET_ENVROUTER_OAUTH_CLIENT_SECRET` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
 | `k8s/envrouter/envrouter/api-token` | dead | Приложение не развёрнуто (envrouter/envrouter) | `cluster/apps/envrouter/envrouter/app/secret.sops.yaml` |
