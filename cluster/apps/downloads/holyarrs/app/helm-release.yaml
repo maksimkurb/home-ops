@@ -108,6 +108,8 @@ spec:
               HOLYARRS_OIDC_GROUP_ROLES: admins=admin
               # auth.<domain> may resolve to a LAN address from inside the cluster
               HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK: "true"
+              # MCP server for AI apps (held back by default in this release)
+              HOLYARRS_FLAGS: ai_apps
               # Updates come from this repository, not from the app.
               HOLYARRS_UPDATES: "off"
               HOLYARRS_UPDATE_CHECK: "off"
