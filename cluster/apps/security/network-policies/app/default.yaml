@@ -86,27 +86,6 @@ spec:
         - ports:
             - {port: "6379", protocol: TCP}
 ---
-# Redis without a password.
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: snapotter-redis-ingress
-  namespace: default
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/instance: snapotter
-      app.kubernetes.io/controller: redis
-  ingress:
-    - fromEndpoints:
-        - matchLabels:
-            "k8s:io.kubernetes.pod.namespace": default
-            app.kubernetes.io/instance: snapotter
-            app.kubernetes.io/controller: main
-      toPorts:
-        - ports:
-            - {port: "6379", protocol: TCP}
----
 # Converts whatever it is sent.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy

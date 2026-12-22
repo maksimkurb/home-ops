@@ -74,7 +74,6 @@ spec:
     messaging.mas: []
     messaging.synapse: []
     default.plik: []
-    default.snapotter: []
     default.frappe: []
     ml.mcphub: []
     games.openquester: []
@@ -110,7 +109,6 @@ spec:
     mas: messaging.mas
     synapse: messaging.synapse
     plik: default.plik
-    snapotter: default.snapotter
     frappe: default.frappe
     mcphub: ml.mcphub
     openquester: games.openquester

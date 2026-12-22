@@ -15,7 +15,7 @@ EXCLUDED=" kube-system flux-system cilium-secrets kyverno "
 # Review manually (match against the images in cluster/apps):
 #   Rust (rustls + webpki-roots)  : docker.io/vaultwarden/server (check build features),
 #                                   ghcr.io/rustdesk/rustdesk-server, influxdb v3
-#   Bun-compiled / Electron       : none known; ghcr.io/snapotter-hq/snapotter, ghcr.io/homarr-labs/homarr,
+#   Bun-compiled / Electron       : none known; ghcr.io/homarr-labs/homarr,
 #                                   samanhappy/mcphub, ghcr.io/coder/code-server (Node: OK via NODE_OPTIONS,
 #                                   but check for Bun/bundled runtimes)
 #   Chromium/NSS own store        : ghcr.io/flaresolverr/flaresolverr, gotenberg (headless Chromium)
