@@ -98,7 +98,7 @@ spec:
           main:
             image:
               repository: ghcr.io/theduffman85/crowdsec-web-ui
-              tag: 2026.12.10@sha256:c5253a285ee6794f699d7a3620857c2462a2db4bddafbc1b19e0c7697bb85653
+              tag: 2026.12.11@sha256:bb3ef50904a113e350a9b918fecf355300f082309a848625ba55cd9c10377260
             env:
               CONFIG_INSTANCE_LAPI_URL: http://crowdsec-service.security.svc.cluster.local:8080
               CONFIG_INSTANCE_LAPI_AUTH_USERNAME:
