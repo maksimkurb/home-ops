@@ -73,6 +73,7 @@ spec:
     defaultPodOptions:
       labels:
         egress.home/dscp: "45" # internet traffic exits in Germany
+        access.home/holyarrs: "true"
         access.home/sonarr: "true"
         access.home/radarr: "true"
       securityContext:

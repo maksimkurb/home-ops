@@ -22,3 +22,12 @@ spec:
       toPorts:
         - ports:
             - {port: "6262", protocol: TCP}
+    # Any pod in any namespace that carries the access label
+    - fromEndpoints:
+        - matchLabels:
+            access.home/holyarrs: "true"
+          matchExpressions:
+            - {key: "k8s:io.kubernetes.pod.namespace", operator: Exists}
+      toPorts:
+        - ports:
+            - {port: "6262", protocol: TCP}
