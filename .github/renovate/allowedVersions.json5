@@ -1,6 +1,12 @@
 {
   "packageRules": [
     {
+      "description": "The GTX 1060 is Pascal, which CUDA 13 does not support",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["nvidia/cuda", "docker.io/nvidia/cuda", "mirror.gcr.io/nvidia/cuda"],
+      "allowedVersions": "<13"
+    },
+    {
       "description": "Paperless-ngx still calls the /forms/pdfengines routes removed in Gotenberg 9",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["docker.io/gotenberg/gotenberg", "gotenberg/gotenberg"],
