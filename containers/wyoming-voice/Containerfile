@@ -3,7 +3,12 @@
 # Build context is the repository `containers/` directory so existing source
 # trees are reused. Models are not baked: ensure_models.py downloads them to
 # the persistent /models volume at startup and reuses them.
-FROM mirror.gcr.io/nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04
+#
+# Plain Ubuntu plus NVIDIA's pip wheels for only the libraries that the ONNX
+# Runtime CUDA provider loads. The nvidia/cuda cudnn-runtime image also carries
+# NCCL, cuSOLVER, cuFile and the rest of the toolkit, which nothing here uses.
+# The driver libraries come from the NVIDIA container runtime.
+FROM mirror.gcr.io/library/ubuntu:24.04
 
 ARG SILERO_MODEL=v5_6_ru
 
@@ -11,6 +16,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility \
     MODEL=gigaam-multilingual-ctc \
     DEVICE=cuda \
     MODEL_CACHE_DIR=/models \
@@ -31,13 +38,33 @@ RUN apt-get -o Acquire::Retries=5 update \
       python3 \
       python3.12-venv \
     && rm -rf /var/lib/apt/lists/* \
-    && python3 -m venv /opt/venv \
-    && python -m pip install \
+    && python3 -m venv /opt/venv
+
+# CUDA 12 only: the GPU is Pascal, which CUDA 13 does not support. The versions
+# are those of nvidia/cuda:12.9.2-cudnn-runtime; upgrade them as one set and
+# test on the GPU. --no-deps keeps pip from floating any of them.
+RUN python -m pip install --no-deps \
+      "nvidia-cuda-runtime-cu12==12.9.79" \
+      "nvidia-cuda-nvrtc-cu12==12.9.86" \
+      "nvidia-nvjitlink-cu12==12.9.86" \
+      "nvidia-cublas-cu12==12.9.2.10" \
+      "nvidia-cufft-cu12==11.4.1.4" \
+      "nvidia-curand-cu12==10.3.10.19" \
+      "nvidia-cudnn-cu12==9.10.2.21" \
+    && printf '%s\n' /opt/venv/lib/python3.12/site-packages/nvidia/*/lib \
+      > /etc/ld.so.conf.d/nvidia-pip.conf \
+    && ldconfig
+
+# Torch is only run, never compiled against: drop its headers, C++ tests,
+# static libraries and protoc in the layer that installs them.
+RUN python -m pip install \
       "onnx-asr[hub]==0.13.0" \
       "onnxruntime-gpu==1.20.2" \
       "wyoming==1.8.0" \
       torch numpy scipy cmudict pymorphy3 pymorphy3-dicts-ru \
-      --extra-index-url https://download.pytorch.org/whl/cpu
+      --extra-index-url https://download.pytorch.org/whl/cpu \
+    && cd /opt/venv/lib/python3.12/site-packages/torch \
+    && rm -rf include test bin/protoc* lib/*.a
 
 COPY wyoming-gigaam/GIGAAM_LICENSE /usr/share/licenses/GigaAM/LICENSE
 COPY wyoming-gigaam/THIRD_PARTY_NOTICES.md /usr/share/doc/wyoming-voice/THIRD_PARTY_NOTICES-gigaam.md
