@@ -35,7 +35,7 @@ spec:
     defaultPodOptions:
       labels:
         # same exit as prowlarr: Cloudflare clearance cookies are bound to the IP
-        egress.home/dscp: "45"
+        egress.home/dscp: "46" # KZ exit: RuTracker Cloudflare challenge fails via Germany; prowlarr and flaresolverr must share one
     controllers:
       main:
         containers:
