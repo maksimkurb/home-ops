@@ -103,6 +103,13 @@ spec:
               TZ: ${TIMEZONE}
               HOLYARRS_ALLOWED_HOSTS: "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN},{{ .Release.Name }}.downloads"
               HOLYARRS_TRUSTED_PROXIES: ${NETWORK_K8S_CLUSTER_CIDR}
+              # SSO through Authelia (public client). The owner links it in My account.
+              HOLYARRS_OIDC_ENABLED: "true"
+              HOLYARRS_OIDC_ISSUER: https://auth.${SECRET_PUBLIC_DOMAIN}
+              HOLYARRS_OIDC_CLIENT_ID: holyarrs
+              HOLYARRS_OIDC_REDIRECT_URL: https://{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}/api/v1/auth/oidc/callback
+              # auth.<domain> may resolve to a LAN address from inside the cluster
+              HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK: "true"
               # Updates come from this repository, not from the app.
               HOLYARRS_UPDATES: "off"
               HOLYARRS_UPDATE_CHECK: "off"

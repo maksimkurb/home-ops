@@ -336,6 +336,18 @@ identity_providers:
           - https://vmsingle.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://z2m.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
         token_endpoint_auth_method: none
+      - client_id: holyarrs
+        consent_mode: implicit
+        client_name: HolyArrs
+        public: true
+        require_pkce: true
+        pkce_challenge_method: S256
+        claims_policy: default
+        authorization_policy: require_group_media
+        scopes: [openid, profile, email]
+        redirect_uris:
+          - https://holyarrs.${SECRET_PUBLIC_DOMAIN}/api/v1/auth/oidc/callback
+        token_endpoint_auth_method: none
       - client_id: mcphub
         consent_mode: implicit
         client_name: MCPHub
