@@ -52,3 +52,6 @@ talos/pkgs/
 .codex
 .codegraph
 **/__pycache__
+
+# Agent worktrees
+.claude/worktrees/
