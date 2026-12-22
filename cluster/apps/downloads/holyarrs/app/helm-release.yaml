@@ -33,6 +33,7 @@ spec:
           http:
             port: 6262
     route:
+      # No forward auth: HolyArrs signs people in itself, through Authelia OIDC.
       main:
         enabled: true
         kind: HTTPRoute
@@ -50,13 +51,6 @@ spec:
             backendRefs:
               - identifier: main
                 port: 6262
-            filters:
-              # Also guards the first visit, which creates the owner account.
-              - type: ExtensionRef
-                extensionRef:
-                  group: traefik.io
-                  kind: Middleware
-                  name: oidc-media
         annotations:
           external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}

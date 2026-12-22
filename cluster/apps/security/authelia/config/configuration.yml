@@ -71,7 +71,6 @@ access_control:
         - "radarr.${SECRET_PUBLIC_DOMAIN}"
         - "sonarr.${SECRET_PUBLIC_DOMAIN}"
         - "prowlarr.${SECRET_PUBLIC_DOMAIN}"
-        - "holyarrs.${SECRET_PUBLIC_DOMAIN}"
         - "qbittorrent.${SECRET_PRIVATE_DOMAIN}"
       policy: one_factor
       subject: "group:media"
@@ -314,7 +313,6 @@ identity_providers:
           - https://gatus.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://hass-config.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://hermes.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
-          - https://holyarrs.${SECRET_PUBLIC_DOMAIN}/_gateway-oidc/callback
           - https://hubble.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://immich-convert.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
           - https://kopia.${SECRET_PRIVATE_DOMAIN}/_gateway-oidc/callback
