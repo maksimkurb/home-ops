@@ -1,0 +1,134 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/app-template-5.1.0/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+# Trial run next to Sonarr, Radarr, Prowlarr and Seerr.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}
+  namespace: downloads
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: app-template
+      version: 5.4.0
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s-charts
+        namespace: flux-system
+  install:
+    createNamespace: true
+    remediation:
+      retries: 5
+  upgrade:
+    remediation:
+      retries: 5
+  values:
+    global:
+      nameOverride: ${APP}
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 6262
+    route:
+      main:
+        enabled: true
+        kind: HTTPRoute
+        parentRefs:
+          - name: public
+            sectionName: websecure-public
+            namespace: networking
+        hostnames:
+          - "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}"
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - identifier: main
+                port: 6262
+            filters:
+              # Also guards the first visit, which creates the owner account.
+              - type: ExtensionRef
+                extensionRef:
+                  group: traefik.io
+                  kind: Middleware
+                  name: oidc-media
+        annotations:
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
+          external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Media
+          gethomepage.dev/icon: mdi-filmstrip
+          gethomepage.dev/name: HolyArrs
+          gethomepage.dev/pod-selector: app.kubernetes.io/name=${APP}
+    persistence:
+      config:
+        enabled: true
+        existingClaim: holyarrs-config-v1
+      media:
+        enabled: true
+        existingClaim: holyarrs-downloads
+        globalMounts:
+          # Same path as in qBittorrent, so imports can hardlink.
+          - path: /media
+      tmp:
+        enabled: true
+        type: emptyDir
+    defaultPodOptions:
+      labels:
+        egress.home/dscp: "45" # internet traffic exits in Germany
+        # For importing from the old apps
+        access.home/sonarr: "true"
+        access.home/radarr: "true"
+        access.home/prowlarr: "true"
+      securityContext:
+        runAsUser: 777
+        runAsGroup: 777
+        fsGroup: 777
+        fsGroupChangePolicy: OnRootMismatch
+    controllers:
+      main:
+        strategy: Recreate
+        containers:
+          main:
+            image:
+              repository: docker.io/holyarrs/holyarrs
+              tag: 1.4.12@sha256:fb4b750efd50dbe01359d6505f7106176d36dfb0c48535262869e1fd0355bc82
+            env:
+              TZ: ${TIMEZONE}
+              HOLYARRS_ALLOWED_HOSTS: "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN}"
+              HOLYARRS_TRUSTED_PROXIES: ${NETWORK_K8S_CLUSTER_CIDR}
+              # Updates come from this repository, not from the app.
+              HOLYARRS_UPDATES: "off"
+              HOLYARRS_UPDATE_CHECK: "off"
+            resources:
+              requests:
+                cpu: 1m
+                memory: 128Mi
+              limits:
+                memory: 1000Mi
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /ping
+                    port: 6262
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: 6262
+                  periodSeconds: 10
+                  timeoutSeconds: 5

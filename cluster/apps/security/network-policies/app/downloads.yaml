@@ -15,6 +15,9 @@ spec:
             "k8s:io.kubernetes.pod.namespace": downloads
             app.kubernetes.io/name: prowlarr
         - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": downloads
+            app.kubernetes.io/name: holyarrs
+        - matchLabels:
             "k8s:io.kubernetes.pod.namespace": monitoring
             app.kubernetes.io/name: gatus
       toPorts:

@@ -12,7 +12,7 @@ references in configuration. Rare jobs may be missing.
 Shared targets keep their policy in their own app folder
 (`network-policy.yaml`) and admit any pod labelled `access.home/<app>: 'true'`.
 A client sets that label in its own HelmRelease. Traefik and Gatus are listed
-by name. So far: Sonarr, Radarr, Prowlarr, VictoriaLogs, VMSingle. The rest are
+by name. So far: Sonarr, Radarr, Prowlarr, HolyArrs, VictoriaLogs, VMSingle. The rest are
 still in this folder, with explicit client lists. ntfy has no policy and is open
 to every pod.
 
