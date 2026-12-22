@@ -59,7 +59,7 @@ spec:
           external-dns.kubernetes.io/enabled: "true"
           external-dns.kubernetes.io/target: ${INGRESS_DEFAULT}
           external-dns.kubernetes.io/cloudflare-proxied: ${quote}${INGRESS_DEFAULT_CF_PROXY}${quote}
-          gethomepage.dev/enabled: "true"
+          gethomepage.dev/enabled: "false"
           gethomepage.dev/group: Media
           gethomepage.dev/icon: /icons/sonarr/${HOMEPAGE_ICONS_COLOR}
           gethomepage.dev/name: Sonarr
@@ -106,6 +106,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
     controllers:
       main:
+        replicas: 0 # replaced by HolyArrs; set back to 1 to roll back
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
