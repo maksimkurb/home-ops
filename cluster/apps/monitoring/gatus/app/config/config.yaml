@@ -574,47 +574,6 @@ endpoints:
 
   # --- ns-downloads ---
 
-  - name: "Seerr · сервис"
-    group: "Загрузки и медиатека"
-    url: "http://seerr.downloads/api/v1/status?checkUpdateAvailable=false"
-    interval: 1m
-    conditions:
-      - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 1000ms"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Seerr · HTTP Route (публичный)"
-    group: "Загрузки и медиатека"
-    url: "https://seerr.${SECRET_PUBLIC_DOMAIN}/api/v1/status?checkUpdateAvailable=false"
-    client:
-      ignore-redirect: true
-    interval: 1m
-    conditions:
-      - "[STATUS] >= 200"
-      - "[STATUS] < 500"
-      - "[STATUS] != 404"
-      - "[RESPONSE_TIME] < 5s"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Jellyseerr · редирект на Seerr"
-    group: "Загрузки и медиатека"
-    url: "https://jellyseerr.${SECRET_PUBLIC_DOMAIN}/"
-    client:
-      ignore-redirect: true
-    interval: 1m
-    conditions:
-      - "[STATUS] >= 200"
-      - "[STATUS] < 500"
-      - "[STATUS] != 404"
-      - "[RESPONSE_TIME] < 5s"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
   - name: "Prowlarr · сервис"
     group: "Загрузки и медиатека"
     url: "http://prowlarr.downloads/ping"
@@ -655,58 +614,6 @@ endpoints:
   - name: "qBittorrent · HTTP Route (приватный)"
     group: "Загрузки и медиатека"
     url: "https://qbittorrent.${SECRET_PRIVATE_DOMAIN}/"
-    client:
-      ignore-redirect: true
-    interval: 1m
-    conditions:
-      - "[STATUS] >= 200"
-      - "[STATUS] < 500"
-      - "[STATUS] != 404"
-      - "[RESPONSE_TIME] < 5s"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Radarr · сервис"
-    group: "Загрузки и медиатека"
-    url: "http://radarr.downloads/ping"
-    interval: 1m
-    conditions:
-      - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 500ms"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Radarr · HTTP Route (публичный)"
-    group: "Загрузки и медиатека"
-    url: "https://radarr.${SECRET_PUBLIC_DOMAIN}/ping"
-    client:
-      ignore-redirect: true
-    interval: 1m
-    conditions:
-      - "[STATUS] >= 200"
-      - "[STATUS] < 500"
-      - "[STATUS] != 404"
-      - "[RESPONSE_TIME] < 5s"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Sonarr · сервис"
-    group: "Загрузки и медиатека"
-    url: "http://sonarr.downloads/ping"
-    interval: 1m
-    conditions:
-      - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 500ms"
-    alerts:
-      - type: ntfy
-        send-on-resolved: true
-
-  - name: "Sonarr · HTTP Route (публичный)"
-    group: "Загрузки и медиатека"
-    url: "https://sonarr.${SECRET_PUBLIC_DOMAIN}/ping"
     client:
       ignore-redirect: true
     interval: 1m
