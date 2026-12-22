@@ -342,7 +342,7 @@ identity_providers:
         pkce_challenge_method: S256
         claims_policy: default
         authorization_policy: require_group_media
-        scopes: [openid, profile, email]
+        scopes: [openid, profile, email, groups]
         redirect_uris:
           - https://holyarrs.${SECRET_PUBLIC_DOMAIN}/api/v1/auth/oidc/callback
         token_endpoint_auth_method: none
