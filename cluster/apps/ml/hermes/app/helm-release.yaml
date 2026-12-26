@@ -47,7 +47,7 @@ spec:
           app:
             image:
               repository: nousresearch/hermes-agent
-              tag: v1.0.8-desktop@sha256:5b209dabce016bec5c3d251b758121cea6e7f91bad7cd6c69b725b51e614a784
+              tag: v1.1.1-desktop@sha256:6a57c5cd9211dee988807e9e160fbb2ea1f143079ac568c2abb53e66cfb63cf5
               pullPolicy: IfNotPresent
             args:
               - gateway

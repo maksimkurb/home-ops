@@ -67,7 +67,7 @@ spec:
           setup-certs:
             image:
               repository: ghcr.io/maksimkurb/n8n-ffmpeg
-              tag: 3.6.8@sha256:efe2fa1bbe4b4c2aab999b12845472a0930df898a3dd59546e31724b36ead0d8
+              tag: 3.7.6@sha256:19ef1599a2ddcede918b34169d3df264b28a6085a9920d7c13279f9f08714c46
               pullPolicy: IfNotPresent
             securityContext:
               runAsUser: 0
@@ -85,7 +85,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maksimkurb/n8n-ffmpeg
-              tag: 3.6.8@sha256:efe2fa1bbe4b4c2aab999b12845472a0930df898a3dd59546e31724b36ead0d8
+              tag: 3.7.6@sha256:19ef1599a2ddcede918b34169d3df264b28a6085a9920d7c13279f9f08714c46
               pullPolicy: IfNotPresent
             resources:
               requests:
@@ -178,7 +178,7 @@ spec:
           setup-certs:
             image:
               repository: ghcr.io/maksimkurb/n8n-runners-ffmpeg
-              tag: 3.6.8@sha256:21d24e38dc8960aee1fe4ad6a29d9e2f2c8a1752f1d8739796c4148a78bab8c8
+              tag: 3.7.6@sha256:80cb528b8979e84da27aa4ccf3c6b3e16e5aed9ed22b2d955dc7b168c6c6a598
               pullPolicy: IfNotPresent
             securityContext:
               runAsUser: 0
@@ -196,7 +196,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maksimkurb/n8n-runners-ffmpeg
-              tag: 3.6.8@sha256:21d24e38dc8960aee1fe4ad6a29d9e2f2c8a1752f1d8739796c4148a78bab8c8
+              tag: 3.7.6@sha256:80cb528b8979e84da27aa4ccf3c6b3e16e5aed9ed22b2d955dc7b168c6c6a598
               pullPolicy: IfNotPresent
             resources:
               requests:

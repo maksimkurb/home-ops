@@ -102,7 +102,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ggml-org/llama.cpp
-              tag: server-cuda-b13597@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f
+              tag: server-cuda-b13719@sha256:06dc57316cfadf981ea168cc95758600125ec78b33ee6fe7617889b843daf809
               pullPolicy: IfNotPresent
             env:
               HOME: /models/home
