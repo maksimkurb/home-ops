@@ -29,18 +29,30 @@ spec:
       nameOverride: *app
     controllers:
       main:
-        # One replica: Telegram long polling allows a single poller per bot
-        # token. Recreate keeps two pods from polling at once during upgrades.
+        # The old pod serves until the new one is pulled, started and ready. The
+        # bots and the jobs run in one of the two: the app holds a PostgreSQL
+        # advisory lock for them. Both pods mount the RWO volume, which works
+        # because there is a single node.
         replicas: 1
-        strategy: Recreate
+        strategy: RollingUpdate
+        rollingUpdate:
+          unavailable: 0
+          surge: 1
         annotations:
           reloader.stakater.com/auto: "true"
         pod:
           securityContext:
             fsGroup: 10001
             fsGroupChangePolicy: OnRootMismatch
+          # Requests in flight get up to 30 s after SIGTERM.
+          terminationGracePeriodSeconds: 60
         containers:
           main:
+            # Time for the gateway to stop sending requests here.
+            lifecycle:
+              preStop:
+                sleep:
+                  seconds: 5
             image:
               repository: ghcr.io/maksimkurb/cublyverse
               # Immutable image published from main by .github/workflows/image.yml
