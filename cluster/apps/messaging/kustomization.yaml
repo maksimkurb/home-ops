@@ -10,3 +10,5 @@ resources:
   - ./mumble/ks.yaml
   - ./teamspeak/ks.yaml
   - ./ntfy/ks.yaml
+  - ./mautrix-telegram/ks.yaml
+  - ./mautrix-whatsapp/ks.yaml

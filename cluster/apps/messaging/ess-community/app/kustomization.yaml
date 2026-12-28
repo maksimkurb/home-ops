@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - postgres.external-secret.yaml
   - shared.external-secret.yaml
+  - appservices.external-secret.yaml
   - matrixrtc-cors-middleware.yaml
   - synapse-auth-metadata-middleware.yaml
   - rendezvous-no-compress.yaml

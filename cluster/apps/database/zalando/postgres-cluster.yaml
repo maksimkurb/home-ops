@@ -73,6 +73,8 @@ spec:
     seerr: []
     messaging.mas: []
     messaging.synapse: []
+    messaging.telegram: []
+    messaging.whatsapp: []
     default.plik: []
     default.frappe: []
     ml.mcphub: []
@@ -108,6 +110,8 @@ spec:
     seerr: seerr
     mas: messaging.mas
     synapse: messaging.synapse
+    mautrix_telegram: messaging.telegram
+    mautrix_whatsapp: messaging.whatsapp
     plik: default.plik
     frappe: default.frappe
     mcphub: ml.mcphub

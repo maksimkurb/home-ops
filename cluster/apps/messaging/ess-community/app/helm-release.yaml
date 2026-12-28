@@ -151,6 +151,13 @@ spec:
         storage:
           size: 20Gi
           storageClassName: local-path
+      appservices:
+        - secret: ess-appservices
+          secretKey: telegram.yaml
+        - secret: ess-appservices
+          secretKey: whatsapp.yaml
+        - secret: ess-appservices
+          secretKey: doublepuppet.yaml
       additional:
         00-user-directory.yaml:
           config: |
