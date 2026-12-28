@@ -25,9 +25,40 @@ The live cluster is not touched. Prefer this over a rollback.
    kubectl -n database get postgresql homelab-pgsql -o jsonpath='{.metadata.uid}'
    ```
 
-2. Create a clone. The time needs a time zone and must be later than the end of the oldest base backup:
+2. On the node `k3s-server`, create a folder for the clone on the Postgres disk. It needs as much free space as the live data takes:
+
+   ```sh
+   install -d -o 101 -g 103 /postgres/homelab-restore
+   ```
+
+   Do not use `local-path`: WAL-G syncs every file, which takes 140 ms each on `tank`. MinIO then drops the connection
+   (`Extraction error ... unexpected EOF`) and the restore never ends.
+
+3. Create the volume and the clone. The time needs a time zone and must be later than the end of the oldest base backup.
+   If a try fails, start again with another name: leftovers of the old one block the new one.
 
    ```yaml
+   apiVersion: v1
+   kind: PersistentVolume
+   metadata:
+     name: homelab-restore-data
+     labels:
+       pg-volume: homelab-restore-data
+   spec:
+     capacity:
+       storage: 10Gi
+     accessModes: [ReadWriteOnce]
+     persistentVolumeReclaimPolicy: Retain
+     local:
+       path: /postgres/homelab-restore
+     nodeAffinity:
+       required:
+         nodeSelectorTerms:
+           - matchExpressions:
+               - key: kubernetes.io/hostname
+                 operator: In
+                 values: [k3s-server]
+   ---
    apiVersion: acid.zalan.do/v1
    kind: postgresql
    metadata:
@@ -37,8 +68,10 @@ The live cluster is not touched. Prefer this over a rollback.
      teamId: homelab
      numberOfInstances: 1
      volume:
-       size: 20Gi
-       storageClass: local-path
+       size: 10Gi
+       selector:
+         matchLabels:
+           pg-volume: homelab-restore-data
      postgresql:
        # copy version and parameters from postgres-cluster.yaml:
        # recovery stops if max_connections is lower than in the source
@@ -50,14 +83,14 @@ The live cluster is not touched. Prefer this over a rollback.
        timestamp: "2026-12-28T15:30:00+05:00"
    ```
 
-3. Wait until it leaves recovery, then look at the data:
+4. Wait until the log says `the leader with the lock` (about a minute on 2026-12-28 with 4.5 GB), then look at the data:
 
    ```sh
    kubectl -n database logs -f homelab-restore-0
    kubectl -n database exec -it homelab-restore-0 -c postgres -- psql -U postgres
    ```
 
-4. Copy what you need, for example one table:
+5. Copy what you need, for example one table:
 
    ```sh
    alias kexec="kubectl -n database exec -i -c postgres"
@@ -66,7 +99,12 @@ The live cluster is not touched. Prefer this over a rollback.
    kexec homelab-pgsql-0 -- psql -U postgres -d <db> < rows.sql
    ```
 
-5. Delete the clone: `kubectl -n database delete postgresql homelab-restore`.
+6. Delete the clone, then its folder on the node, which holds a plaintext copy of every database:
+
+   ```sh
+   kubectl -n database delete postgresql homelab-restore
+   kubectl delete pv homelab-restore-data
+   ```
 
 ## Roll Back the Whole Cluster
 
@@ -99,11 +137,24 @@ Update the UID in `logical-backup.yaml` only if plaintext dumps of the old opera
 
 ## Restore from a Nightly Dump
 
-List the dumps, then stream one out. Run it from a job or pod with the image and environment of `encrypted-dump-homelab-pgsql`:
+The Zalando operator cannot restore dumps, so this is done by hand. Start a pod with the image, key and MinIO access of the dump job.
+It stops by itself after two hours:
 
 ```sh
-wal-g st ls encrypted
-wal-g st cat --decrypt --decompress encrypted/<name>.sql.lz4 > /tmp/dump.sql
+kubectl -n database create job dump-shell \
+  --from=cronjob/encrypted-dump-homelab-pgsql --dry-run=client -o json |
+  jq '.spec.template.spec.containers[0].args = ["sleep infinity"]' |
+  kubectl apply -f -
+kubectl -n database wait job/dump-shell --for=jsonpath='{.status.ready}'=1
+```
+
+List the dumps and download one, decrypted. The file holds every database in plaintext, delete it afterwards:
+
+```sh
+kubectl -n database exec job/dump-shell -- wal-g st ls encrypted
+kubectl -n database exec job/dump-shell -- \
+  wal-g st cat --decrypt --decompress encrypted/<name>.sql.lz4 > dump.sql
+kubectl -n database delete job dump-shell
 ```
 
 Without the cluster, any machine with `wal-g` built with libsodium will do. Set `WALG_LIBSODIUM_KEY`, `WALG_LIBSODIUM_KEY_TRANSFORM=hex` and
