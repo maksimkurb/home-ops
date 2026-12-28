@@ -5,3 +5,13 @@ resources:
   - config-pvc.yaml
   - external-secret.yaml
   - helm-release.yaml
+configMapGenerator:
+  - name: mosquitto-config
+    namespace: home
+    files:
+      - acl=config/acl
+      - mosquitto.conf=config/mosquitto.conf
+generatorOptions:
+  disableNameSuffixHash: true
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled
