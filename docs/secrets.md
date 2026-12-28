@@ -12,7 +12,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 
 | Name | Rotation | Note | Formerly |
 | --- | --- | --- | --- |
-| `global/MATRIX_OWNER_MXID` | config | Matrix ID администратора мостов (`@имя:matrix.<домен>`) | - |
 | `global/TIMEZONE` | config | Часовой пояс сервисов (имя из tz database) | cluster-settings `TIMEZONE` |
 | `global/TIMEZONE_FAILSAFE` | config | Часовой пояс для приложений, не принимающих основной (то же смещение UTC) | cluster-settings `TIMEZONE_FAILSAFE` |
 | `global/AUTHELIA_REDIS_PASSWORD` | auto | Пароль Redis для Authelia: задаётся Redis и используется Authelia | security/authelia-redis `REDIS_PASSWORD`, security/authelia `SECRET_REDIS_PASSWORD` |
@@ -160,7 +159,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/kube-system/cloudflare-token-secret/cloudflare-token` | external | cert-manager: Cloudflare API token для DNS-01 | kube-system/cloudflare-token-secret `cloudflare-token` |
 | `k8s/media/immich/MAPBOX_KEY` | external | Immich: ключ Mapbox для карт | media/immich `MAPBOX_KEY` |
 | `k8s/media/immich/OAUTH_CLIENT_SECRET` | coord | Immich: OIDC client secret в Authelia (прописан и в UI Immich) | cluster-secrets `SECRET_IMMICH_OAUTH_CLIENT_SECRET` |
-| `global/MATRIX_OWNER_MXID` | config | Matrix ID администратора мостов (`@имя:matrix.<домен>`) | - |
 | `k8s/messaging/ess-community-generated/ELEMENT_CALL_LIVEKIT_SECRET.b64` | data | Matrix (ESS): общий секрет Element Call и LiveKit. Резервная копия в base64; секрет создаётся чартом ESS. Копия на 2026-12-05, после перевыпуска обновить вручную | messaging/ess-community-generated `ELEMENT_CALL_LIVEKIT_SECRET` |
 | `k8s/messaging/ess-community-generated/MAS_ECDSA_PRIME256V1_PRIVATE_KEY.b64` | data | Matrix (ESS): приватный ключ ECDSA Matrix Authentication Service для подписи токенов. Резервная копия в base64; секрет создаётся чартом ESS. Копия на 2026-12-05, после перевыпуска обновить вручную | messaging/ess-community-generated `MAS_ECDSA_PRIME256V1_PRIVATE_KEY` |
 | `k8s/messaging/ess-community-generated/MAS_ENCRYPTION_SECRET.b64` | data | Matrix (ESS): ключ шифрования данных Matrix Authentication Service, без него данные в базе MAS не прочитать. Резервная копия в base64; секрет создаётся чартом ESS. Копия на 2026-12-05, после перевыпуска обновить вручную | messaging/ess-community-generated `MAS_ENCRYPTION_SECRET` |
