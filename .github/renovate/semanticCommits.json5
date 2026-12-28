@@ -36,19 +36,19 @@
       "semanticCommitScope": "helm"
     },
     {
-      "matchDatasources": ["galaxy", "galaxy-collection"],
+      "matchManagers": ["ansible-galaxy"],
       "matchUpdateTypes": ["major"],
       "commitMessagePrefix": "feat(ansible)!: "
     },
     {
-      "matchDatasources": ["galaxy", "galaxy-collection"],
+      "matchManagers": ["ansible-galaxy"],
       "matchUpdateTypes": ["minor"],
       "semanticCommitType": "feat",
       "semanticCommitScope": "ansible"
     },
 
     {
-      "matchDatasources": ["galaxy", "galaxy-collection"],
+      "matchManagers": ["ansible-galaxy"],
       "matchUpdateTypes": ["patch"],
       "semanticCommitType": "fix",
       "semanticCommitScope": "ansible"

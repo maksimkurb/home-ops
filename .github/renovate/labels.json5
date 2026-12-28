@@ -21,7 +21,7 @@
       "addLabels": ["renovate/helm"]
     },
     {
-      "matchDatasources": ["galaxy", "galaxy-collection"],
+      "matchManagers": ["ansible-galaxy"],
       "addLabels": ["renovate/ansible"]
     },
     {
