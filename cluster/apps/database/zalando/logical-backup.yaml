@@ -1,0 +1,97 @@
+---
+# Nightly pg_dumpall of homelab-pgsql, encrypted by WAL-G before upload. Restore: docs/restore.md
+#
+# No braces around shell variables in the script: Flux would substitute them.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: encrypted-dump-homelab-pgsql
+spec:
+  schedule: "30 0 * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 7200
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 101
+            runAsGroup: 103
+            fsGroup: 103
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: dump
+              # same image as docker_image in helm-release.yaml: pg_dumpall must match the server
+              image: ghcr.io/maksimkurb/spilo-18:4.1-p2-trigger-vectorchord-1.1.1-2@sha256:be10baac3b4e4b6e2ec83df4b9f11a41f71c15a767d2a2c10c87ef2ffb6a72bc
+              command: [/bin/bash, -euo, pipefail, -c]
+              args:
+                - |
+                  : "$WALG_LIBSODIUM_KEY" # never upload an unencrypted dump
+                  name="encrypted/$(date -u +%Y-%m-%dT%H%M%SZ).sql"
+                  discard() { echo "$1 failed, discarding $name.lz4"; wal-g st rm "$name.lz4" || true; exit 1; }
+
+                  /usr/lib/postgresql/18/bin/pg_dumpall | wal-g st put --read-stdin "$name" || discard dump
+                  # Read it back: proves that the key opens it and that the dump is complete
+                  wal-g st cat --decrypt --decompress "$name.lz4" | tail -n 5 | grep "cluster dump complete" || discard check
+
+                  # Retention, also for the plaintext dumps left by the operator's job
+                  cutoff="$(date -u -d '-3 months' +%Y-%m-%d)"
+                  for folder in encrypted c6b163d5-1918-468a-8b1e-0efefea7ea4f/logical_backups; do
+                    wal-g st ls "$folder" | awk -v c="$cutoff" '$1 == "obj" && $3 < c { print $NF }' |
+                      while read -r old; do
+                        echo "removing outdated $folder/$old"
+                        wal-g st rm "$folder/$old"
+                      done
+                  done
+              env:
+                - name: PGHOST
+                  value: homelab-pgsql.database.svc.cluster.local
+                - name: PGUSER
+                  value: postgres
+                - name: PGSSLMODE
+                  value: require
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres.homelab-pgsql.credentials.postgresql.acid.zalan.do
+                      key: password
+                - name: WALG_S3_PREFIX
+                  value: s3://postgres-logical/spilo/homelab-pgsql
+                - name: AWS_ENDPOINT
+                  value: http://minio.files:9000
+                - name: AWS_S3_FORCE_PATH_STYLE
+                  value: "true"
+                - name: AWS_REGION
+                  value: us-east-1
+                - name: WALG_COMPRESSION_METHOD
+                  value: lz4
+                - name: WALG_LIBSODIUM_KEY_TRANSFORM
+                  value: hex
+              envFrom:
+                - secretRef:
+                    name: zalando-logical-backup-cluster-secrets
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}

@@ -66,6 +66,7 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/database/grafana-datasource-postgres/postgres-datasource.yaml` | coord | Datasource Grafana для PostgreSQL, содержит пароль пользователя БД (копия секрета Postgres-оператора) | database/grafana-datasource-postgres `postgres-datasource.yaml` |
 | `k8s/database/zalando-s3/AWS_ACCESS_KEY_ID` | coord | MinIO: access key для WAL-архивов PostgreSQL | database/zalando-s3 `AWS_ACCESS_KEY_ID` |
 | `k8s/database/zalando-s3/AWS_SECRET_ACCESS_KEY` | coord | MinIO: secret key для WAL-архивов PostgreSQL | database/zalando-s3 `AWS_SECRET_ACCESS_KEY` |
+| `k8s/database/zalando/BACKUP_ENCRYPTION_KEY` | data | **Критичный.** PostgreSQL: ключ шифрования бэкапов (WAL-G и ночной дамп). Без него бэкапы не восстановить, держать копию вне сервера и вне Bitwarden. После смены старые бэкапы открываются только старым ключом. `openssl rand -hex 32` | - |
 | `k8s/database/zalando/MINIO_ACCESS_KEY` | coord | MinIO: access key для логических бэкапов PostgreSQL | cluster-secrets `SECRET_MINIO_ACCESS_KEY` |
 | `k8s/database/zalando/MINIO_SECRET_KEY` | coord | MinIO: secret key для логических бэкапов PostgreSQL | cluster-secrets `SECRET_MINIO_SECRET_KEY` |
 | `k8s/default/cublyverse-secret/MATRIX_PASSWORD` | coord | Cublyverse: пароль Matrix-бота `@cublyverse` в MAS (ESS). Смена: `mas-cli manage set-password`, затем запись | default/cublyverse-secret `MATRIX_PASSWORD` |
