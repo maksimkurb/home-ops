@@ -75,6 +75,7 @@ spec:
     messaging.synapse: []
     messaging.telegram: []
     messaging.whatsapp: []
+    messaging.max: []
     default.plik: []
     default.frappe: []
     ml.mcphub: []
@@ -112,6 +113,7 @@ spec:
     synapse: messaging.synapse
     mautrix_telegram: messaging.telegram
     mautrix_whatsapp: messaging.whatsapp
+    mautrix_max: messaging.max
     plik: default.plik
     frappe: default.frappe
     mcphub: ml.mcphub

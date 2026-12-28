@@ -12,3 +12,4 @@ resources:
   - ./ntfy/ks.yaml
   - ./mautrix-telegram/ks.yaml
   - ./mautrix-whatsapp/ks.yaml
+  - ./mautrix-max/ks.yaml
