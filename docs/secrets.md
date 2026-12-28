@@ -172,6 +172,9 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/messaging/ess-community-generated/SYNAPSE_SIGNING_KEY.b64` | data | Matrix (ESS): ключ подписи сервера Matrix, его потеря ломает федерацию. Резервная копия в base64; секрет создаётся чартом ESS. Копия на 2026-12-05, после перевыпуска обновить вручную | messaging/ess-community-generated `SYNAPSE_SIGNING_KEY` |
 | `k8s/messaging/ess-community-mas-config/email.yaml` | coord | Matrix Authentication Service: настройки отправки почты с паролем SMTP | messaging/ess-community-mas-config `email.yaml` |
 | `k8s/messaging/jami-stack-coturn/config` | dead | Приложение не развёрнуто (messaging/jami-stack-coturn) | `cluster/apps/messaging/jami-stack/app/coturn.sops.yaml` |
+| `k8s/messaging/mautrix-max/AS_TOKEN` | auto | Мост MAX: токен моста для Synapse. `openssl rand -hex 32`, после смены перезапустить Synapse | - |
+| `k8s/messaging/mautrix-max/HS_TOKEN` | auto | Мост MAX: токен Synapse для моста. `openssl rand -hex 32`, после смены перезапустить Synapse | - |
+| `k8s/messaging/mautrix-max/PICKLE_KEY` | data | Мост MAX: ключ шифрования ключей Matrix в базе моста. После смены мост не прочитает старые ключи. `openssl rand -hex 32` | - |
 | `k8s/messaging/mautrix-telegram/API_HASH` | external | Мост Telegram: `api_hash` с my.telegram.org/apps | - |
 | `k8s/messaging/mautrix-telegram/API_ID` | external | Мост Telegram: `api_id` с my.telegram.org/apps (число) | - |
 | `k8s/messaging/mautrix-telegram/AS_TOKEN` | auto | Мост Telegram: токен моста для Synapse. `openssl rand -hex 32`, после смены перезапустить Synapse | - |

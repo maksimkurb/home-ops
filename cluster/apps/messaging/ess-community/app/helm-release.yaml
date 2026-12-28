@@ -157,6 +157,8 @@ spec:
         - secret: ess-appservices
           secretKey: whatsapp.yaml
         - secret: ess-appservices
+          secretKey: max.yaml
+        - secret: ess-appservices
           secretKey: doublepuppet.yaml
       additional:
         00-user-directory.yaml:
