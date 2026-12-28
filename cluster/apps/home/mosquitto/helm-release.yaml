@@ -42,9 +42,16 @@ spec:
         enabled: true
         type: custom
         volumeSpec:
-          secret:
-            secretName: mosquitto
+          projected:
             defaultMode: 448
+            sources:
+              - configMap:
+                  name: mosquitto-config
+              - secret:
+                  name: mosquitto
+                  items:
+                    - key: mosquitto_pwd
+                      path: mosquitto_pwd
         advancedMounts:
           main:
             main:

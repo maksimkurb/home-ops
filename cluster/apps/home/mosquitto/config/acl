@@ -1,0 +1,83 @@
+##
+## General Section
+##
+# topic readwrite #
+topic read $SYS/#
+
+##
+## User Section
+##
+user admin
+topic readwrite #
+
+user zigbee2mqtt
+topic readwrite zigbee2mqtt/#
+topic readwrite homeassistant/#
+
+user valetudo-1c
+topic readwrite valetudo/xiaomi_vacuum_1c/#
+topic readwrite homeassistant/#
+
+user homeassistant
+topic readwrite zigbee2mqtt/#
+topic readwrite homeassistant/#
+topic readwrite owntracks/#
+topic readwrite iopc/#
+topic readwrite firelamp-max/#
+topic readwrite aircon/#
+topic readwrite valetudo/#
+topic readwrite frigate/#
+topic readwrite frigate_contabo/#
+topic readwrite double-take/#
+topic readwrite qingping/#
+topic readwrite cgs2/#
+
+user nodered
+topic readwrite homeassistant/#
+topic read frigate/#
+topic read frigate_contabo/#
+topic read double-take/#
+topic read valetudo/#
+
+user n8n
+topic readwrite homeassistant/#
+topic read frigate/#
+topic read frigate_contabo/#
+topic read double-take/#
+topic read valetudo/#
+
+user qingping
+topic readwrite homeassistant
+topic write homeassistant/#
+topic readwrite qingping/#
+
+user cgs2_air_quality_monitor
+topic readwrite homeassistant
+topic write homeassistant/#
+topic readwrite cgs2/#
+
+user broadlinkac
+topic readwrite aircon/#
+topic readwrite homeassistant/#
+
+user frigate
+topic readwrite frigate/#
+topic readwrite homeassistant/#
+
+user frigate_contabo
+topic readwrite frigate_contabo/#
+topic readwrite homeassistant/#
+
+user double-take
+topic read frigate/#
+topic readwrite homeassistant/#
+topic readwrite double-take/#
+
+##
+## Client Section
+##
+pattern readwrite owntracks/%u/#
+
+# hass discovery
+pattern readwrite homeassistant/+/%u/#
+pattern readwrite %u/#

@@ -144,8 +144,6 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/home/home-assistant/HASS_POSTGRESQL_CONNECTION_STRING` | coord | Home Assistant: строка подключения recorder к PostgreSQL, содержит пароль из секрета Postgres-оператора | home/home-assistant `HASS_POSTGRESQL_CONNECTION_STRING` |
 | `k8s/home/home-assistant/OAUTH_CLIENT_SECRET` | coord | Home Assistant: OIDC client secret в Authelia | cluster-secrets `SECRET_HASS_OAUTH_CLIENT_SECRET` |
 | `k8s/home/home-assistant/longLivingToken` | external | Home Assistant: long-lived access token, выпускается в профиле HA | home/home-assistant `longLivingToken` |
-| `k8s/home/mosquitto/acl` | config | Mosquitto: права пользователей на топики | home/mosquitto `acl` |
-| `k8s/home/mosquitto/mosquitto.conf` | config | Mosquitto: конфиг брокера | home/mosquitto `mosquitto.conf` |
 | `k8s/home/mosquitto/mosquitto_pwd` | coord | Mosquitto: файл хэшей паролей пользователей MQTT | home/mosquitto `mosquitto_pwd` |
 | `k8s/home/n8n-secret/MINIO_ACCESS_KEY` | coord | n8n: access key MinIO | home/n8n-secret `MINIO_ACCESS_KEY` |
 | `k8s/home/n8n-secret/MINIO_SECRET_KEY` | coord | n8n: secret key MinIO | home/n8n-secret `MINIO_SECRET_KEY` |
