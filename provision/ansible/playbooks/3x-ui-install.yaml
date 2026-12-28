@@ -27,6 +27,21 @@
       loop:
         - net.ipv4.ip_forward
         - net.ipv6.conf.all.forwarding
+    # systemd-networkd removes policy rules it did not create when it restarts, including the ones of AWG interfaces
+    - name: 3x-ui / Create networkd drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/networkd.conf.d
+        state: directory
+        mode: "0755"
+    - name: 3x-ui / Keep foreign routing policy rules
+      ansible.builtin.copy:
+        dest: /etc/systemd/networkd.conf.d/10-keep-foreign-rules.conf
+        mode: "0644"
+        content: |
+          # Keep policy routing rules added by other software (3x-ui AWG interfaces).
+          [Network]
+          ManageForeignRoutingPolicyRules=no
+      notify: Restart networkd if it runs
     - name: 3x-ui / Pull Image
       community.docker.docker_image:
         name: "ghcr.io/mhsanaei/3x-ui:{{ x_ui_version }}"
@@ -91,3 +106,8 @@
           # WireGuard Settings
           XRAY_VMESS_AEAD_FORCED: "false"
         state: started
+  handlers:
+    # try-restart leaves a host without networkd alone, which the systemd module cannot do
+    - name: Restart networkd if it runs
+      ansible.builtin.command: systemctl try-restart systemd-networkd # noqa: command-instead-of-module
+      changed_when: true
