@@ -32,7 +32,7 @@
     },
     {
       "description": "Auto merge Ansible Galaxy dependencies",
-      "matchDatasources": ["galaxy", "galaxy-collection"],
+      "matchManagers": ["ansible-galaxy"],
       "automerge": true,
       "automergeType": "branch",
       "requiredStatusChecks": null,
