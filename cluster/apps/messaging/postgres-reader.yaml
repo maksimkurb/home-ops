@@ -19,6 +19,8 @@ rules:
     resourceNames:
       - messaging.mas.homelab-pgsql.credentials.postgresql.acid.zalan.do
       - messaging.synapse.homelab-pgsql.credentials.postgresql.acid.zalan.do
+      - messaging.telegram.homelab-pgsql.credentials.postgresql.acid.zalan.do
+      - messaging.whatsapp.homelab-pgsql.credentials.postgresql.acid.zalan.do
     verbs:
       - get
 ---
