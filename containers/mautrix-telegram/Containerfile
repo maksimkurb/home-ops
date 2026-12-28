@@ -1,0 +1,18 @@
+# mautrix-telegram that creates no rooms for channels, bots and supergroups over max_member_count,
+# also when Telegram does not send the member count. Upstream has no such options.
+# The pre-commit hooks turn the tabs of the patch into spaces, hence --ignore-whitespace.
+# A new version whose code no longer fits the patch fails the build.
+ARG VERSION=v0.2612.0
+
+FROM docker.io/library/golang:1-alpine3.24 AS builder
+ARG VERSION
+RUN apk add --no-cache git ca-certificates build-base olm-dev
+RUN git clone --depth 1 --branch "$VERSION" https://github.com/mautrix/telegram /build
+WORKDIR /build
+COPY no-channels-bots.patch /tmp/
+RUN git apply --ignore-whitespace /tmp/no-channels-bots.patch \
+    && go test ./pkg/connector -run TestRoomFilter -count=1 \
+    && ./build.sh
+
+FROM dock.mau.dev/mautrix/telegram:${VERSION}
+COPY --from=builder /build/mautrix-telegram /usr/bin/mautrix-telegram

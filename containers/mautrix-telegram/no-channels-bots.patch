@@ -1,0 +1,174 @@
+diff --git a/pkg/connector/chatinfo.go b/pkg/connector/chatinfo.go
+index 4727483b..deef8b5d 100644
+--- a/pkg/connector/chatinfo.go
++++ b/pkg/connector/chatinfo.go
+@@ -159,6 +159,9 @@ func (tc *TelegramClient) wrapChatInfo(portalID networkid.PortalID, rawChat tg.C
+            ownPL = anyonePowerLevel
+        }
+    case *tg.Channel:
++       if err := tc.checkChannelAllowed(tc.main.Bridge.BackgroundCtx, chat); err != nil {
++           return nil, nil, err
++       }
+        mfm.Input = chat.AsInput()
+        mfm.IsBroadcast = chat.Broadcast
+        info.Name = &chat.Title
+@@ -701,6 +704,13 @@ func (tc *TelegramClient) getChatInfo(ctx context.Context, portal *bridgev2.Port
+
+    switch peerType {
+    case ids.PeerTypeUser:
++       if portal.MXID == "" && !tc.metadata.IsBot {
++           if user, err := tc.getSingleUser(ctx, id); err != nil {
++               zerolog.Ctx(ctx).Err(err).Msg("Failed to check if user is a bot")
++           } else if user, ok := user.(*tg.User); ok && user.Bot {
++               return nil, errBotsDisabled
++           }
++       }
+        info, err := tc.getDMChatInfo(id)
+        if err != nil {
+            return nil, err
+diff --git a/pkg/connector/chatsync.go b/pkg/connector/chatsync.go
+index 55ef6f28..dd3a4777 100644
+--- a/pkg/connector/chatsync.go
++++ b/pkg/connector/chatsync.go
+@@ -397,6 +397,10 @@ func (tc *TelegramClient) syncNormalDialog(
+                log.Debug().Int64("user_id", peer.UserID).Msg("Not syncing portal because user is deleted")
+                return nil
+            }
++           if user.Bot && portal.MXID == "" {
++               log.Debug().Int64("user_id", peer.UserID).Msg("Not syncing portal because user is a bot")
++               return nil
++           }
+            chatInfo, err = tc.getDMChatInfo(peer.UserID)
+            if err != nil {
+                return fmt.Errorf("failed to get dm info for %d: %w", peer.UserID, err)
+diff --git a/pkg/connector/handletelegram.go b/pkg/connector/handletelegram.go
+index 9779c2c9..e485303a 100644
+--- a/pkg/connector/handletelegram.go
++++ b/pkg/connector/handletelegram.go
+@@ -340,7 +340,7 @@ func (tc *TelegramClient) onUpdateNewMessage(ctx context.Context, entities tg.En
+                },
+                Sender:       sender,
+                PortalKey:    portalKey,
+-               CreatePortal: true,
++               CreatePortal: tc.mayCreateRoom(ctx, entities, msg.PeerID),
+                Timestamp:    time.Unix(int64(msg.Date), 0),
+                StreamOrder:  int64(msg.GetID()),
+            },
+diff --git a/pkg/connector/roomfilter.go b/pkg/connector/roomfilter.go
+new file mode 100644
+index 00000000..59e617e0
+--- /dev/null
++++ b/pkg/connector/roomfilter.go
+@@ -0,0 +1,63 @@
++package connector
++
++// home-ops: no rooms for broadcast channels, bots and supergroups over max_member_count.
++// Rooms that already exist keep working.
++
++import (
++   "context"
++   "errors"
++   "fmt"
++   "sync"
++
++   "go.mau.fi/mautrix-telegram/pkg/gotd/tg"
++)
++
++var (
++   errChannelsDisabled = errors.New("broadcast channels are not bridged")
++   errBotsDisabled     = errors.New("chats with bots are not bridged")
++)
++
++// Telegram often leaves participants_count out, which upstream reads as 0 members.
++// Sizes are remembered until restart, so that each group costs one request.
++var knownMemberCounts sync.Map
++
++func (tc *TelegramClient) checkChannelAllowed(ctx context.Context, channel *tg.Channel) error {
++   if channel.Broadcast {
++       return errChannelsDisabled
++   } else if !channel.Megagroup || tc.main.Config.MaxMemberCount < 0 {
++       return nil
++   }
++   count := channel.ParticipantsCount
++   if count == 0 {
++       if known, ok := knownMemberCounts.Load(channel.ID); ok {
++           count = known.(int)
++       } else {
++           full, err := tc.client.API().ChannelsGetFullChannel(ctx, &tg.InputChannel{ChannelID: channel.ID, AccessHash: channel.AccessHash})
++           if err != nil {
++               return fmt.Errorf("failed to get member count of %d: %w", channel.ID, err)
++           }
++           if info, ok := full.FullChat.(*tg.ChannelFull); ok {
++               count = info.ParticipantsCount
++           }
++           knownMemberCounts.Store(channel.ID, count)
++       }
++   }
++   if !tc.main.Config.ShouldBridge(count) {
++       return fmt.Errorf("too many participants (%d) in chat %d", count, channel.ID)
++   }
++   return nil
++}
++
++// mayCreateRoom is a cheap check for new messages: without it, every message in a
++// chat without a room would request the full chat info.
++func (tc *TelegramClient) mayCreateRoom(ctx context.Context, entities tg.Entities, peer tg.PeerClass) bool {
++   switch peer := peer.(type) {
++   case *tg.PeerUser:
++       user, ok := entities.Users[peer.UserID]
++       return !ok || !user.Bot
++   case *tg.PeerChannel:
++       channel, ok := entities.Channels[peer.ChannelID]
++       return !ok || tc.checkChannelAllowed(ctx, channel) == nil
++   }
++   return true
++}
+diff --git a/pkg/connector/roomfilter_test.go b/pkg/connector/roomfilter_test.go
+new file mode 100644
+index 00000000..a83309ba
+--- /dev/null
++++ b/pkg/connector/roomfilter_test.go
+@@ -0,0 +1,43 @@
++package connector
++
++import (
++   "context"
++   "testing"
++
++   "go.mau.fi/mautrix-telegram/pkg/gotd/tg"
++)
++
++func TestRoomFilter(t *testing.T) {
++   tc := &TelegramClient{main: &TelegramConnector{}}
++   tc.main.Config.MaxMemberCount = 20
++   knownMemberCounts.Store(int64(6), 14346)
++   knownMemberCounts.Store(int64(7), 5)
++   entities := tg.Entities{
++       Users: map[int64]*tg.User{1: {ID: 1}, 2: {ID: 2, Bot: true}},
++       Channels: map[int64]*tg.Channel{
++           3: {ID: 3, Broadcast: true, ParticipantsCount: 3},
++           4: {ID: 4, Megagroup: true, ParticipantsCount: 20},
++           5: {ID: 5, Megagroup: true, ParticipantsCount: 21},
++           6: {ID: 6, Megagroup: true},
++           7: {ID: 7, Megagroup: true},
++       },
++   }
++   for _, c := range []struct {
++       name string
++       peer tg.PeerClass
++       want bool
++   }{
++       {"person", &tg.PeerUser{UserID: 1}, true},
++       {"bot", &tg.PeerUser{UserID: 2}, false},
++       {"basic group", &tg.PeerChat{ChatID: 9}, true},
++       {"channel", &tg.PeerChannel{ChannelID: 3}, false},
++       {"supergroup at the limit", &tg.PeerChannel{ChannelID: 4}, true},
++       {"supergroup over the limit", &tg.PeerChannel{ChannelID: 5}, false},
++       {"big supergroup without a count", &tg.PeerChannel{ChannelID: 6}, false},
++       {"small supergroup without a count", &tg.PeerChannel{ChannelID: 7}, true},
++   } {
++       if got := tc.mayCreateRoom(context.Background(), entities, c.peer); got != c.want {
++           t.Errorf("%s: got %v, want %v", c.name, got, c.want)
++       }
++   }
++}
