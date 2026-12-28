@@ -11,5 +11,6 @@ resources:
   - external-secret.yaml
   - postgres-cluster.yaml
   - walg-backup.yaml
+  - logical-backup.yaml
   - grafana-datasource.external-secret.yaml
   # - lb.yaml

@@ -15,6 +15,11 @@ data:
   # BACKUP_SCHEDULE is invalid (6 fields), so Spilo installs no cron; backups run from walg-backup.yaml instead.
   BACKUP_NUM_TO_RETAIN: "14"
   WALG_DISABLE_S3_SSE: "true"
+  # The key itself is in Secret/zalando-s3
+  WALG_LIBSODIUM_KEY_TRANSFORM: hex
+  CLONE_WALG_LIBSODIUM_KEY_TRANSFORM: hex
+  CLONE_AWS_ENDPOINT: "http://minio.files:9000"
+  CLONE_AWS_S3_FORCE_PATH_STYLE: "true"
   WALE_DISABLE_S3_SSE: "true"
   WAL_BUCKET_SCOPE_PREFIX: ""
   WALG_BUCKET_SCOPE_PREFIX: ""

@@ -43,7 +43,7 @@ kind: CronJob
 metadata:
   name: walg-backup-homelab-pgsql
 spec:
-  # logical-backup-homelab-pgsql runs at 00:30; keep the two away from each other
+  # encrypted-dump-homelab-pgsql runs at 00:30; keep the two away from each other
   schedule: "30 1 * * *"
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 3600

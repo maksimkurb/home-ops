@@ -124,7 +124,8 @@ spec:
     metallb.io/loadBalancerIPs: "${SVC_DATABASE_ADDR}"
     lbipam.cilium.io/ips: "${SVC_DATABASE_ADDR}"
   enableConnectionPooler: false
-  enableLogicalBackup: true
+  # The operator's dump job cannot encrypt; logical-backup.yaml replaces it
+  enableLogicalBackup: false
   # clone:
   #   cluster: "homelab-restore-pgsql"  # Inplace restore when having the same cluster name as the source
   #   uid: "08f22d43-b36d-4930-a888-3e5516a20a03"
