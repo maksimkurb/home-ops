@@ -6,6 +6,9 @@ metadata:
 data:
   asu.toml: |
     upstream_url = "https://downloads.openwrt.org"
+    # Tier-1 mirror for release packages: downloads.openwrt.org is very slow from here.
+    # List: https://openwrt.org/mirrors
+    mirror_url = "https://ftp.snt.utwente.nl/pub/software/openwrt"
     base_container = "ghcr.io/openwrt/imagebuilder"
     redis_url = "redis://127.0.0.1:6379/0"
 
