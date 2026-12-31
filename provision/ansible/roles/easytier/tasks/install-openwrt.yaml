@@ -7,8 +7,18 @@
   changed_when: false
 - name: Config dir
   ansible.builtin.file: {path: /etc/easytier, state: directory, mode: "0700"}
-- name: Packages (easytier-noweb + luci-app-easytier)
-  ansible.builtin.include_tasks: openwrt-luci-packages.yaml
+- name: Detect OpenWrt package arch and package manager
+  ansible.builtin.shell: |
+    . /etc/openwrt_release
+    if command -v apk >/dev/null 2>&1; then pm=apk; else pm=opkg; fi
+    echo "$DISTRIB_ARCH $pm"
+  register: easytier_owrt_info
+  changed_when: false
+  check_mode: false
+- name: Set package facts
+  ansible.builtin.set_fact:
+    easytier_pkg_arch: "{{ easytier_owrt_info.stdout.split()[0] }}"
+    easytier_pkg_mgr: "{{ easytier_owrt_info.stdout.split()[1] }}"
 - name: Set aside the cached panel configs if easytier-core is not easytier_version
   # The cache is only the last config received from the panel; a core of another
   # version (e.g. nightly) may write fields this version refuses to parse and
@@ -24,8 +34,15 @@
   register: easytier_cfg_cache
   changed_when: "'changed' in easytier_cfg_cache.stdout"
   notify: Restart easytier
-- name: Replace easytier-core/cli from the bundle with easytier_version
+- name: Packages from the feed (apk)
+  ansible.builtin.include_tasks: openwrt-apk-feed.yaml
+  when: easytier_pkg_mgr == 'apk'
+- name: Packages from the upstream bundle (opkg)
+  ansible.builtin.include_tasks: openwrt-opkg-bundle.yaml
+  when: easytier_pkg_mgr == 'opkg'
+- name: Replace easytier-core/cli from the bundle with easytier_version (opkg)
   ansible.builtin.include_tasks: fetch.yaml
+  when: easytier_pkg_mgr == 'opkg'
   vars:
     easytier_bin_dir: /usr/bin
     easytier_arch_r: "{{ easytier_arch if easytier_arch | length else easytier_pkg_arch.split('_')[0] }}"
