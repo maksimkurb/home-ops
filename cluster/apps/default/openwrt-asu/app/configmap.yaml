@@ -33,6 +33,15 @@ data:
       "https://luci-app-netbird.okk.sh/openwrt-25.12/",
     ]
 
+    # Signing keys of the feeds below. ASU ignores keys sent by clients.
+    repository_keys = [
+      "RWR06DuN3p3XkO7fQ1ERQqhwpQnASyu19nYKMtLaoPO9Gm0fC70NarXa",
+      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfDfwi91j7jXK4UVbTpoYX4CmkESy\nG6iQxZMKGNpm01sLl6OU7EWN8LHlGZDnJfjzJ441kIbhgIc6bTjNY9UHew==\n-----END PUBLIC KEY-----",
+      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1t08qno7dxzSfXYaDBp50KU0k4N7\n0fzYnk8gIltrG+jGVT/zb7sWbZKyQGOtpQbZjc3jTYIqgq/M/l2RRyCNsg==\n-----END PUBLIC KEY-----",
+      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbD2rkiGfPMA3JRwQneZ0ORal7+Nq\n7qyMnc5AdrIWSoFc++s4xPYlDOGd6zp2SDT9v3gQpRrv4Hvq52UldtEYFA==\n-----END PUBLIC KEY-----",
+      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgLhiz5RVLteDLepKbVKh+4nDmyap\n/sXTHBexx1h5Hl2UAnZWn0Iko8SjBjM57Faeh7f9Ghc0yOtfMXidhl4VUQ==\n-----END PUBLIC KEY-----",
+    ]
+
     [server_repositories."24.10"]
     keen-pbr = "https://repo.keen-pbr.fyi/repository/stable/openwrt/24.10.6/aarch64_cortex-a53"
 
@@ -42,14 +51,3 @@ data:
     easytier = "https://maksimkurb.github.io/openwrt-easytier-feed/releases/{branch}/aarch64_cortex-a53/packages.adb"
     awg-path-optimizer = "https://maksimkurb.github.io/openwrt-amneziawg-port-switcher/releases/{branch}/aarch64_cortex-a53/packages.adb"
     luci-app-netbird = "https://luci-app-netbird.okk.sh/openwrt-{branch}/all/netbird/packages.adb"
-
-    [server_repository_keys]
-    "24.10" = [
-      "RWR06DuN3p3XkO7fQ1ERQqhwpQnASyu19nYKMtLaoPO9Gm0fC70NarXa",
-    ]
-    "25.12" = [
-      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfDfwi91j7jXK4UVbTpoYX4CmkESy\nG6iQxZMKGNpm01sLl6OU7EWN8LHlGZDnJfjzJ441kIbhgIc6bTjNY9UHew==\n-----END PUBLIC KEY-----",
-      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1t08qno7dxzSfXYaDBp50KU0k4N7\n0fzYnk8gIltrG+jGVT/zb7sWbZKyQGOtpQbZjc3jTYIqgq/M/l2RRyCNsg==\n-----END PUBLIC KEY-----",
-      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbD2rkiGfPMA3JRwQneZ0ORal7+Nq\n7qyMnc5AdrIWSoFc++s4xPYlDOGd6zp2SDT9v3gQpRrv4Hvq52UldtEYFA==\n-----END PUBLIC KEY-----",
-      "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgLhiz5RVLteDLepKbVKh+4nDmyap\n/sXTHBexx1h5Hl2UAnZWn0Iko8SjBjM57Faeh7f9Ghc0yOtfMXidhl4VUQ==\n-----END PUBLIC KEY-----",
-    ]

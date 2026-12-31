@@ -1,4 +1,4 @@
-FROM docker.io/openwrt/asu:latest
+FROM docker.io/openwrt/asu:latest@sha256:4507e514f72671aa2c0d94abb5b361e0ad925cec80b17b389f13d446256986e8
 
 COPY patch_asu.py /tmp/patch_asu.py
 RUN python /tmp/patch_asu.py

@@ -15,7 +15,6 @@ replace_once(
     "    repository_allow_list: list = []\n",
     "    repository_allow_list: list = []\n"
     "    server_repositories: dict[str, dict[str, str]] = {}\n"
-    "    server_repository_keys: dict[str, list[str]] = {}\n"
     "    mirror_url: str = \"\"\n",
 )
 
@@ -43,11 +42,6 @@ def apply_server_repositories(build_request) -> None:
         }
         # Preserve the official ImageBuilder feeds and append the custom ones.
         build_request.repositories_mode = "append"
-
-    build_request.repository_keys = [
-        *settings.server_repository_keys.get(branch, []),
-        *build_request.repository_keys,
-    ]
 '''
 )
 
