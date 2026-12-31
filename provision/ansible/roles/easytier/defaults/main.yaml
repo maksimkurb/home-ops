@@ -47,9 +47,13 @@ easytier_open_ports: []
 easytier_manage_firewall: true
 easytier_wan_zone: wan # OpenWrt
 
-# OpenWrt: official easytier-noweb + luci-app-easytier packages
-# luci-app-easytier publishes bundles only for some releases (no v2.6.3, v2.7.x),
-# so the bundle (luci UI + init script) is pinned to the newest one that exists.
+# OpenWrt with apk (25.12+): easytier-noweb and luci-app-easytier come from our signed feed,
+# which ASU also uses, so a firmware upgrade keeps them. The feed must carry easytier_version:
+# bump versions.env in maksimkurb/openwrt-easytier-feed first.
+easytier_feed_url: https://maksimkurb.github.io/openwrt-easytier-feed
+
+# OpenWrt with opkg: luci-app-easytier publishes bundles only for some releases (no v2.6.3,
+# v2.7.x), so the bundle (luci UI + init script) is pinned to the newest one that exists.
 # easytier-core/easytier-cli are then replaced with easytier_version from the
 # main EasyTier release.
 easytier_luci_version: "2.6.4"

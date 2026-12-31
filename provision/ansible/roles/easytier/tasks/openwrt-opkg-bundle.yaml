@@ -1,20 +1,6 @@
 ---
-- name: Detect OpenWrt package arch and package manager
-  ansible.builtin.shell: |
-    . /etc/openwrt_release
-    if command -v apk >/dev/null 2>&1; then pm=apk; else pm=opkg; fi
-    echo "$DISTRIB_ARCH $pm"
-  register: easytier_owrt_info
-  changed_when: false
-- name: Set package facts
-  ansible.builtin.set_fact:
-    easytier_pkg_arch: "{{ easytier_owrt_info.stdout.split()[0] }}"
-    easytier_pkg_mgr: "{{ easytier_owrt_info.stdout.split()[1] }}"
 - name: Check the LuCI packages are installed
-  ansible.builtin.shell: >-
-    set -o pipefail;
-    {{ 'apk info -e luci-app-easytier' if easytier_pkg_mgr == 'apk'
-       else 'opkg list-installed | grep "^luci-app-easytier " >/dev/null' }}
+  ansible.builtin.shell: set -o pipefail; opkg list-installed | grep "^luci-app-easytier " >/dev/null
   register: easytier_pkg_present
   changed_when: false
   failed_when: false
@@ -23,30 +9,29 @@
   block:
     - name: Download package bundle (controller)
       ansible.builtin.get_url:
-        url: "{{ _release_url }}/EasyTier-v{{ easytier_luci_version }}-{{ easytier_pkg_arch }}-{{ _owrt_release }}.zip"
-        dest: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-{{ easytier_pkg_mgr }}-{{ easytier_luci_version }}.zip"
+        url: "{{ _release_url }}/EasyTier-v{{ easytier_luci_version }}-{{ easytier_pkg_arch }}-22.03.7.zip"
+        dest: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-opkg-{{ easytier_luci_version }}.zip"
         mode: "0644"
       vars:
         _release_url: "https://github.com/EasyTier/luci-app-easytier/releases/download/v{{ easytier_luci_version }}"
-        _owrt_release: "{{ 'SNAPSHOT' if easytier_pkg_mgr == 'apk' else '22.03.7' }}"
       delegate_to: localhost
       become: false
     - name: Create the unpack dir (controller)
       ansible.builtin.file:
-        path: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-{{ easytier_pkg_mgr }}-{{ easytier_luci_version }}"
+        path: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-opkg-{{ easytier_luci_version }}"
         state: directory
         mode: "0755"
       delegate_to: localhost
       become: false
     - name: Unpack (controller)
       ansible.builtin.unarchive:
-        src: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-{{ easytier_pkg_mgr }}-{{ easytier_luci_version }}.zip"
-        dest: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-{{ easytier_pkg_mgr }}-{{ easytier_luci_version }}"
+        src: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-opkg-{{ easytier_luci_version }}.zip"
+        dest: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-opkg-{{ easytier_luci_version }}"
       delegate_to: localhost
       become: false
     - name: Find the packages (controller)
       ansible.builtin.find:
-        paths: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-{{ easytier_pkg_mgr }}-{{ easytier_luci_version }}"
+        paths: "/tmp/easytier-luci-{{ easytier_pkg_arch }}-opkg-{{ easytier_luci_version }}"
         patterns:
           - "easytier-noweb*"
           - "luci-app-easytier*"
@@ -65,14 +50,8 @@
         mode: "0644"
       loop: "{{ easytier_pkg_files.files }}"
       loop_control: {label: "{{ item.path | basename }}"}
-    - name: Install (apk, local packages are unsigned)
-      ansible.builtin.shell: apk add --allow-untrusted /tmp/easytier-noweb-*.apk /tmp/luci-app-easytier-*.apk
-      when: easytier_pkg_mgr == 'apk'
-      changed_when: true
-      notify: Restart easytier
-    - name: Install (opkg)
+    - name: Install
       ansible.builtin.shell: opkg update; opkg install /tmp/easytier-noweb*.ipk /tmp/luci-app-easytier*.ipk
-      when: easytier_pkg_mgr == 'opkg'
       changed_when: true
       notify: Restart easytier
     - name: Remove the copied packages

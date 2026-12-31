@@ -1,0 +1,42 @@
+---
+- name: Install the feed key
+  ansible.builtin.copy:
+    src: easytier-feed.pem
+    dest: /etc/apk/keys/easytier-feed.pem
+    mode: "0644"
+- name: Add the feed
+  ansible.builtin.copy:
+    content: "{{ easytier_feed_url }}/releases/25.12/{{ easytier_pkg_arch }}/packages.adb\n"
+    dest: /etc/apk/repositories.d/easytier-feed.list
+    mode: "0644"
+- name: Keep the feed and its key on sysupgrade
+  ansible.builtin.copy:
+    content: |
+      /etc/apk/keys/easytier-feed.pem
+      /etc/apk/repositories.d/easytier-feed.list
+    dest: /lib/upgrade/keep.d/easytier-feed
+    mode: "0644"
+- name: Install or upgrade the packages
+  # Plain "apk add" keeps an older installed version, and --upgrade also upgrades LuCI and other
+  # dependencies. So ask for the exact feed version, then drop the version pin from world.
+  ansible.builtin.shell: |
+    set -eo pipefail
+    apk update >/dev/null || true # another feed being down must not stop us
+    want=''
+    for p in easytier-noweb luci-app-easytier; do
+      new=$(apk search --exact "$p"); new=${new#"$p"-}
+      [ -n "$new" ] || { echo "$p is not in the feed" >&2; exit 1; }
+      apk info -e "$p=$new" >/dev/null || want="$want $p=$new"
+    done
+    [ -z "$want" ] && exit 0
+    apk add $want
+    apk add easytier-noweb luci-app-easytier
+    echo changed
+  register: easytier_apk
+  changed_when: "'changed' in easytier_apk.stdout_lines"
+  notify: Restart easytier
+- name: Check the feed carries easytier_version
+  ansible.builtin.shell: set -o pipefail; /usr/bin/easytier-core -V | grep -F '{{ easytier_version }}'
+  changed_when: false
+  register: easytier_feed_version
+  failed_when: easytier_feed_version.rc != 0

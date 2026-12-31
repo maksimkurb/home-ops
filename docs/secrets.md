@@ -2,7 +2,7 @@
 
 Every secret in the Bitwarden Secrets Manager project, with the note stored next to it. Values are never kept in this repository.
 
-Names: `global/<NAME>` is used in more than one place; `k8s/<namespace>/<app>/<key>` belongs to one app; `archive/<key>` is referenced nowhere.
+Names: `global/<NAME>` is used in more than one place; `k8s/<namespace>/<app>/<key>` belongs to one app; `github/<repository>/<NAME>` is the backup of a GitHub Actions secret; `archive/<key>` is referenced nowhere.
 
 Rotation classes are explained in [secrets-rotation.md](secrets-rotation.md). The Formerly column names the SOPS source the entry was copied from.
 
@@ -279,6 +279,12 @@ To add a secret: create the entry in Bitwarden with a note, add it to this catal
 | `k8s/security/vaultwarden-env/DATABASE_URL` | coord | Vaultwarden: строка подключения к PostgreSQL, содержит пароль из секрета Postgres-оператора | security/vaultwarden-env `DATABASE_URL` |
 | `k8s/security/vaultwarden-env/PUSH_INSTALLATION_ID` | config | Vaultwarden: installation id push-сервиса Bitwarden | security/vaultwarden-env `PUSH_INSTALLATION_ID` |
 | `k8s/security/vaultwarden-env/PUSH_INSTALLATION_KEY` | external | Vaultwarden: ключ push-сервиса Bitwarden | security/vaultwarden-env `PUSH_INSTALLATION_KEY` |
+
+## GitHub Actions
+
+| Name | Rotation | Note | Formerly |
+| --- | --- | --- | --- |
+| `github/openwrt-easytier-feed/OPENWRT_APK_SIGNING_KEY` | coord | Приватный ключ подписи apk-фида EasyTier. Парный публичный ключ стоит на роутерах (роль Ansible easytier) и в конфиге ASU, менять вместе | — |
 
 ## Archive
 
