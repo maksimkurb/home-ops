@@ -18,7 +18,7 @@ data:
     build_failure_ttl = "5m"
 
     max_pending_jobs = 5
-    job_timeout = "15m"
+    job_timeout = "45m"
 
     # Stock LuCI does not send custom feeds. The patched ASU image injects
     # these feeds before validation and request-hash calculation.
