@@ -1,6 +1,6 @@
 ---
 easytier_enabled: true
-easytier_version: "2.7.1"
+easytier_version: "2.7.2"
 # auto-detected: debian | openwrt | entware (override in host_vars)
 easytier_platform: ""
 # auto-detected from ansible_architecture; override for routers (mips vs mipsel!)
