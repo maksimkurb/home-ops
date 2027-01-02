@@ -9,7 +9,7 @@ spec:
   url: https://github.com/VictoriaMetrics/helm-charts.git
   ref:
     # renovate: registryUrl=https://victoriametrics.github.io/helm-charts chart=victoria-metrics-k8s-stack
-    tag: victoria-metrics-k8s-stack-0.101.0
+    tag: victoria-metrics-k8s-stack-0.102.0
   ignore: |
     # exclude all
     /*

@@ -11,7 +11,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.4.0
+      version: 5.5.2
       sourceRef:
         kind: HelmRepository
         name: bjw-s-charts
@@ -92,7 +92,7 @@ spec:
           main:
             image:
               repository: docker.io/holyarrs/holyarrs
-              tag: 1.4.15@sha256:d0b69f2b3e4e901befb5c82790226a7577a009a188f7cf0f6c25921f0313e20d
+              tag: 1.4.26@sha256:0d152e4d263ed1edb9c004fd624350f0e565ad609a4988c7554fa89e98ccffb0
             env:
               TZ: ${TIMEZONE}
               HOLYARRS_ALLOWED_HOSTS: "{{ .Release.Name }}.${SECRET_PUBLIC_DOMAIN},{{ .Release.Name }}.downloads"

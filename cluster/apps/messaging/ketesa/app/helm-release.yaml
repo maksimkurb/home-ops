@@ -15,7 +15,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.4.0
+      version: 5.5.2
       interval: 30m
       sourceRef:
         kind: HelmRepository
@@ -42,7 +42,7 @@ spec:
           main:
             image:
               repository: ghcr.io/etkecc/ketesa
-              tag: v1.5.3@sha256:d381757e9e3c2d931b25b1e8a4f4e888f85c300a29c3f47c0768969043dff0bd
+              tag: v1.6.0@sha256:40c04246002ed0fd639f67666cf5d9992ce6f1f7aebb866ec38d64aeb56e572c
             probes:
               liveness: &probe
                 enabled: true

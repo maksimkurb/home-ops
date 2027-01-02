@@ -10,7 +10,7 @@ spec:
     spec:
       # renovate: registryUrl=https://bjw-s-labs.github.io/helm-charts/
       chart: app-template
-      version: 5.4.0
+      version: 5.5.2
       interval: 30m
       sourceRef:
         kind: HelmRepository
@@ -33,7 +33,7 @@ spec:
           main:
             image:
               repository: ghcr.io/ellite/wallos
-              tag: 6.2.1@sha256:4a1307d062877f39b741844dcd9b2ea33aaf7a9abf33590ecc0c72a186377225
+              tag: 6.4.0@sha256:b467ab4f63a5be03083776cac69f576efa04cea0ee2a478c54cce364deaa7e95
             env:
               TZ: ${TIMEZONE}
               OIDC_ENABLED: "true"

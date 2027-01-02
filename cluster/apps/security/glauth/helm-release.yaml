@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.4.0
+      version: 5.5.2
       sourceRef:
         kind: HelmRepository
         name: bjw-s-charts
@@ -78,7 +78,7 @@ spec:
           main:
             image:
               repository: docker.io/glauth/glauth
-              tag: v2.5.5@sha256:075172abb6bbb675994c426c9f0eddd010cabb3a93dd44c45956e1bb206c5590
+              tag: v2.5.6@sha256:00d36985450b21850fcb474e8be74f74c732e4fc833ec1d7abd830f1517d6b25
             command:
               - "/app/glauth"
               - "-c"

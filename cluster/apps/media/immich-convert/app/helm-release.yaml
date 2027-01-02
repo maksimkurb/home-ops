@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.4.0
+      version: 5.5.2
       sourceRef:
         kind: HelmRepository
         name: bjw-s-charts
@@ -90,7 +90,7 @@ spec:
           main:
             image:
               repository: ghcr.io/fabianwimberger/immich-convert-originals
-              tag: 2.12.1@sha256:962e8bde829f668f68eb405a585af69da0398a1e05244cedd0dfc602e4d03e58
+              tag: 2.13.1@sha256:af038e9d74aea4e06330aa6fe08273430cf2046f1b92d5040d987919f39d9b07
             env:
               TZ: ${TIMEZONE}
               CORS_ORIGINS: https://immich-convert.${SECRET_PRIVATE_DOMAIN}

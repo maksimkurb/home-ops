@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.4.0
+      version: 5.5.2
       interval: 30m
       sourceRef:
         kind: HelmRepository
@@ -34,7 +34,7 @@ spec:
           server:
             image:
               repository: ghcr.io/maksimkurb/openwrt-asu
-              tag: latest@sha256:a8398a166e246f3bf8f009d461862038ce94ddff54a220d4abd07b3730ab0cb7
+              tag: latest@sha256:4e8c5671a6a506a6c200e145d7abbe8a0b2952b1a68eb1ff7b30cbbfbe4262f6
               pullPolicy: Always
             command:
               - uv
@@ -54,7 +54,7 @@ spec:
           worker:
             image:
               repository: ghcr.io/maksimkurb/openwrt-asu
-              tag: latest@sha256:a8398a166e246f3bf8f009d461862038ce94ddff54a220d4abd07b3730ab0cb7
+              tag: latest@sha256:4e8c5671a6a506a6c200e145d7abbe8a0b2952b1a68eb1ff7b30cbbfbe4262f6
               pullPolicy: Always
             command:
               - uv

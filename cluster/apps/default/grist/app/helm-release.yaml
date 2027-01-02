@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.4.0
+      version: 5.5.2
       interval: 30m
       sourceRef:
         kind: HelmRepository
@@ -67,7 +67,7 @@ spec:
           main:
             image:
               repository: gristlabs/grist
-              tag: 1.7.23@sha256:5a64d8ab13357582e7846a0fb12b18b23f3273416a62b524d73f174b4353d827
+              tag: 1.7.24@sha256:5fb4d7cd35879ab25355e61035b7786cf1a94102e374d16a6eb40b787a00a953
             env:
               TZ: ${TIMEZONE}
               GRIST_SANDBOX_FLAVOR: gvisor
